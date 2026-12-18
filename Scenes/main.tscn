@@ -10,21 +10,21 @@
 script = ExtResource("1_jjvhh")
 
 [node name="Player" parent="." unique_id=528007202 instance=ExtResource("1_jjgbg")]
-position = Vector2(640, 360)
+position = Vector2(476.00012, 521)
+scale = Vector2(2.9789965, 3.0109487)
 
 [node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("2_qplxx")]
-position = Vector2(300, 200)
+position = Vector2(217, 204)
 
 [node name="Item" parent="." unique_id=1191549310 instance=ExtResource("3_8gbba")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(970, 375)
+position = Vector2(1047, 309)
 POP_UP_SCENE = ExtResource("5_kry3j")
 
 [node name="Monster" type="AudioStreamPlayer2D" parent="." unique_id=573941108]
 position = Vector2(1274, 125)
 bus = &"SoundEffects"
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1805643126]
-bus = &"Music"
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1593495047]
 
 [connection signal="picked_up" from="Item" to="." method="_on_item_picked_up"]

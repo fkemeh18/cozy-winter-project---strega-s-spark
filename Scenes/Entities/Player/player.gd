@@ -5,7 +5,11 @@ const SPEED = 400.0
 var items : Array = []
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+func _ready():
+	animated_sprite_2d.play("idle")
+	
 func _physics_process(delta):
 	if can_move:
 		movement_input()
