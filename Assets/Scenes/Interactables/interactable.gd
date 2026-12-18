@@ -12,4 +12,5 @@ func _check_for_overlaping_player() -> Player:
 	var player = get_overlapping_bodies().filter(func(node):
 		return node is Player
 		).front() as Player
+	
 	return player if player != null else null
