@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dg7pbtijptt3c"]
+
+[ext_resource type="Script" uid="uid://1oqfklrp4mox" path="res://Assets/Scenes/Interactables/interactable.gd" id="1_fcv31"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_eke8s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eke8s"]
+size = Vector2(32, 32)
+
+[node name="Interactable" type="Area2D" unique_id=185634895]
+script = ExtResource("1_fcv31")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=884032170]
+scale = Vector2(30, 30)
+texture = SubResource("CanvasTexture_eke8s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488714053]
+shape = SubResource("RectangleShape2D_eke8s")
+
+[node name="Label" type="Label" parent="." unique_id=1658812351]
+visible = false
+offset_left = -44.0
+offset_top = -47.0
+offset_right = 32.0
+offset_bottom = -24.0
+text = "[E] Collect"
+horizontal_alignment = 1
+vertical_alignment = 1
