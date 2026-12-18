@@ -18,7 +18,6 @@ texture = SubResource("CanvasTexture_eke8s")
 shape = SubResource("RectangleShape2D_eke8s")
 
 [node name="Label" type="Label" parent="." unique_id=1658812351]
-visible = false
 offset_left = -44.0
 offset_top = -47.0
 offset_right = 32.0
