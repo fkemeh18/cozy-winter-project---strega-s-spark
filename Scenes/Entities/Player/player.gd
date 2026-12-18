@@ -6,6 +6,7 @@ var items : Array = []
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+var _movement_dir : String
 
 func _ready():
 	animated_sprite_2d.play("idle")
@@ -13,11 +14,38 @@ func _ready():
 func _physics_process(delta):
 	if can_move:
 		movement_input()
+		movement_direction()
 		move_and_slide()
 
 func movement_input():
 	var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
 	velocity= input_dir * SPEED
+
+func movement_direction():
+	if Input.is_action_pressed("Left"):
+			_movement_dir = "Left"
+	if Input.is_action_pressed("Right"):
+			_movement_dir = "Right"
+	if Input.is_action_pressed("Up"):
+			_movement_dir = "Up"
+	if Input.is_action_pressed("Down"):
+			_movement_dir = "Down"
+	
+	play_movement_animation()
+
+func play_movement_animation():
+	match _movement_dir:
+		"Left":
+			animated_sprite_2d.play("sideways")
+			animated_sprite_2d.flip_h = true
+		"Right":
+			animated_sprite_2d.play("sideways")
+			animated_sprite_2d.flip_h = false
+		"Up":
+			animated_sprite_2d.play("backwards")
+		"Down":
+			animated_sprite_2d.play("sideways")
+			animated_sprite_2d.flip_h = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Inventory") && can_move:

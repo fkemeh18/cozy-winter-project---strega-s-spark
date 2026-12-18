@@ -233,9 +233,8 @@ shape = SubResource("RectangleShape2D_hbw02")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800162171]
 sprite_frames = SubResource("SpriteFrames_qtr04")
-animation = &"idle"
+animation = &"backwards"
 autoplay = "idle"
-frame_progress = 0.8579355
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1932604722]
 current = true
