@@ -3,6 +3,7 @@ extends Area2D
 var _show_interaction_label = false
 var can_interact : bool = true 
 var POP_UP_SCENE = preload("res://Assets/Scenes/Interactables/pop_up.tscn")
+@onready var label: Label = $Label
 
 func _process(delta):
 	var overlaps = _check_for_overlaping_player()
@@ -27,8 +28,20 @@ func _check_for_input() -> bool:
 func spawn_pop_up() -> void:
 	var pop_up_instance = POP_UP_SCENE.instantiate()
 	pop_up_instance.connect("closed", pop_up_closed)
+	pop_up_instance.connect("collect", pop_up_collect)
 	add_child(pop_up_instance)
 	can_interact = false
 	
 func pop_up_closed():
 	can_interact = true
+
+func pop_up_collect():
+	queue_free()
+
+func _on_proximity_body_entered(body: Node2D) -> void:
+	if body is Player:
+		label.visible = true
+	
+func _on_proximity_body_exited(body: Node2D) -> void:
+	if body is Player:
+		label.visible = false

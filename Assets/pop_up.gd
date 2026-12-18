@@ -2,6 +2,7 @@ extends Control
 
 @onready var label: Label = $Label
 signal closed
+signal collect
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,7 +11,12 @@ func _ready() -> void:
 	tween.tween_property(label, "visible_ratio", 1, 1)
 	Globals.player_can_move = false
 
-func _on_button_pressed() -> void:
+func _on_collect_button_pressed() -> void:
+	collect.emit()
+	Globals.player_can_move = true
+	queue_free()
+
+func _on_close_pressed() -> void:
 	closed.emit()
 	Globals.player_can_move = true
 	queue_free()

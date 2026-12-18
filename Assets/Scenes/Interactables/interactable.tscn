@@ -5,7 +5,9 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_eke8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eke8s"]
-size = Vector2(32, 32)
+size = Vector2(106, 88)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ersoq"]
 
 [node name="Interactable" type="Area2D" unique_id=185634895]
 script = ExtResource("1_fcv31")
@@ -18,10 +20,21 @@ texture = SubResource("CanvasTexture_eke8s")
 shape = SubResource("RectangleShape2D_eke8s")
 
 [node name="Label" type="Label" parent="." unique_id=1658812351]
+visible = false
 offset_left = -44.0
 offset_top = -47.0
 offset_right = 32.0
 offset_bottom = -24.0
-text = "[E] Collect"
+text = "[E] Interact"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Proximity" type="Area2D" parent="." unique_id=563039088]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Proximity" unique_id=873485928]
+scale = Vector2(12.898411, 10.298957)
+shape = SubResource("CircleShape2D_ersoq")
+debug_color = Color(0.7983733, 0.41072237, 0.26338726, 0.18039216)
+
+[connection signal="body_entered" from="Proximity" to="." method="_on_proximity_body_entered"]
+[connection signal="body_exited" from="Proximity" to="." method="_on_proximity_body_exited"]
