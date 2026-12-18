@@ -20,4 +20,11 @@ modulate = Color(0, 1, 0, 1)
 position = Vector2(970, 375)
 POP_UP_SCENE = ExtResource("5_kry3j")
 
+[node name="Monster" type="AudioStreamPlayer2D" parent="." unique_id=573941108]
+position = Vector2(1274, 125)
+bus = &"SoundEffects"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1805643126]
+bus = &"Music"
+
 [connection signal="picked_up" from="Item" to="." method="_on_item_picked_up"]
