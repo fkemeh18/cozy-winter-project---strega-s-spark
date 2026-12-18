@@ -1,0 +1,48 @@
+[gd_resource type="Theme" format=3 uid="uid://cax6gwx44pfon"]
+
+[ext_resource type="StyleBox" uid="uid://cwpn5ghvppq3t" path="res://Assets/Resources/Themes/panel_container_style_box_flat.tres" id="1_5pndv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pndv"]
+bg_color = Color(0.8784314, 0.67058825, 0.27450982, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.627451, 0.7882353, 0.5921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_muxk2"]
+bg_color = Color(0.8784314, 0.67058825, 0.27450982, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.627451, 0.7882353, 0.5921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ev81"]
+bg_color = Color(0.60784316, 0.2901961, 0.03137255, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.627451, 0.7882353, 0.5921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jsnjq"]
+bg_color = Color(0.6784314, 0.68235296, 0.57254905, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.627451, 0.7882353, 0.5921569, 1)
+
+[resource]
+default_font_size = 32
+Button/font_sizes/font_size = 32
+Button/styles/focus = SubResource("StyleBoxFlat_5pndv")
+Button/styles/hover = SubResource("StyleBoxFlat_muxk2")
+Button/styles/normal = SubResource("StyleBoxFlat_5ev81")
+Button/styles/pressed = SubResource("StyleBoxFlat_jsnjq")
+PanelContainer/styles/panel = ExtResource("1_5pndv")
+RichTextLabel/colors/default_color = Color(0.627451, 0.7882353, 0.5921569, 1)
+RichTextLabelTitle/base_type = &"RichTextLabel"
+RichTextLabelTitle/font_sizes/normal_font_size = 96
+VBoxContainer/constants/separation = 16

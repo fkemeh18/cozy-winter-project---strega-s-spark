@@ -1,0 +1,4 @@
+[gd_resource type="ColorPalette" format=3 uid="uid://bscs8dj5fiig3"]
+
+[resource]
+colors = PackedColorArray(0.6784314, 0.68235296, 0.57254905, 1, 0.8784314, 0.67058825, 0.27450982, 1, 0.60784316, 0.2901961, 0.03137255, 1, 0.627451, 0.7882353, 0.5921569, 1)

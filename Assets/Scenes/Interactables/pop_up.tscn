@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dtrixpfgs4f1y"]
 
 [ext_resource type="Script" uid="uid://d18e3d0puxvk4" path="res://Assets/pop_up.gd" id="1_ersoq"]
-[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/icon.svg" id="2_eprpt"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_eprpt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qplxx"]
 font_size = 9
