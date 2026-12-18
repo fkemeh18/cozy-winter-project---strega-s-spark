@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dj6j0p6xqg4r5"]
+
+[ext_resource type="Theme" uid="uid://cax6gwx44pfon" path="res://Assets/Resources/Themes/base_theme.tres" id="1_kl2x8"]
+[ext_resource type="PackedScene" uid="uid://dlpxqm6s2pxha" path="res://Scenes/UI/button.tscn" id="1_lmbrl"]
+[ext_resource type="Script" uid="uid://bmc8vsqcwuhp0" path="res://Scenes/UI/main_menu.gd" id="2_e1qle"]
+
+[node name="MainMenu" type="Control" unique_id=1813266274]
+z_index = 200
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_kl2x8")
+script = ExtResource("2_e1qle")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1004279966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1068395617]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1699424127]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="TitleLabel" type="RichTextLabel" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2083229372]
+layout_mode = 2
+theme_type_variation = &"RichTextLabelTitle"
+bbcode_enabled = true
+text = "[wave]Title Screen"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PlayButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1606474678 instance=ExtResource("1_lmbrl")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1313835033 instance=ExtResource("1_lmbrl")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Options"
+
+[node name="QuitButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=41837279 instance=ExtResource("1_lmbrl")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Quit"

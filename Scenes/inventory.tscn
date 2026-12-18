@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://6j4x1wenr4i2"]
+
+[ext_resource type="Script" uid="uid://bhtn2stu4ygvv" path="res://Scenes/inventory.gd" id="1_wdn4f"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_k5gp2"]
+
+[node name="Inventory" type="Control" unique_id=1401261879]
+top_level = true
+z_index = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wdn4f")
+
+[node name="Background" type="GridContainer" parent="." unique_id=1857859812]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 0
+offset_left = 431.00003
+offset_top = 129.0
+offset_right = 691.0
+offset_bottom = 389.0
+scale = Vector2(1.2407408, 1.2364532)
+columns = 2
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=106043685]
+layout_mode = 2
+texture = ExtResource("2_k5gp2")
+
+[node name="TextureRect2" type="TextureRect" parent="Background" unique_id=1856133726]
+layout_mode = 2
+texture = ExtResource("2_k5gp2")
+
+[node name="TextureRect3" type="TextureRect" parent="Background" unique_id=460082405]
+layout_mode = 2
+texture = ExtResource("2_k5gp2")
+
+[node name="TextureRect4" type="TextureRect" parent="Background" unique_id=1271535504]
+layout_mode = 2
+texture = ExtResource("2_k5gp2")
+
+[node name="Items" type="GridContainer" parent="." unique_id=246370720]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 144.0
+offset_right = 734.0
+offset_bottom = 431.0
+theme_override_constants/h_separation = 32
+theme_override_constants/v_separation = 32
+columns = 2
+
+[node name="CloseButton" type="Button" parent="." unique_id=1816167609]
+layout_mode = 0
+offset_left = 699.0
+offset_top = 469.0
+offset_right = 749.0
+offset_bottom = 500.0
+text = "Close
+"
+
+[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]

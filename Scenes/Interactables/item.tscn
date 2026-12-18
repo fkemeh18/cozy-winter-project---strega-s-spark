@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://llfcsou8hjfd"]
+
+[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="1_16xx8"]
+[ext_resource type="Script" uid="uid://dwkqgwkwd8aho" path="res://Scenes/Interactables/item.gd" id="2_utd45"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="3_utd45"]
+
+[node name="Item" unique_id=185634895 instance=ExtResource("1_16xx8")]
+script = ExtResource("2_utd45")
+
+[node name="Sprite2D" parent="." index="0" unique_id=884032170]
+scale = Vector2(1, 1)
+texture = ExtResource("3_utd45")
