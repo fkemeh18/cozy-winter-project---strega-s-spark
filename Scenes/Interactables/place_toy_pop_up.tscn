@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://br3db3fij08gb"]
+
+[ext_resource type="Script" uid="uid://b27ra17nybbiu" path="res://Scenes/Interactables/generic_pop_up.gd" id="1_u7i2a"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_dfj6v"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_37r1r"]
+font_size = 27
+outline_size = 9
+outline_color = Color(0.21960784, 0.24705882, 0.52156866, 1)
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.5568628)
+
+[node name="PlaceToyPopUp" type="Control" unique_id=1845811744]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.9930725)
+script = ExtResource("1_u7i2a")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1857894235]
+layout_mode = 0
+offset_left = 471.99994
+offset_top = 211.46489
+offset_right = 511.99994
+offset_bottom = 251.46489
+scale = Vector2(8.265992, 5.534798)
+color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=228414275]
+layout_mode = 0
+offset_left = 488.99997
+offset_top = 230.59746
+offset_right = 617.0
+offset_bottom = 358.59747
+texture = ExtResource("2_dfj6v")
+
+[node name="Label" type="Label" parent="." unique_id=1485771398]
+z_index = 1
+custom_minimum_size = Vector2(50, 200)
+layout_mode = 0
+offset_left = 636.0
+offset_top = 193.33936
+offset_right = 782.0
+offset_bottom = 393.33936
+text = "Place toy?"
+label_settings = SubResource("LabelSettings_37r1r")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Close" type="Button" parent="." unique_id=842483477]
+layout_mode = 0
+offset_left = 637.0
+offset_top = 365.53223
+offset_right = 1085.0
+offset_bottom = 536.5322
+scale = Vector2(0.31917927, 0.29494056)
+theme_override_font_sizes/font_size = 119
+text = "Yes
+
+"
+icon = ExtResource("2_dfj6v")
+
+[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]

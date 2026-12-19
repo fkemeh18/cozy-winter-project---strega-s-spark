@@ -2,11 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://bohxlg6tidyv0" path="res://Scenes/Entities/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://dju8l3l7nnqw2" path="res://Scenes/main.gd" id="1_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="2_qplxx"]
 [ext_resource type="PackedScene" uid="uid://llfcsou8hjfd" path="res://Scenes/Interactables/item.tscn" id="3_8gbba"]
 [ext_resource type="PackedScene" uid="uid://dtrixpfgs4f1y" path="res://Scenes/Interactables/item_pop_up.tscn" id="5_kry3j"]
 [ext_resource type="AudioStream" uid="uid://c2h8isca2fys8" path="res://Assets/Audio/Dark Forest Full Song (wav version).wav" id="6_21xkr"]
 [ext_resource type="PackedScene" uid="uid://chgdf1adpx0od" path="res://Scenes/Entities/Enemies/LakeMonster.tscn" id="7_6bp64"]
+[ext_resource type="PackedScene" uid="uid://d2f1y3l8qxc82" path="res://Scenes/Interactables/toy_placement.tscn" id="7_344ge"]
 
 [node name="Main" type="Node2D" unique_id=222543966]
 script = ExtResource("1_jjvhh")
@@ -16,10 +16,7 @@ position = Vector2(476.00012, 521)
 scale = Vector2(2.9789965, 3.0109487)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=94321232]
-zoom = Vector2(0.45, 0.45)
-
-[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("2_qplxx")]
-position = Vector2(217, 204)
+zoom = Vector2(0.55, 0.55)
 
 [node name="Item" parent="." unique_id=1191549310 instance=ExtResource("3_8gbba")]
 modulate = Color(0, 1, 0, 1)
@@ -36,9 +33,14 @@ stream = ExtResource("6_21xkr")
 autoplay = true
 
 [node name="LakeMonster" parent="." unique_id=1591618769 node_paths=PackedStringArray("anchor") instance=ExtResource("7_6bp64")]
+position = Vector2(-549, -489)
 anchor = NodePath("../LakeMonsterAnchor")
 
 [node name="LakeMonsterAnchor" type="Marker2D" parent="." unique_id=1133641790]
 position = Vector2(0, -2)
 
+[node name="ToyPlacement" parent="." unique_id=185634895 instance=ExtResource("7_344ge")]
+position = Vector2(1110, 750)
+
 [connection signal="picked_up" from="Item" to="." method="_on_item_picked_up"]
+[connection signal="toy_placed" from="ToyPlacement" to="." method="_on_toy_placement_toy_placed"]

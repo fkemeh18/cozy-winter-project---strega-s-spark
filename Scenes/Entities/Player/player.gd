@@ -2,7 +2,8 @@ class_name Player
 extends CharacterBody2D
 
 const SPEED = 400.0
-var items : Array = []
+var items : Array[Globals.ITEMS] = []
+var toys : Array[Globals.TOYS] = [Globals.TOYS.WATER_TOY]
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D

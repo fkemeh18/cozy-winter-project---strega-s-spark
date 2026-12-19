@@ -235,8 +235,6 @@ autoplay = "idle"
 position = Vector2(-0.5, -0.5)
 scale = Vector2(0.597512, 0.94010466)
 shape = SubResource("CapsuleShape2D_5mb2i")
-animation = &"backwards"
-autoplay = "idle"
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1932604722]
 current = true

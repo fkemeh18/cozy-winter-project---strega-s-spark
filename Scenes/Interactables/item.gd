@@ -2,26 +2,19 @@ extends Collectable
 
 signal picked_up
 
-enum ITEMS {
-	FLOWER,
-	BUTTON,
-	RIBBON,
-	BALL
-}
-
-var item_type : ITEMS = ITEMS.FLOWER
+var item_type : Globals.ITEMS = Globals.ITEMS.FLOWER
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	match item_type:
-		ITEMS.FLOWER:
+		Globals.ITEMS.FLOWER:
 			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		ITEMS.BUTTON:
+		Globals.ITEMS.BUTTON:
 			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		ITEMS.RIBBON:
+		Globals.ITEMS.RIBBON:
 			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		ITEMS.BALL:
+		Globals.ITEMS.BALL:
 			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
 
 func collect(player : Player):

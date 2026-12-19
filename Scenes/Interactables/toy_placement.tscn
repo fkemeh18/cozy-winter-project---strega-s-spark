@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://d2f1y3l8qxc82"]
+
+[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="1_avl58"]
+[ext_resource type="Script" uid="uid://cyanaj30bid4t" path="res://Scenes/Interactables/toy_placement.gd" id="2_dxntg"]
+[ext_resource type="PackedScene" uid="uid://br3db3fij08gb" path="res://Scenes/Interactables/place_toy_pop_up.tscn" id="3_ytyhr"]
+
+[node name="ToyPlacement" unique_id=185634895 instance=ExtResource("1_avl58")]
+position = Vector2(0, -1)
+script = ExtResource("2_dxntg")
+toy = 0
+POP_UP_SCENE = ExtResource("3_ytyhr")
+
+[node name="Label" parent="." index="2" unique_id=1658812351]
+text = "[E] Place toy"
