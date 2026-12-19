@@ -11,13 +11,6 @@ script = ExtResource("1_jjvhh")
 position = Vector2(471.00003, 389)
 scale = Vector2(3, 3)
 
-[node name="LightFX" parent="Player" index="3" unique_id=1477739502]
-scale = Vector2(5.94, 5.94)
-enabled = false
-color = Color(1, 1, 1, 1)
-energy = 0.93
-blend_mode = 2
-
 [node name="InsideLevel" parent="." unique_id=97132943 instance=ExtResource("3_8gbba")]
 z_index = 1
 

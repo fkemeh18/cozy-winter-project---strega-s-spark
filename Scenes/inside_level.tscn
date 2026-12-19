@@ -14,8 +14,8 @@
 [ext_resource type="Texture2D" uid="uid://sa6blhhhgieo" path="res://Assets/Textures/environment/Overlay_(Gnome int).png" id="10_tvrdj"]
 [ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="12_5fa02"]
 [ext_resource type="AudioStream" uid="uid://kf701a1fgndd" path="res://Assets/Audio/Safe Place Updated wav version.wav" id="12_f3juq"]
-[ext_resource type="Script" uid="uid://5nixuj8akfox" path="res://Scenes/point_light_2d.gd" id="12_qsaei"]
 [ext_resource type="PackedScene" uid="uid://d4julq072jmek" path="res://Scenes/Interactables/door_pop_up.tscn" id="14_ftn5m"]
+[ext_resource type="PackedScene" uid="uid://clkobpbk0ghn4" path="res://Scenes/Torch/point_light_2d.tscn" id="15_ybddu"]
 [ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="16_i1q3u"]
 [ext_resource type="Texture2D" uid="uid://ddlhmc3rc0jet" path="res://Assets/Textures/flame_flicker/flame_flicker1.png" id="18_jiabc"]
 [ext_resource type="Texture2D" uid="uid://xovqngmsrqb8" path="res://Assets/Textures/flame_flicker/flame_flicker2.png" id="19_fvw6w"]
@@ -23,15 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://ds0n8xno3sjgw" path="res://Assets/Textures/flame_flicker/flame_flicker4.png" id="21_0q18w"]
 [ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="22_ybddu"]
 [ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="23_0q18w"]
-
-[sub_resource type="Gradient" id="Gradient_i1q3u"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_clqfu"]
-gradient = SubResource("Gradient_i1q3u")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(0.5, 0)
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_2mtqg"]
 frames = 4
@@ -150,13 +141,8 @@ z_index = 3
 position = Vector2(581, -464)
 texture = ExtResource("10_tvrdj")
 
-[node name="PointLight2D" type="PointLight2D" parent="Props" unique_id=219419844]
+[node name="PointLight2D" parent="Props" unique_id=1930519943 instance=ExtResource("15_ybddu")]
 position = Vector2(552.5926, -578.5185)
-scale = Vector2(5.2804666, 4.5655637)
-color = Color(1, 0, 0, 1)
-energy = 1.2
-texture = SubResource("GradientTexture2D_clqfu")
-script = ExtResource("12_qsaei")
 
 [node name="Collisions" type="StaticBody2D" parent="." unique_id=186632345]
 collision_layer = 8

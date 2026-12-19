@@ -11,7 +11,6 @@ func _on_inside_level_transition() -> void:
 	var curr_level = get_node("InsideLevel")
 	remove_child(curr_level)
 	
-	player.light_fx.energy = 1.15
 	player.light_fx.enabled = true
 	player.camera_2d.enabled = true
 	player.camera_2d.zoom = Vector2(0.55, 0.55)
@@ -24,6 +23,8 @@ func _on_inside_level_transition() -> void:
 	instance.connect("grabber_monster_is_calm", set_grabber_monster_is_calm)
 	instance.player = player
 	add_child(instance)
+	
+	Globals.is_outside = true
 	
 	if lake_monster_is_calm:
 		instance.lake_monster.become_calm()
@@ -44,6 +45,7 @@ func _on_outside_level_transition() -> void:
 	instance.name = "InsideLevel"
 	instance.connect("transition", _on_inside_level_transition)
 	add_child(instance)
+	Globals.is_outside = false
 	player.global_position = instance.spawn.global_position
 
 func set_lake_monster_is_calm():

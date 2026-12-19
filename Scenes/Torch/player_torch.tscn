@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://burhbfdn5g8rg"]
+
+[ext_resource type="PackedScene" uid="uid://clkobpbk0ghn4" path="res://Scenes/Torch/point_light_2d.tscn" id="1_fd03f"]
+[ext_resource type="Script" uid="uid://ktjt2ybak7ov" path="res://Scenes/Torch/player_torch.gd" id="2_jgx80"]
+
+[node name="PlayerTorch" unique_id=1930519943 instance=ExtResource("1_fd03f")]
+color = Color(1, 0.95805717, 0.23726952, 1)
+energy = 1.15
+script = ExtResource("2_jgx80")

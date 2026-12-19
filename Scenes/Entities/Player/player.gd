@@ -2,7 +2,7 @@ class_name Player
 extends CharacterBody2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
-@onready var light_fx: PointLight2D = $LightFX
+@onready var light_fx: PointLight2D = $PlayerTorch
 @onready var camera_2d: Camera2D = $Camera2D
 @onready var walking: AudioStreamPlayer = $Walking
 @onready var collecting_gathering: AudioStreamPlayer = $CollectingGathering

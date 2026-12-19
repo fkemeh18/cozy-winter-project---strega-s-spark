@@ -24,7 +24,7 @@ scale = Vector2(3.305, 3.305)
 energy = 0.3
 range_z_max = 3823
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=941089096]
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=941089096]
 
 [node name="InventoryBg" type="Sprite2D" parent="." unique_id=228293254]
 position = Vector2(-555, 328)

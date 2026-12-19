@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://clkobpbk0ghn4"]
+
+[ext_resource type="Script" uid="uid://5nixuj8akfox" path="res://Scenes/Torch/point_light_2d.gd" id="1_1rkh0"]
+
+[sub_resource type="Gradient" id="Gradient_i1q3u"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_clqfu"]
+gradient = SubResource("Gradient_i1q3u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="PointLight2D" type="PointLight2D" unique_id=1930519943]
+scale = Vector2(5.2804666, 4.5655637)
+color = Color(1, 0, 0, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_clqfu")
+script = ExtResource("1_1rkh0")

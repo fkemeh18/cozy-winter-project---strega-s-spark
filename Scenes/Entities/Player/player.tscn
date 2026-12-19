@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://cmuunnrr6kms6" path="res://Assets/Textures/player/IdleBackSprite-PlayerCharacter-Test.png" id="4_75l7y"]
 [ext_resource type="Texture2D" uid="uid://dqetu2gvjlrhj" path="res://Assets/Textures/player/WalkingFrontSpritewLantern-PlayerCharacter-Test-Sheet.png" id="4_y6hyn"]
 [ext_resource type="Texture2D" uid="uid://4kptux6f1gua" path="res://Assets/Textures/player/WalkingBackSprite-PlayerCharacter-Test-Sheet.png" id="7_i4twt"]
-[ext_resource type="PackedScene" uid="uid://cwb7t2ejvjrk6" path="res://Scenes/light_fx.tscn" id="8_5o8lj"]
 [ext_resource type="AudioStream" uid="uid://cius36xlcn6a2" path="res://Assets/Audio/Walking Louder.wav" id="10_0yfgq"]
+[ext_resource type="PackedScene" uid="uid://burhbfdn5g8rg" path="res://Scenes/Torch/player_torch.tscn" id="11_0fwr3"]
 [ext_resource type="AudioStream" uid="uid://dpsf65ma75ydk" path="res://Assets/Audio/Collecting_Gathering.wav" id="11_0yfgq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hkmxn"]
@@ -365,11 +365,6 @@ shape = SubResource("CapsuleShape2D_5mb2i")
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=1932604722]
 current = true
 
-[node name="LightFX" parent="." unique_id=1477739502 instance=ExtResource("8_5o8lj")]
-scale = Vector2(5.009511, 4.791394)
-color = Color(0.841693, 0.86195165, 0.69820416, 1)
-energy = 0.4
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1947728285]
 enabled = false
 zoom = Vector2(0.55, 0.55)
@@ -380,3 +375,5 @@ stream = ExtResource("10_0yfgq")
 [node name="CollectingGathering" type="AudioStreamPlayer" parent="." unique_id=1171627504]
 stream = ExtResource("11_0yfgq")
 volume_db = 2.0
+
+[node name="PlayerTorch" parent="." unique_id=1930519943 instance=ExtResource("11_0fwr3")]
