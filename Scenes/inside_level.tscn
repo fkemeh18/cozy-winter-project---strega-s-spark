@@ -13,7 +13,17 @@
 [ext_resource type="Texture2D" uid="uid://sa6blhhhgieo" path="res://Assets/Textures/environment/Overlay_(Gnome int).png" id="10_tvrdj"]
 [ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="12_5fa02"]
 [ext_resource type="AudioStream" uid="uid://kf701a1fgndd" path="res://Assets/Audio/Safe Place Updated wav version.wav" id="12_f3juq"]
+[ext_resource type="Script" uid="uid://5nixuj8akfox" path="res://Scenes/point_light_2d.gd" id="12_qsaei"]
 [ext_resource type="PackedScene" uid="uid://d4julq072jmek" path="res://Scenes/Interactables/door_pop_up.tscn" id="14_ftn5m"]
+
+[sub_resource type="Gradient" id="Gradient_i1q3u"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_clqfu"]
+gradient = SubResource("Gradient_i1q3u")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
 
 [node name="InsideLevel" type="Node2D" unique_id=97132943]
 script = ExtResource("1_5fa02")
@@ -67,8 +77,15 @@ z_index = 3
 position = Vector2(581, -464)
 texture = ExtResource("10_tvrdj")
 
+[node name="PointLight2D" type="PointLight2D" parent="Props" unique_id=219419844]
+position = Vector2(552.5926, -578.5185)
+scale = Vector2(5.2804666, 4.5655637)
+color = Color(1, 0, 0, 1)
+energy = 1.2
+texture = SubResource("GradientTexture2D_clqfu")
+script = ExtResource("12_qsaei")
+
 [node name="Collisions" type="StaticBody2D" parent="." unique_id=186632345]
-visible = false
 collision_layer = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions" unique_id=1146534455]
@@ -82,6 +99,7 @@ polygon = PackedVector2Array(415, 217, 310, 253, 263, 278, 228, 299, 226, 368, 2
 polygon = PackedVector2Array(821, 545, 832, 565, 863, 608, 1001, 695, 1058, 724, -9, 732, -11, 537)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Collisions" unique_id=259524013]
+position = Vector2(0, 1)
 polygon = PackedVector2Array(978, 456, 1103, 511, 1285, 584, 1282, 217, 870, 61, 818, 185, 873, 264, 853, 335, 860, 407)
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Collisions" unique_id=1666876472]

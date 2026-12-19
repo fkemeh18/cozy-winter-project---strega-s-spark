@@ -1,5 +1,12 @@
 extends Monster
 
+func _ready() -> void:
+	max_speed = 350.0
+	min_speed = 300.0
+	speed = min_speed
+	acceleration = 50.0
+	direction = Vector2.DOWN
+	
 func _process(delta: float) -> void:
 	if direction:
 		var movement_dir = "Up"

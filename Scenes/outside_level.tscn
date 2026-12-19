@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://vn53mvfimpwc" path="res://Scenes/Interactables/back_to_hut_pop_up.tscn" id="8_m4lu2"]
 [ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="8_n7bmi"]
 [ext_resource type="PackedScene" uid="uid://bkrvpye7ailvh" path="res://Scenes/Entities/Enemies/grabber_monster.tscn" id="10_m4lu2"]
+[ext_resource type="PackedScene" uid="uid://dr62f8pf0ytsg" path="res://Scenes/Entities/Enemies/moth_monster.tscn" id="10_mrqeh"]
 
 [node name="OutsideLevel" type="Node2D" unique_id=778815508]
 script = ExtResource("1_wcsrb")
@@ -22,7 +23,7 @@ autoplay = true
 position = Vector2(1330, 672)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1992854945]
-color = Color(0, 0, 0, 1)
+color = Color(0.09998595, 0.09998601, 0.099985994, 0.8117647)
 
 [node name="Hut" type="Node" parent="." unique_id=1385646206]
 
@@ -36,15 +37,15 @@ texture = ExtResource("8_n7bmi")
 
 [node name="Lake" type="Node" parent="." unique_id=102324107]
 
-[node name="LakeMonster" parent="Lake" unique_id=1591618769 node_paths=PackedStringArray("anchor") instance=ExtResource("6_n7bmi")]
-position = Vector2(-583, -624)
-anchor = NodePath("../LakeMonsterAnchor")
+[node name="ToyPlacement" parent="Lake" unique_id=185634895 instance=ExtResource("2_wcsrb")]
+position = Vector2(-783, 457)
 
 [node name="LakeMonsterAnchor" type="Marker2D" parent="Lake" unique_id=461781502]
 position = Vector2(-187, -104)
 
-[node name="ToyPlacement" parent="Lake" unique_id=185634895 instance=ExtResource("2_wcsrb")]
-position = Vector2(-783, 457)
+[node name="LakeMonster" parent="Lake" unique_id=1591618769 node_paths=PackedStringArray("anchor") instance=ExtResource("6_n7bmi")]
+position = Vector2(-583, -624)
+anchor = NodePath("../LakeMonsterAnchor")
 
 [node name="Item1" parent="Lake" unique_id=1935494688 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
@@ -83,26 +84,90 @@ POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="MothArea" type="Node" parent="." unique_id=1208582994]
 
-[node name="MothMonster" parent="MothArea" unique_id=480478179 node_paths=PackedStringArray("anchor") instance=ExtResource("6_n7bmi")]
-position = Vector2(3112, -382)
-anchor = NodePath("../MothAnchor")
+[node name="ToyPlacement" parent="MothArea" unique_id=729399280 instance=ExtResource("2_wcsrb")]
+position = Vector2(-783, 457)
+toy = 1
 
 [node name="MothAnchor" type="Marker2D" parent="MothArea" unique_id=88061726]
 position = Vector2(4168, -1073)
 
+[node name="MothMonster" parent="MothArea" unique_id=778893830 node_paths=PackedStringArray("anchor") instance=ExtResource("10_mrqeh")]
+position = Vector2(1880, -357)
+anchor = NodePath("../MothAnchor")
+
 [node name="GrabberArea" type="Node" parent="." unique_id=1383265503]
+
+[node name="ToyPlacement" parent="GrabberArea" unique_id=1348875312 instance=ExtResource("2_wcsrb")]
+position = Vector2(-783, 457)
+toy = 2
+
+[node name="GrabberAnchor" type="Marker2D" parent="GrabberArea" unique_id=1073402807]
+position = Vector2(904, 2249)
 
 [node name="GrabberMonster" parent="GrabberArea" unique_id=716383360 node_paths=PackedStringArray("anchor") instance=ExtResource("10_m4lu2")]
 position = Vector2(993, 1555)
 anchor = NodePath("../GrabberAnchor")
 
-[node name="GrabberAnchor" type="Marker2D" parent="GrabberArea" unique_id=1073402807]
-position = Vector2(904, 2249)
+[node name="GameOver" type="CanvasLayer" parent="." unique_id=2145354820]
+visible = false
+
+[node name="Control" type="Control" parent="GameOver" unique_id=424775947]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameOver/Control" unique_id=351923708]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1764706, 0, 0, 0.52156866)
+
+[node name="Label" type="Label" parent="GameOver/Control" unique_id=167356003]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.5
+offset_top = -11.5
+offset_right = 40.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "You died :("
+
+[node name="Button" type="Button" parent="GameOver/Control" unique_id=2012230208]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = 39.0
+offset_right = 38.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Respawn"
 
 [connection signal="closed" from="Hut/BackToHut" to="." method="_on_back_to_hut_closed"]
 [connection signal="toy_placed" from="Lake/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
+[connection signal="player_was_hit" from="Lake/LakeMonster" to="." method="_on_player_was_hit"]
 [connection signal="picked_up" from="Lake/Item1" to="." method="_on_item_picked_up"]
 [connection signal="picked_up" from="Lake/Item2" to="." method="_on_item_picked_up"]
 [connection signal="picked_up" from="Lake/Item3" to="." method="_on_item_picked_up"]
 [connection signal="picked_up" from="Lake/Item4" to="." method="_on_item_picked_up"]
 [connection signal="picked_up" from="Lake/Item5" to="." method="_on_item_picked_up"]
+[connection signal="toy_placed" from="MothArea/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
+[connection signal="player_was_hit" from="MothArea/MothMonster" to="." method="_on_player_was_hit"]
+[connection signal="toy_placed" from="GrabberArea/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
+[connection signal="player_was_hit" from="GrabberArea/GrabberMonster" to="." method="_on_player_was_hit"]
+[connection signal="pressed" from="GameOver/Control/Button" to="." method="_on_respawn_pressed"]

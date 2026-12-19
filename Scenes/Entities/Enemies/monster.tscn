@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dmg0m4xhtrdnk" path="res://Assets/Textures/enemies/Back-Walk-Sprite-Grabber.png" id="7_ouiew"]
 [ext_resource type="Texture2D" uid="uid://bqyd1nkx11nth" path="res://Assets/Textures/enemies/Idle-Sprite-LakeMonster.png" id="8_7yj7w"]
 [ext_resource type="Texture2D" uid="uid://cj5g5xk1pnf8r" path="res://Assets/Textures/enemies/Attack-Sprite-Mothman.png" id="9_tntgf"]
+[ext_resource type="Texture2D" uid="uid://b3i4w1ludw1gj" path="res://Assets/Textures/circle.png" id="13_clqfu"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fme60"]
 
@@ -163,6 +164,14 @@ region = Rect2(600, 0, 200, 200)
 atlas = ExtResource("7_ouiew")
 region = Rect2(800, 0, 200, 200)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fw2n"]
+atlas = ExtResource("8_7yj7w")
+region = Rect2(0, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clqfu"]
+atlas = ExtResource("8_7yj7w")
+region = Rect2(350, 0, 350, 250)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_icymx"]
 atlas = ExtResource("8_7yj7w")
 region = Rect2(0, 0, 350, 250)
@@ -262,7 +271,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_osgpn")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"grabber_attack_down",
 "speed": 8.0
 }, {
@@ -288,7 +297,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ojnw0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"grabber_attack_side",
 "speed": 8.0
 }, {
@@ -314,7 +323,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_m1etm")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"grabber_attack_up",
 "speed": 7.0
 }, {
@@ -378,8 +387,14 @@ animations = [{
 "name": &"grabber_chase_up",
 "speed": 5.0
 }, {
-"frames": [],
-"loop": 1,
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fw2n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clqfu")
+}],
+"loop": 0,
 "name": &"lake_attack",
 "speed": 5.0
 }, {
@@ -437,9 +452,9 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kx8bj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"moth_attack",
-"speed": 11.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -483,7 +498,7 @@ debug_color = Color(0.32104588, 0.6044481, 0.4574287, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862649845]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3sxjo")
-animation = &"grabber_chase_side"
+animation = &"lake_attack"
 autoplay = "lake_chase"
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=1470755592]
@@ -495,6 +510,7 @@ autostart = true
 
 [node name="AlertArea" type="Area2D" parent="." unique_id=598042587]
 scale = Vector2(1.2500155, 1.4512931)
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AlertArea" unique_id=559350450]
 scale = Vector2(67.72683, 58.925667)
@@ -503,10 +519,19 @@ debug_color = Color(0, 0.6, 0.69803923, 0.1882353)
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=210056096]
 scale = Vector2(21.58657, 23.44042)
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=9195373]
 shape = SubResource("CircleShape2D_rrqdw")
 debug_color = Color(0.93512666, 0.14163408, 0.53298056, 0.41960785)
+
+[node name="DeathZone" type="Area2D" parent="." unique_id=947558832]
+scale = Vector2(27.585764, 13.598599)
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DeathZone" unique_id=1437249495]
+shape = SubResource("CircleShape2D_rrqdw")
+debug_color = Color(0.9882353, 0, 0, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=663111487]
 offset_left = -26.000002
@@ -540,9 +565,17 @@ scale_amount_curve = SubResource("Curve_4fw2n")
 position = Vector2(1274, 125)
 bus = &"SoundEffects"
 
+[node name="Circle" type="Sprite2D" parent="." unique_id=1772896247]
+modulate = Color(1, 0, 0, 0.039215688)
+position = Vector2(-57, 19.000004)
+rotation = 2.7227137
+scale = Vector2(9.274701, 9.008722)
+texture = ExtResource("13_clqfu")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
 [connection signal="body_entered" from="AlertArea" to="." method="_on_alert_area_body_entered"]
 [connection signal="body_exited" from="AlertArea" to="." method="_on_alert_area_body_exited"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
-[connection signal="body_exited" from="AttackArea" to="." method="_on_attack_area_body_exited"]
+[connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]

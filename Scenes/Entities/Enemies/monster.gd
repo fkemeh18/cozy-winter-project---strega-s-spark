@@ -1,12 +1,15 @@
 extends CharacterBody2D
 class_name Monster
 
+signal player_was_hit
+
 enum States {
 	WANDER,
 	CHASE,
 	ATTACK,
 	RETURN
 }
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wander_timer: Timer = $WanderTimer
 @onready var attack_timer: Timer = $AttackTimer
@@ -14,6 +17,8 @@ enum States {
 @onready var hearts: CPUParticles2D = $Hearts
 @export var anchor : Marker2D
 @export var attack_controller : AttackController
+@onready var attack_area: Area2D = $AttackArea
+@onready var circle: Sprite2D = $Circle
 
 var current_state : States = States.WANDER
 var speed : float = 0.0
@@ -22,6 +27,7 @@ var acceleration : float = 60.0
 var max_speed : float = 450.0
 var min_speed : float = 250.0
 var is_calm : bool = false
+var target_pos_offset : Vector2 
 
 func _ready() -> void:
 	max_speed = 450.0
@@ -29,9 +35,13 @@ func _ready() -> void:
 	speed = min_speed
 	acceleration = 80.0
 	direction = Vector2.DOWN
+	target_pos_offset = Vector2.ZERO
 	
 func _physics_process(delta: float) -> void:
+	circle.rotate(0.2*delta)
 	if !is_calm:
+		var distance_to_player = global_position.distance_to(Globals.player_global_pos)
+		
 		match current_state:
 			
 			States.WANDER:
@@ -48,10 +58,9 @@ func _physics_process(delta: float) -> void:
 				modulate = Color.ORANGE
 				
 				speed += acceleration * delta
-				direction = global_position.direction_to(Globals.player_global_pos)
-				var distance_to_player = global_position.distance_to(Globals.player_global_pos)
+				direction = global_position.direction_to(Globals.player_global_pos + target_pos_offset)
 				
-				if distance_to_player < 200:
+				if distance_to_player < 300:
 					current_state = States.ATTACK
 					
 				if speed > max_speed:
@@ -64,6 +73,10 @@ func _physics_process(delta: float) -> void:
 				if attack_timer.is_stopped():
 					attack_timer.start()
 					attack()
+					
+				#if distance_to_player > 300:
+				#	current_state = States.CHASE
+					
 				
 			States.RETURN:
 				label.text = "return"
@@ -87,7 +100,9 @@ func _physics_process(delta: float) -> void:
 	position += direction * speed * delta
 	
 func attack():
-	pass #attack_controller.attack()
+	await get_tree().create_timer(1).timeout
+	if attack_area.get_overlapping_bodies().size() > 0:
+		player_was_hit.emit()
 
 func _on_wander_timer_timeout() -> void:
 	wander_timer.stop()
@@ -104,9 +119,15 @@ func _on_alert_area_body_exited(body: Node2D) -> void:
 func _on_attack_area_body_entered(body: Node2D) -> void:
 	current_state = States.ATTACK
 		
-func _on_attack_area_body_exited(body: Node2D) -> void:
-	current_state = States.CHASE
-
+func _on_animated_sprite_2d_animation_finished() -> void:
+	if "attack" in animated_sprite_2d.animation:
+		current_state = States.CHASE
+		
 func become_calm():
 	is_calm = true
 	hearts.emitting = true
+		 
+func _on_death_zone_body_entered(body: Node2D) -> void:
+	if !is_calm:
+		player_was_hit.emit()
+		queue_free()
