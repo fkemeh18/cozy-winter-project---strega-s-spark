@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dr3i4it5ymnio"]
+
+[ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_a6lua"]
+[ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="2_mmxgn"]
+
+[node name="LakeMonster" unique_id=1591618769 instance=ExtResource("1_a6lua")]
+
+[node name="MonsterSounds" parent="." index="8" unique_id=1560629571]
+stream = ExtResource("2_mmxgn")

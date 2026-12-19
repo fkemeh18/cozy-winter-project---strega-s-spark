@@ -351,9 +351,9 @@ script = ExtResource("1_4ffj5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800162171]
 sprite_frames = SubResource("SpriteFrames_qtr04")
-animation = &"idle_down"
+animation = &"walk_right"
 autoplay = "idle_side"
-frame_progress = 0.4077224
+frame_progress = 0.022230636
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=958191290]
 position = Vector2(-0.5, -0.5)
@@ -367,3 +367,7 @@ current = true
 scale = Vector2(3.06, 3.06)
 color = Color(0.841693, 0.86195165, 0.69820416, 1)
 energy = 0.4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1947728285]
+enabled = false
+zoom = Vector2(0.5, 0.5)

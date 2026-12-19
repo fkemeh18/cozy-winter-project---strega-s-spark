@@ -1,15 +1,20 @@
 class_name Player
 extends CharacterBody2D
 
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var light_fx: PointLight2D = $LightFX
+@onready var camera_2d: Camera2D = $Camera2D
+
 const SPEED = 400.0
 var items : Array[Globals.ITEMS] = []
 var toys : Array[Globals.TOYS] = [Globals.TOYS.WATER_TOY]
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 var _movement_dir : String
 
 func _ready():
+	camera_2d.enabled = false
+	light_fx.enabled = false
 	_movement_dir = "Down"
 	animated_sprite_2d.play("idle_side")
 	

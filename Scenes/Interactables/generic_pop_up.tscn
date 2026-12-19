@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_a48kn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qplxx"]
-font_size = 9
+font_size = 18
 outline_size = 9
 outline_color = Color(0.21960784, 0.24705882, 0.52156866, 1)
 shadow_size = 14
@@ -52,10 +52,10 @@ texture = ExtResource("2_a48kn")
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
 z_index = 1
 custom_minimum_size = Vector2(50, 200)
-offset_left = 636.0
-offset_top = 192.0
-offset_right = 782.0
-offset_bottom = 392.0
+offset_left = 635.0
+offset_top = 200.0
+offset_right = 781.0
+offset_bottom = 400.0
 text = "this is a generic interactable, wooooo. Generic interactable"
 label_settings = SubResource("LabelSettings_qplxx")
 horizontal_alignment = 1

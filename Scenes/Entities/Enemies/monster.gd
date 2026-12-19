@@ -1,5 +1,5 @@
 extends CharacterBody2D
-class_name LakeMonster
+class_name Monster
 
 enum States {
 	WANDER,
@@ -7,12 +7,13 @@ enum States {
 	ATTACK,
 	RETURN
 }
-
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var wander_timer: Timer = $WanderTimer
 @onready var attack_timer: Timer = $AttackTimer
 @onready var label: Label = $Label
 @onready var hearts: CPUParticles2D = $Hearts
 @export var anchor : Marker2D
+@export var attack_controller : AttackController
 
 var current_state : States = States.WANDER
 var speed : float = 0.0
@@ -20,7 +21,6 @@ var direction : Vector2 = Vector2.DOWN
 var acceleration : float = 60.0
 var max_speed : float = 450.0
 var min_speed : float = 250.0
-var slow_down_factor: float = 1
 var is_calm : bool = false
 
 func _ready() -> void:
@@ -84,17 +84,16 @@ func _physics_process(delta: float) -> void:
 			direction = [Vector2.LEFT, Vector2.RIGHT, Vector2(0.5,0.5), Vector2(-0.5,-0.5)].pick_random()			
 			speed = min_speed / 2
 		
-	position += direction * speed * delta * slow_down_factor
-
+	position += direction * speed * delta
+	
 func attack():
-	print("attack!")
+	pass #attack_controller.attack()
 
 func _on_wander_timer_timeout() -> void:
 	wander_timer.stop()
 
 func _on_attack_timer_timeout() -> void:
 	attack_timer.stop()
-	#current_state = States.WANDER
 
 func _on_alert_area_body_entered(body: Node2D) -> void:
 	current_state = States.CHASE

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://5qds3h7e7tbj"]
+
+[ext_resource type="Script" uid="uid://cyus8b7e2idld" path="res://Scenes/Entities/Enemies/attack_controller.gd" id="1_0nld5"]
+
+[node name="AttackController" type="Node2D" unique_id=190054171]
+script = ExtResource("1_0nld5")

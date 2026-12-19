@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bl7q55sorrbcu"
+path="res://.godot/imported/Achieve Craft.wav-688000638f35178bccc339e45264651e.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Achieve Craft.wav"
+dest_files=["res://.godot/imported/Achieve Craft.wav-688000638f35178bccc339e45264651e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

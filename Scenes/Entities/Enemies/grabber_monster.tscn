@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bkrvpye7ailvh"]
+
+[ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_fw50a"]
+[ext_resource type="Script" uid="uid://dcmgjdmr2xxfs" path="res://Scenes/Entities/Enemies/grabber_monster.gd" id="2_vavsb"]
+
+[node name="GrabberMonster" unique_id=1591618769 instance=ExtResource("1_fw50a")]
+script = ExtResource("2_vavsb")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
+animation = &"grabber_chase_side"

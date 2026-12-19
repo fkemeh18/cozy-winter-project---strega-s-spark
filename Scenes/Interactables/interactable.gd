@@ -1,6 +1,8 @@
 extends Area2D
 class_name Interactable
 
+signal closed
+
 var _show_interaction_label = false
 var can_interact : bool = true 
 @export var POP_UP_SCENE = preload("res://Scenes/Interactables/generic_pop_up.tscn")
@@ -36,6 +38,7 @@ func spawn_pop_up(player : Player) -> void:
 func pop_up_closed(player : Player):
 	player.can_move = true
 	can_interact = true
+	closed.emit()
 
 func _on_proximity_body_entered(body: Node2D) -> void:
 	if body is Player:

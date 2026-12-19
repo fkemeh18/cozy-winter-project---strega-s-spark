@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://dp67jvkiy73l6"]
+
+[ext_resource type="Script" uid="uid://c6qjkr0l1q4tm" path="res://Scenes/inside_level.gd" id="1_5fa02"]
+[ext_resource type="Texture2D" uid="uid://dan27il5vi7pc" path="res://Assets/Textures/environment/bookShelf+desk_overlay_(Gnome int).png" id="1_foqjc"]
+[ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="2_f3juq"]
+[ext_resource type="Texture2D" uid="uid://b03e4mh6whr1r" path="res://Assets/Textures/environment/Chimney_no_overlay_(Gnome int).png" id="3_5fa02"]
+[ext_resource type="Texture2D" uid="uid://duif2uv8a2rf" path="res://Assets/Textures/environment/Chimney_step_no_overlay_(Gnome int).png" id="4_ftn5m"]
+[ext_resource type="Texture2D" uid="uid://cyp5x0saov27q" path="res://Assets/Textures/environment/couch_no_overlay_(Gnome int).png" id="5_qsaei"]
+[ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="6_i1q3u"]
+[ext_resource type="Texture2D" uid="uid://c8xur3yaxlmed" path="res://Assets/Textures/environment/Floor+walls_no_overlay_(Gnome int).png" id="7_2mtqg"]
+[ext_resource type="Texture2D" uid="uid://bj2c7twhjk0d6" path="res://Assets/Textures/environment/Snow+shell_no_overlay_(Gnome int).png" id="8_pa2u8"]
+[ext_resource type="Texture2D" uid="uid://diqx5tsvxu64b" path="res://Assets/Textures/environment/Table_no_overlay_(Gnome int).png" id="9_rdyl6"]
+[ext_resource type="Texture2D" uid="uid://sa6blhhhgieo" path="res://Assets/Textures/environment/Overlay_(Gnome int).png" id="10_tvrdj"]
+[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="12_5fa02"]
+[ext_resource type="AudioStream" uid="uid://kf701a1fgndd" path="res://Assets/Audio/Safe Place Updated wav version.wav" id="12_f3juq"]
+[ext_resource type="PackedScene" uid="uid://d4julq072jmek" path="res://Scenes/Interactables/door_pop_up.tscn" id="14_ftn5m"]
+
+[node name="InsideLevel" type="Node2D" unique_id=97132943]
+script = ExtResource("1_5fa02")
+
+[node name="Props" type="Node2D" parent="." unique_id=1668178258]
+position = Vector2(-148, 1004)
+scale = Vector2(1.35, 1.35)
+
+[node name="BookShelf+deskOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=1582423733]
+position = Vector2(583, -474)
+texture = ExtResource("1_foqjc")
+
+[node name="ChestsNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=992316991]
+z_index = 3
+position = Vector2(583, -474)
+texture = ExtResource("2_f3juq")
+
+[node name="ChimneyNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=1333704001]
+position = Vector2(583, -474)
+texture = ExtResource("3_5fa02")
+
+[node name="ChimneyStepNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=1162533158]
+position = Vector2(583, -474)
+texture = ExtResource("4_ftn5m")
+
+[node name="TableNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2068723159]
+position = Vector2(582.99994, -474)
+texture = ExtResource("9_rdyl6")
+
+[node name="CouchNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2001468337]
+position = Vector2(583, -474)
+texture = ExtResource("5_qsaei")
+
+[node name="DoorNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=689470052]
+z_index = 3
+position = Vector2(584, -472)
+texture = ExtResource("6_i1q3u")
+
+[node name="Floor+wallsNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2055369579]
+position = Vector2(583, -474)
+texture = ExtResource("7_2mtqg")
+
+[node name="Snow+shellNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=735812175]
+z_index = 3
+position = Vector2(583, -474)
+texture = ExtResource("8_pa2u8")
+
+[node name="Overlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2002811744]
+modulate = Color(1, 0, 0, 0.5764706)
+z_index = 3
+position = Vector2(581, -464)
+texture = ExtResource("10_tvrdj")
+
+[node name="Collisions" type="StaticBody2D" parent="." unique_id=186632345]
+visible = false
+collision_layer = 8
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions" unique_id=1146534455]
+position = Vector2(419, 259)
+polygon = PackedVector2Array(57, -52, 140, -52, 252, 3, 235, 51, 236, 75, 268, 83, 304, 72, 349, 46, 407, 67, 434, 77, 433, 70, 432, -27, 340, -152, 182, -145, 38, -153, 13, -47)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions" unique_id=1922580922]
+polygon = PackedVector2Array(415, 217, 310, 253, 263, 278, 228, 299, 226, 368, 270, 431, 314, 492, 356, 500, 437, 519, 596, 514, 675, 479, 683, 502, 698, 522, 710, 558, 506, 569, 288, 552, 210, 491, 163, 419, 149, 272, 186, 156, 245, 77, 348, 54, 449, 87, 457, 109)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Collisions" unique_id=645407559]
+polygon = PackedVector2Array(821, 545, 832, 565, 863, 608, 1001, 695, 1058, 724, -9, 732, -11, 537)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Collisions" unique_id=259524013]
+polygon = PackedVector2Array(978, 456, 1103, 511, 1285, 584, 1282, 217, 870, 61, 818, 185, 873, 264, 853, 335, 860, 407)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Collisions" unique_id=1666876472]
+position = Vector2(-7, -10)
+polygon = PackedVector2Array(1111, 759, 1295, 763, 1295, 582, 1354, 583, 1347, 840, 1050, 839, 1057, 734)
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1070832483]
+stream = ExtResource("12_f3juq")
+autoplay = true
+
+[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
+position = Vector2(898, 513)
+scale = Vector2(1.740261, 1.5040337)
+POP_UP_SCENE = ExtResource("14_ftn5m")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=379816740]
+position = Vector2(754, 444)
+
+[connection signal="closed" from="Interactable" to="." method="_on_interactable_closed"]

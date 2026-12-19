@@ -2,7 +2,7 @@ extends Collectable
 
 signal picked_up
 
-var item_type : Globals.ITEMS = Globals.ITEMS.FLOWER
+@export var item_type : Globals.ITEMS = Globals.ITEMS.FLOWER
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 # Called when the node enters the scene tree for the first time.
