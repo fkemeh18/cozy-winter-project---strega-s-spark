@@ -1,3 +1,4 @@
+class_name Item
 extends Collectable
 
 signal picked_up
@@ -28,3 +29,4 @@ func collect(player : Player):
 	player.can_move = true
 	picked_up.emit(item_type)
 	queue_free()
+	
