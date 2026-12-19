@@ -3,7 +3,7 @@ class_name Inventory
 
 signal inv_closed
 
-@onready var items: GridContainer = $Items
+@onready var items: GridContainer = $CanvasLayer/Items
 var player_items : Array[Globals.ITEMS] = []
 
 # Called when the node enters the scene tree for the first time.
