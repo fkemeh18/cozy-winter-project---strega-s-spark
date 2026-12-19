@@ -10,10 +10,9 @@ script = ExtResource("2_iop65")
 disabled = true
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
-scale = Vector2(0.72, 0.72)
+scale = Vector2(1.805, 1.805)
 animation = &"moth_attack"
-frame = 13
-frame_progress = 1.0
+frame_progress = 0.34998193
 
 [node name="AttackTimer" parent="." index="3" unique_id=1161890877]
 wait_time = 2.0

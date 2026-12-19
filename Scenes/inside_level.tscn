@@ -14,7 +14,6 @@
 [ext_resource type="Texture2D" uid="uid://sa6blhhhgieo" path="res://Assets/Textures/environment/Overlay_(Gnome int).png" id="10_tvrdj"]
 [ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="12_5fa02"]
 [ext_resource type="AudioStream" uid="uid://kf701a1fgndd" path="res://Assets/Audio/Safe Place Updated wav version.wav" id="12_f3juq"]
-[ext_resource type="PackedScene" uid="uid://d4julq072jmek" path="res://Scenes/Interactables/door_pop_up.tscn" id="14_ftn5m"]
 [ext_resource type="PackedScene" uid="uid://clkobpbk0ghn4" path="res://Scenes/Torch/point_light_2d.tscn" id="15_ybddu"]
 [ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="16_i1q3u"]
 [ext_resource type="Texture2D" uid="uid://ddlhmc3rc0jet" path="res://Assets/Textures/flame_flicker/flame_flicker1.png" id="18_jiabc"]
@@ -56,10 +55,13 @@ offset_right = 1400.0
 offset_bottom = 873.0
 color = Color(0.28528273, 0.14302239, 0.015619945, 1)
 
-[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
+[node name="OpenDoor" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
 position = Vector2(898, 513)
 scale = Vector2(1.740261, 1.5040337)
-POP_UP_SCENE = ExtResource("14_ftn5m")
+POP_UP_SCENE = null
+
+[node name="Label" parent="OpenDoor" index="2" unique_id=1658812351]
+text = "[E] Open Door"
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=379816740]
 position = Vector2(754, 444)
@@ -216,4 +218,6 @@ orbit_velocity_max = 0.01
 scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_fvw6w")
 
-[connection signal="closed" from="Interactable" to="." method="_on_interactable_closed"]
+[connection signal="closed" from="OpenDoor" to="." method="_on_interactable_closed"]
+
+[editable path="OpenDoor"]

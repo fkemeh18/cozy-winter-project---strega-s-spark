@@ -12,8 +12,11 @@ func _process(delta):
 	var overlaps = _check_for_overlaping_player()
 	if overlaps is Player:
 		if _check_for_input() && can_interact:
-			spawn_pop_up(overlaps)
-			print("I'm selected by the player!")
+			if POP_UP_SCENE != null:
+				spawn_pop_up(overlaps)
+			else:
+				pop_up_closed(overlaps)
+			
 	else: pass
 
 func _check_for_overlaping_player() -> Player:

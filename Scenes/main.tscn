@@ -9,7 +9,7 @@ script = ExtResource("1_jjvhh")
 
 [node name="Player" parent="." unique_id=528007202 instance=ExtResource("1_jjgbg")]
 position = Vector2(471.00003, 389)
-scale = Vector2(3, 3)
+scale = Vector2(2, 2)
 
 [node name="InsideLevel" parent="." unique_id=97132943 instance=ExtResource("3_8gbba")]
 z_index = 1

@@ -13,8 +13,8 @@ func _on_inside_level_transition() -> void:
 	
 	player.light_fx.enabled = true
 	player.camera_2d.enabled = true
-	player.camera_2d.zoom = Vector2(0.55, 0.55)
-	
+	player.camera_2d.zoom = Vector2(0.6, 0.6)
+	player.scale = Vector2(3.5,3.5)
 	var instance = OUTSIDE.instantiate()
 	instance.name = "OutsideLevel"
 	instance.connect("transition", _on_outside_level_transition)
@@ -38,6 +38,7 @@ func _on_inside_level_transition() -> void:
 func _on_outside_level_transition() -> void:
 	var curr_level = get_node("OutsideLevel")
 	remove_child(curr_level)
+	player.scale = Vector2(2.5,2.5)
 	
 	player.camera_2d.enabled = false
 	player.light_fx.enabled = false
