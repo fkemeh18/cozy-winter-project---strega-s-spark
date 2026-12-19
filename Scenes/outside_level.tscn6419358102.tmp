@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cm506llyma2uj"]
+
+[ext_resource type="Script" uid="uid://dyejs3pjseeil" path="res://Scenes/outside_level.gd" id="1_wcsrb"]
+[ext_resource type="PackedScene" uid="uid://d2f1y3l8qxc82" path="res://Scenes/Interactables/toy_placement.tscn" id="2_wcsrb"]
+[ext_resource type="PackedScene" uid="uid://llfcsou8hjfd" path="res://Scenes/Interactables/item.tscn" id="3_0i06n"]
+[ext_resource type="PackedScene" uid="uid://dtrixpfgs4f1y" path="res://Scenes/Interactables/item_pop_up.tscn" id="4_ppvx8"]
+[ext_resource type="AudioStream" uid="uid://c2h8isca2fys8" path="res://Assets/Audio/Dark Forest Full Song (wav version).wav" id="5_n7bmi"]
+[ext_resource type="PackedScene" uid="uid://dr3i4it5ymnio" path="res://Scenes/Entities/Enemies/lake_monster.tscn" id="6_n7bmi"]
+[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="7_ppvx8"]
+[ext_resource type="PackedScene" uid="uid://vn53mvfimpwc" path="res://Scenes/Interactables/back_to_hut_pop_up.tscn" id="8_m4lu2"]
+[ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="8_n7bmi"]
+
+[node name="OutsideLevel" type="Node2D" unique_id=778815508]
+script = ExtResource("1_wcsrb")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=1402028113]
+stream = ExtResource("5_n7bmi")
+autoplay = true
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=747612145]
+position = Vector2(1330, 672)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1992854945]
+color = Color(0, 0, 0, 1)
+
+[node name="Hut" type="Node" parent="." unique_id=1385646206]
+
+[node name="BackToHut" parent="Hut" unique_id=21241932 instance=ExtResource("7_ppvx8")]
+position = Vector2(1348, 624)
+POP_UP_SCENE = ExtResource("8_m4lu2")
+
+[node name="ChestsNoOverlay(gnomeInt)" type="Sprite2D" parent="Hut" unique_id=1514703044]
+position = Vector2(1441, 513)
+texture = ExtResource("8_n7bmi")
+
+[node name="Lake" type="Node" parent="." unique_id=102324107]
+
+[node name="LakeMonster" parent="Lake" unique_id=1591618769 node_paths=PackedStringArray("anchor") instance=ExtResource("6_n7bmi")]
+position = Vector2(-1245, -1412)
+anchor = NodePath("../LakeMonsterAnchor")
+
+[node name="LakeMonsterAnchor" type="Marker2D" parent="Lake" unique_id=461781502]
+position = Vector2(-849, -892)
+
+[node name="ToyPlacement" parent="Lake" unique_id=185634895 instance=ExtResource("2_wcsrb")]
+position = Vector2(-1445, -331)
+
+[node name="Item1" parent="Lake" unique_id=1935494688 instance=ExtResource("3_0i06n")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(198, -581)
+collision_layer = 1
+item_type = 0
+POP_UP_SCENE = ExtResource("4_ppvx8")
+
+[node name="Item2" parent="Lake" unique_id=70173039 instance=ExtResource("3_0i06n")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-376, -1071)
+collision_layer = 1
+item_type = 1
+POP_UP_SCENE = ExtResource("4_ppvx8")
+
+[node name="Item3" parent="Lake" unique_id=189793215 instance=ExtResource("3_0i06n")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(496, -1130)
+collision_layer = 1
+item_type = 2
+POP_UP_SCENE = ExtResource("4_ppvx8")
+
+[node name="Item4" parent="Lake" unique_id=244865973 instance=ExtResource("3_0i06n")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(-19, -1397)
+collision_layer = 1
+item_type = 3
+POP_UP_SCENE = ExtResource("4_ppvx8")
+
+[node name="Item5" parent="Lake" unique_id=981748354 instance=ExtResource("3_0i06n")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(367, -1629)
+collision_layer = 1
+item_type = 2
+POP_UP_SCENE = ExtResource("4_ppvx8")
+
+[node name="MothArea" type="Node" parent="." unique_id=1208582994]
+
+[node name="LakeMonster" parent="MothArea" unique_id=480478179 instance=ExtResource("6_n7bmi")]
+position = Vector2(3203, -306)
+
+[node name="GrabberArea" type="Node" parent="." unique_id=1383265503]
+
+[node name="LakeMonster" parent="GrabberArea" unique_id=234593265 instance=ExtResource("6_n7bmi")]
+position = Vector2(3175, 2419)
+
+[connection signal="closed" from="Hut/BackToHut" to="." method="_on_back_to_hut_closed"]
+[connection signal="toy_placed" from="Lake/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
+[connection signal="picked_up" from="Lake/Item1" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="Lake/Item2" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="Lake/Item3" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="Lake/Item4" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="Lake/Item5" to="." method="_on_item_picked_up"]

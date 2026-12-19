@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dhmyl8qp8yskc"
+path="res://.godot/imported/Mechanical Typing Shorter.wav-d5605afec6de0cd940f78521c76218cc.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Mechanical Typing Shorter.wav"
+dest_files=["res://.godot/imported/Mechanical Typing Shorter.wav-d5605afec6de0cd940f78521c76218cc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -22,58 +22,55 @@ grow_vertical = 2
 scale = Vector2(1, 0.9930725)
 script = ExtResource("1_5lyiv")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1857894235]
-layout_mode = 0
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013203829]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1857894235]
 offset_left = 471.99994
-offset_top = 211.46489
+offset_top = 209.99997
 offset_right = 511.99994
-offset_bottom = 251.46489
+offset_bottom = 249.99997
 scale = Vector2(8.265992, 5.534798)
 color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=228414275]
-layout_mode = 0
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
 offset_left = 488.99997
-offset_top = 230.59746
+offset_top = 229.0
 offset_right = 617.0
-offset_bottom = 358.59747
+offset_bottom = 357.0
 texture = ExtResource("2_a7ybq")
 
-[node name="Label" type="Label" parent="." unique_id=1485771398]
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
 custom_minimum_size = Vector2(50, 200)
-layout_mode = 0
 offset_left = 636.0
-offset_top = 193.33936
+offset_top = 192.0
 offset_right = 782.0
-offset_bottom = 393.33936
+offset_bottom = 392.0
 text = "this ITEM  is very scary, wooooo. This ITEM is an ITEM"
 label_settings = SubResource("LabelSettings_qplxx")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CollectButton" type="Button" parent="." unique_id=1040719630]
-layout_mode = 0
+[node name="CollectButton" type="Button" parent="CanvasLayer" unique_id=1040719630]
 offset_left = 629.00006
-offset_top = 368.55313
+offset_top = 365.99997
 offset_right = 1158.0
-offset_bottom = 539.5531
+offset_bottom = 537.0
 scale = Vector2(0.31917927, 0.29494056)
 theme_override_font_sizes/font_size = 119
 text = "Collect"
 icon = ExtResource("2_a7ybq")
 
-[node name="Close" type="Button" parent="." unique_id=842483477]
-layout_mode = 0
+[node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
 offset_left = 480.0
-offset_top = 368.55313
+offset_top = 365.99997
 offset_right = 928.0
-offset_bottom = 539.5531
+offset_bottom = 537.0
 scale = Vector2(0.31917927, 0.29494056)
 theme_override_font_sizes/font_size = 119
 text = "Close
 "
 icon = ExtResource("2_a7ybq")
 
-[connection signal="pressed" from="CollectButton" to="." method="_on_collect_button_pressed"]
-[connection signal="pressed" from="Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/CollectButton" to="." method="_on_collect_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dr3i4it5ymnio"]
+
+[ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_a6lua"]
+[ext_resource type="Script" uid="uid://bjeuxumwsgmpf" path="res://Scenes/Entities/Enemies/lake_monster.gd" id="2_ihyex"]
+[ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="2_mmxgn"]
+[ext_resource type="PackedScene" uid="uid://cpn6akaxsmmx1" path="res://Scenes/Entities/Enemies/tentacle.tscn" id="4_26yey"]
+
+[node name="LakeMonster" unique_id=1591618769 instance=ExtResource("1_a6lua")]
+script = ExtResource("2_ihyex")
+
+[node name="AttackArea" parent="." index="5" unique_id=210056096]
+position = Vector2(0, 7)
+
+[node name="CollisionShape2D" parent="AttackArea" index="0" unique_id=9195373]
+position = Vector2(2.5478802, -0.2133069)
+scale = Vector2(2.411631, 2.0809538)
+
+[node name="CollisionShape2D" parent="DeathZone" parent_id_path=PackedInt32Array(947558832) index="0" unique_id=1437249495]
+scale = Vector2(0.9325766, 0.87575907)
+
+[node name="Tentacles" type="Node2D" parent="." index="9" unique_id=1249439085]
+
+[node name="Tentacle" parent="Tentacles" index="0" unique_id=1224242475 instance=ExtResource("4_26yey")]
+position = Vector2(-482, -343)
+scale = Vector2(14.81, 14.81)
+
+[node name="Tentacle2" parent="Tentacles" index="1" unique_id=702554156 instance=ExtResource("4_26yey")]
+position = Vector2(149, -356)
+scale = Vector2(26.875, 26.875)
+
+[node name="Tentacle3" parent="Tentacles" index="2" unique_id=510357433 instance=ExtResource("4_26yey")]
+position = Vector2(-653, 210)
+scale = Vector2(25.22, 25.22)
+
+[node name="Tentacle4" parent="Tentacles" index="3" unique_id=841485796 instance=ExtResource("4_26yey")]
+position = Vector2(451, 156)
+scale = Vector2(13.095, 13.095)
+
+[node name="MonsterSounds" parent="." index="10" unique_id=1560629571]
+stream = ExtResource("2_mmxgn")
+
+[node name="Circle" parent="." index="11" unique_id=1772896247]
+position = Vector2(46, -84)
+scale = Vector2(11.142104, 11.061291)
+
+[connection signal="player_hit" from="Tentacles/Tentacle" to="." method="_on_tentacle_player_hit"]
+[connection signal="player_hit" from="Tentacles/Tentacle2" to="." method="_on_tentacle_player_hit"]
+[connection signal="player_hit" from="Tentacles/Tentacle3" to="." method="_on_tentacle_player_hit"]
+[connection signal="player_hit" from="Tentacles/Tentacle4" to="." method="_on_tentacle_player_hit"]

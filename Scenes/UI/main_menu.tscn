@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dj6j0p6xqg4r5"]
 
 [ext_resource type="Theme" uid="uid://cax6gwx44pfon" path="res://Assets/Resources/Themes/base_theme.tres" id="1_kl2x8"]
-[ext_resource type="PackedScene" uid="uid://dlpxqm6s2pxha" path="res://Scenes/UI/button.tscn" id="1_lmbrl"]
+[ext_resource type="PackedScene" uid="uid://dlpxqm6s2pxha" path="res://Scenes/UI/UI Components/button.tscn" id="1_lmbrl"]
 [ext_resource type="Script" uid="uid://bmc8vsqcwuhp0" path="res://Scenes/UI/main_menu.gd" id="2_e1qle"]
 
 [node name="MainMenu" type="Control" unique_id=1813266274]
@@ -36,14 +36,21 @@ size_flags_vertical = 4
 layout_mode = 2
 theme_type_variation = &"RichTextLabelTitle"
 bbcode_enabled = true
-text = "[wave]Title Screen"
+text = "[wave]Main Menu"
 fit_content = true
 autowrap_mode = 0
 
-[node name="PlayButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1606474678 instance=ExtResource("1_lmbrl")]
+[node name="NewGameButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1606474678 instance=ExtResource("1_lmbrl")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
+text = "New Game"
+
+[node name="LoadGameButton2" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2127349730 instance=ExtResource("1_lmbrl")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Load Game"
 
 [node name="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1313835033 instance=ExtResource("1_lmbrl")]
 unique_name_in_owner = true

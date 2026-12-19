@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dfstb3ch3q0ho"]
+
+[ext_resource type="Texture2D" uid="uid://c5lwf452kk4ro" path="res://Assets/Textures/test_2.png" id="1_lc1oi"]
+[ext_resource type="PackedScene" uid="uid://bohxlg6tidyv0" path="res://Scenes/Entities/Player/player.tscn" id="2_8od7v"]
+[ext_resource type="Texture2D" uid="uid://3nwpdb2i2mkv" path="res://Assets/Textures/Inventory bg.PNG" id="3_qc4db"]
+[ext_resource type="Texture2D" uid="uid://c73u8i0w1p8hv" path="res://Assets/Textures/Hotbar.background.PNG" id="4_ys1qc"]
+
+[node name="Test" type="Node2D" unique_id=1912368608]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1694362513]
+offset_left = -163.0
+offset_top = -129.0
+offset_right = 797.0
+offset_bottom = 411.0
+scale = Vector2(2, 2)
+texture = ExtResource("1_lc1oi")
+
+[node name="Player" parent="." unique_id=528007202 instance=ExtResource("2_8od7v")]
+position = Vector2(640, 360)
+scale = Vector2(2, 2)
+
+[node name="LightFX" parent="Player" index="3" unique_id=1477739502]
+scale = Vector2(3.305, 3.305)
+energy = 0.3
+range_z_max = 3823
+
+[node name="Camera2D2" type="Camera2D" parent="Player" unique_id=941089096]
+
+[node name="InventoryBg" type="Sprite2D" parent="." unique_id=228293254]
+position = Vector2(-555, 328)
+scale = Vector2(2, 2)
+texture = ExtResource("3_qc4db")
+
+[node name="Hotbar_background" type="Sprite2D" parent="." unique_id=122870769]
+position = Vector2(-530, 790)
+scale = Vector2(2, 2)
+texture = ExtResource("4_ys1qc")
+
+[editable path="Player"]

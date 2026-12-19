@@ -3,15 +3,8 @@ class_name Inventory
 
 signal inv_closed
 
-enum ITEMS {
-	FLOWER,
-	BUTTON,
-	RIBBON,
-	BALL
-}
-
-@onready var items: GridContainer = $Items
-var player_items : Array = []
+@onready var items: GridContainer = $CanvasLayer/Items
+var player_items : Array[Globals.ITEMS] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,9 +16,9 @@ func add_item(item_name) -> void:
 	var texture = preload("res://Assets/Textures/icon.svg")
 	
 	match item_name:
-		ITEMS.FLOWER:
+		Globals.ITEMS.FLOWER:
 			texture = preload("res://Assets/Textures/icon.svg") # TODO change to flower, etc
-		ITEMS.RIBBON:
+		Globals.ITEMS.RIBBON:
 			texture = preload("res://Assets/Textures/icon.svg")
 	
 	inv_item_inst.texture = texture

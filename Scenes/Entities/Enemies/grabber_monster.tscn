@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bkrvpye7ailvh"]
+
+[ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_fw50a"]
+[ext_resource type="Script" uid="uid://dcmgjdmr2xxfs" path="res://Scenes/Entities/Enemies/grabber_monster.gd" id="2_vavsb"]
+
+[node name="GrabberMonster" unique_id=1591618769 instance=ExtResource("1_fw50a")]
+script = ExtResource("2_vavsb")
+
+[node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
+animation = &"grabber_chase_down"
+
+[node name="AttackArea" parent="." index="5" unique_id=210056096]
+scale = Vector2(24.305681, 26.00297)
+
+[node name="DeathZone" parent="." index="6" unique_id=947558832]
+scale = Vector2(17.682362, 8.64685)
+
+[node name="CollisionShape2D" parent="DeathZone" index="0" unique_id=1437249495]
+scale = Vector2(0.42780116, 1.6890237)
+
+[node name="Circle" parent="." index="10" unique_id=1772896247]
+position = Vector2(16, -19.000004)
+scale = Vector2(10.453908, 10.141638)

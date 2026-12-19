@@ -1,7 +1,7 @@
 extends Control
 
-@onready var label: Label = $Label
 signal closed
+@onready var label: Label = $CanvasLayer/Label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

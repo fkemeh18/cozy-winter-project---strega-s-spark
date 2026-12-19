@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cpn6akaxsmmx1"]
+
+[ext_resource type="Texture2D" uid="uid://n4bkalxkv0m7" path="res://Assets/Textures/enemies/Attack-Sprite-LakeMonster-Test-Sheet.png" id="1_6agdw"]
+[ext_resource type="Script" uid="uid://dxpy4um10v6b7" path="res://Scenes/Entities/Enemies/tentacle.gd" id="1_nniok"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryl25"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(0, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t7ip3"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(250, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fq5hq"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(500, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfoav"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(750, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wurm6"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(1000, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k1chw"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(1250, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkq2l"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(1500, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cjkp8"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(1750, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0vnx"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(2000, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_npo36"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(2250, 0, 250, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_188sh"]
+atlas = ExtResource("1_6agdw")
+region = Rect2(2500, 0, 250, 300)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_s1wt0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryl25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7ip3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fq5hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfoav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wurm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1chw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkq2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0vnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npo36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_188sh")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryl25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t7ip3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fq5hq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfoav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wurm6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k1chw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkq2l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cjkp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0vnx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_npo36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_188sh")
+}],
+"loop": 0,
+"name": &"attack_backwards",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rrqdw"]
+
+[node name="Tentacle" type="Area2D" unique_id=1224242475]
+collision_layer = 0
+script = ExtResource("1_nniok")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=73618569]
+position = Vector2(9.249998, -7.499998)
+scale = Vector2(0.089999996, 0.09)
+sprite_frames = SubResource("SpriteFrames_s1wt0")
+animation = &"attack_backwards"
+frame = 10
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2077713903]
+position = Vector2(16.986286, 4.487842)
+scale = Vector2(1.2266103, 0.977845)
+shape = SubResource("CircleShape2D_rrqdw")
+debug_color = Color(0.93512666, 0.14163408, 0.53298056, 0.41960785)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

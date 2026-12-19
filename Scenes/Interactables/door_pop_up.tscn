@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://d4julq072jmek"]
+
+[ext_resource type="Script" uid="uid://b27ra17nybbiu" path="res://Scenes/Interactables/generic_pop_up.gd" id="1_6opov"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_gvpsg"]
+[ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="3_3bx2w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_a48kn"]
+font_size = 25
+outline_size = 9
+outline_color = Color(0.21960784, 0.24705882, 0.52156866, 1)
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.5568628)
+
+[node name="DoorPopUp" type="Control" unique_id=1845811744]
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1, 0.9930725)
+script = ExtResource("1_6opov")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=256225265]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1857894235]
+offset_left = 471.99994
+offset_top = 209.99997
+offset_right = 511.99994
+offset_bottom = 249.99997
+scale = Vector2(8.265992, 5.534798)
+color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
+offset_left = -121.0
+offset_top = -90.0
+offset_right = 839.0
+offset_bottom = 450.0
+scale = Vector2(1.007622, 0.9920687)
+texture = ExtResource("3_3bx2w")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
+z_index = 1
+custom_minimum_size = Vector2(50, 200)
+offset_left = 636.0
+offset_top = 192.0
+offset_right = 782.0
+offset_bottom = 392.0
+text = "Open Door?"
+label_settings = SubResource("LabelSettings_a48kn")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
+offset_left = 634.0
+offset_top = 361.0
+offset_right = 1086.0
+offset_bottom = 532.0
+scale = Vector2(0.31917927, 0.29494056)
+theme_override_font_sizes/font_size = 119
+text = "Open
+"
+icon = ExtResource("2_gvpsg")
+
+[connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

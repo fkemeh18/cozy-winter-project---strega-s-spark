@@ -14,9 +14,10 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wdn4f")
 
-[node name="Background" type="GridContainer" parent="." unique_id=1857859812]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1192596328]
+
+[node name="Background" type="GridContainer" parent="CanvasLayer" unique_id=1857859812]
 modulate = Color(0, 0, 0, 1)
-layout_mode = 0
 offset_left = 431.00003
 offset_top = 129.0
 offset_right = 691.0
@@ -24,24 +25,23 @@ offset_bottom = 389.0
 scale = Vector2(1.2407408, 1.2364532)
 columns = 2
 
-[node name="TextureRect" type="TextureRect" parent="Background" unique_id=106043685]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Background" unique_id=106043685]
 layout_mode = 2
 texture = ExtResource("2_k5gp2")
 
-[node name="TextureRect2" type="TextureRect" parent="Background" unique_id=1856133726]
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Background" unique_id=1856133726]
 layout_mode = 2
 texture = ExtResource("2_k5gp2")
 
-[node name="TextureRect3" type="TextureRect" parent="Background" unique_id=460082405]
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Background" unique_id=460082405]
 layout_mode = 2
 texture = ExtResource("2_k5gp2")
 
-[node name="TextureRect4" type="TextureRect" parent="Background" unique_id=1271535504]
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/Background" unique_id=1271535504]
 layout_mode = 2
 texture = ExtResource("2_k5gp2")
 
-[node name="Items" type="GridContainer" parent="." unique_id=246370720]
-layout_mode = 0
+[node name="Items" type="GridContainer" parent="CanvasLayer" unique_id=246370720]
 offset_left = 449.0
 offset_top = 144.0
 offset_right = 734.0
@@ -50,8 +50,7 @@ theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 32
 columns = 2
 
-[node name="CloseButton" type="Button" parent="." unique_id=1816167609]
-layout_mode = 0
+[node name="CloseButton" type="Button" parent="CanvasLayer" unique_id=1816167609]
 offset_left = 699.0
 offset_top = 469.0
 offset_right = 749.0
@@ -59,4 +58,4 @@ offset_bottom = 500.0
 text = "Close
 "
 
-[connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/CloseButton" to="." method="_on_close_button_pressed"]

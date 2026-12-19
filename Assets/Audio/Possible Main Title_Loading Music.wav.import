@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bb5po8chl1nit"
+path="res://.godot/imported/Possible Main Title_Loading Music.wav-e8400df5ba37b272e65b45f6468d1bc6.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Possible Main Title_Loading Music.wav"
+dest_files=["res://.godot/imported/Possible Main Title_Loading Music.wav-e8400df5ba37b272e65b45f6468d1bc6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -5,11 +5,19 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_eke8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eke8s"]
-size = Vector2(106, 88)
+size = Vector2(172, 153)
+
+[sub_resource type="LabelSettings" id="LabelSettings_qsaei"]
+font_size = 18
+outline_size = 9
+outline_color = Color(0.21960784, 0.24705882, 0.52156866, 1)
+shadow_size = 14
+shadow_color = Color(0, 0, 0, 0.5568628)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ersoq"]
 
 [node name="Interactable" type="Area2D" unique_id=185634895]
+collision_layer = 4
 script = ExtResource("1_bkqcq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=884032170]
@@ -17,15 +25,18 @@ scale = Vector2(30, 30)
 texture = SubResource("CanvasTexture_eke8s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488714053]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_eke8s")
 
 [node name="Label" type="Label" parent="." unique_id=1658812351]
 visible = false
+z_index = 100
 offset_left = -44.0
 offset_top = -47.0
 offset_right = 32.0
 offset_bottom = -24.0
 text = "[E] Interact"
+label_settings = SubResource("LabelSettings_qsaei")
 horizontal_alignment = 1
 vertical_alignment = 1
 

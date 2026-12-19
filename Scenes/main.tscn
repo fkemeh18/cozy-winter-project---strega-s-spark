@@ -2,22 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bohxlg6tidyv0" path="res://Scenes/Entities/Player/player.tscn" id="1_jjgbg"]
 [ext_resource type="Script" uid="uid://dju8l3l7nnqw2" path="res://Scenes/main.gd" id="1_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="2_qplxx"]
-[ext_resource type="PackedScene" uid="uid://llfcsou8hjfd" path="res://Scenes/Interactables/item.tscn" id="3_8gbba"]
-[ext_resource type="PackedScene" uid="uid://dtrixpfgs4f1y" path="res://Scenes/Interactables/item_pop_up.tscn" id="5_kry3j"]
+[ext_resource type="PackedScene" uid="uid://dp67jvkiy73l6" path="res://Scenes/inside_level.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node2D" unique_id=222543966]
 script = ExtResource("1_jjvhh")
 
 [node name="Player" parent="." unique_id=528007202 instance=ExtResource("1_jjgbg")]
-position = Vector2(640, 360)
+position = Vector2(471.00003, 389)
+scale = Vector2(3, 3)
 
-[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("2_qplxx")]
-position = Vector2(300, 200)
+[node name="InsideLevel" parent="." unique_id=97132943 instance=ExtResource("3_8gbba")]
+z_index = 1
 
-[node name="Item" parent="." unique_id=1191549310 instance=ExtResource("3_8gbba")]
-modulate = Color(0, 1, 0, 1)
-position = Vector2(970, 375)
-POP_UP_SCENE = ExtResource("5_kry3j")
+[connection signal="transition" from="InsideLevel" to="." method="_on_inside_level_transition"]
 
-[connection signal="picked_up" from="Item" to="." method="_on_item_picked_up"]
+[editable path="Player"]
