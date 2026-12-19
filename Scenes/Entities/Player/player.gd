@@ -11,9 +11,9 @@ var _movement_dir : String
 
 func _ready():
 	_movement_dir = "Down"
-	animated_sprite_2d.play("idle")
+	animated_sprite_2d.play("idle_side")
 	
-func _physics_process(delta):
+func _physics_process(_delta):
 	Globals.player_global_pos = global_position
 	if can_move:
 		movement_input()
@@ -22,18 +22,24 @@ func _physics_process(delta):
 
 func movement_input():
 	var input_dir = Input.get_vector("Left", "Right", "Up", "Down")
-	velocity= input_dir * SPEED
+	velocity = input_dir * SPEED
 
 func movement_direction():
-	if Input.is_action_pressed("Left"):
-			_movement_dir = "Left"
-	if Input.is_action_pressed("Right"):
-			_movement_dir = "Right"
 	if Input.is_action_pressed("Up"):
-			_movement_dir = "Up"
-	if Input.is_action_pressed("Down"):
+		_movement_dir = "Up"
+		
+		if Input.is_action_pressed("Left"):
+				_movement_dir = "Up_Left"
+		elif Input.is_action_pressed("Right"):
+				_movement_dir = "Up_Right"
+				
+	elif Input.is_action_pressed("Left"):
+			_movement_dir = "Left"
+	elif Input.is_action_pressed("Right"):
+			_movement_dir = "Right"
+	elif Input.is_action_pressed("Down"):
 			_movement_dir = "Down"
-	
+			
 	play_movement_animation()
 
 func play_movement_animation():
@@ -49,6 +55,12 @@ func play_movement_animation():
 				animated_sprite_2d.play("walk_up")
 			"Down":
 				animated_sprite_2d.play("walk_down")
+			"Up_Right":
+				animated_sprite_2d.play("walk_sideways_up")
+				animated_sprite_2d.flip_h = false
+			"Up_Left":
+				animated_sprite_2d.play("walk_sideways_up")
+				animated_sprite_2d.flip_h = true
 	else:
 		match _movement_dir:
 			"Left":

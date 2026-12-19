@@ -19,6 +19,11 @@ texture = ExtResource("1_lc1oi")
 position = Vector2(640, 360)
 scale = Vector2(2, 2)
 
+[node name="LightFX" parent="Player" index="3" unique_id=1477739502]
+scale = Vector2(3.305, 3.305)
+energy = 0.3
+range_z_max = 3823
+
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=941089096]
 
 [node name="InventoryBg" type="Sprite2D" parent="." unique_id=228293254]

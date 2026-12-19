@@ -16,8 +16,14 @@ color = Color(0, 0, 0, 1)
 
 [node name="Player" parent="." unique_id=528007202 instance=ExtResource("1_jjgbg")]
 position = Vector2(476.00012, 521)
-scale = Vector2(2.9789965, 3.0109487)
+scale = Vector2(3, 3)
 collision_mask = 1
+
+[node name="LightFX" parent="Player" index="3" unique_id=1477739502]
+scale = Vector2(4.56, 4.56)
+color = Color(1, 1, 1, 1)
+energy = 1.15
+blend_mode = 2
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=94321232]
 zoom = Vector2(0.55, 0.55)
@@ -48,3 +54,5 @@ position = Vector2(1110, 750)
 
 [connection signal="picked_up" from="Item" to="." method="_on_item_picked_up"]
 [connection signal="toy_placed" from="ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
+
+[editable path="Player"]
