@@ -11,6 +11,7 @@ func _ready():
 	animated_sprite_2d.play("idle")
 	
 func _physics_process(delta):
+	Globals.player_global_pos = global_position
 	if can_move:
 		movement_input()
 		move_and_slide()

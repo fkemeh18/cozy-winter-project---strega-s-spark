@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgfl3pa8dln33"
-path="res://.godot/imported/IdleSprite-PlayerCharacter-Test-Sheet.png-6ef17dfa871d3fa2560fb4bcd377c7af.ctex"
+uid="uid://dqetu2gvjlrhj"
+path="res://.godot/imported/WalkingFrontSpritewLantern-PlayerCharacter-Test-Sheet.png-98896e2dadb46d16039a2a36982e0010.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/IdleSprite-PlayerCharacter-Test-Sheet.png"
-dest_files=["res://.godot/imported/IdleSprite-PlayerCharacter-Test-Sheet.png-6ef17dfa871d3fa2560fb4bcd377c7af.ctex"]
+source_file="res://Assets/Textures/player/WalkingFrontSpritewLantern-PlayerCharacter-Test-Sheet.png"
+dest_files=["res://.godot/imported/WalkingFrontSpritewLantern-PlayerCharacter-Test-Sheet.png-98896e2dadb46d16039a2a36982e0010.ctex"]
 
 [params]
 

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c8m33l6dot75q"
+path="res://.godot/imported/Safe Place Song.wav-e4f4d0ec13c2a421b10ceb76324ecd0b.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Safe Place Song.wav"
+dest_files=["res://.godot/imported/Safe Place Song.wav-e4f4d0ec13c2a421b10ceb76324ecd0b.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

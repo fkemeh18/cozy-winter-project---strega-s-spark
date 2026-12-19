@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4kptux6f1gua"
-path="res://.godot/imported/WalkingBackSprite-PlayerCharacter-Test-Sheet.png-ce46235690ecffb3820b15db2f64bb01.ctex"
+uid="uid://dm1c7laqtq6bs"
+path="res://.godot/imported/Idle-Sprite-LakeMonster-Test-Sheet.png-844734c6704d9621b35aa5dfae677aa1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Textures/WalkingBackSprite-PlayerCharacter-Test-Sheet.png"
-dest_files=["res://.godot/imported/WalkingBackSprite-PlayerCharacter-Test-Sheet.png-ce46235690ecffb3820b15db2f64bb01.ctex"]
+source_file="res://Assets/Textures/enemies/Idle-Sprite-LakeMonster-Test-Sheet.png"
+dest_files=["res://.godot/imported/Idle-Sprite-LakeMonster-Test-Sheet.png-844734c6704d9621b35aa5dfae677aa1.ctex"]
 
 [params]
 

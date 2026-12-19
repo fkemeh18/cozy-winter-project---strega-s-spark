@@ -5,11 +5,12 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_eke8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eke8s"]
-size = Vector2(106, 88)
+size = Vector2(172, 153)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ersoq"]
 
 [node name="Interactable" type="Area2D" unique_id=185634895]
+collision_layer = 4
 script = ExtResource("1_bkqcq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=884032170]
@@ -17,6 +18,7 @@ scale = Vector2(30, 30)
 texture = SubResource("CanvasTexture_eke8s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=488714053]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_eke8s")
 
 [node name="Label" type="Label" parent="." unique_id=1658812351]
