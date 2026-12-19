@@ -10,6 +10,7 @@ var can_move : bool = true
 var _movement_dir : String
 
 func _ready():
+	_movement_dir = "Down"
 	animated_sprite_2d.play("idle")
 	
 func _physics_process(delta):
@@ -36,18 +37,30 @@ func movement_direction():
 	play_movement_animation()
 
 func play_movement_animation():
-	match _movement_dir:
-		"Left":
-			animated_sprite_2d.play("sideways")
-			animated_sprite_2d.flip_h = true
-		"Right":
-			animated_sprite_2d.play("sideways")
-			animated_sprite_2d.flip_h = false
-		"Up":
-			animated_sprite_2d.play("backwards")
-		"Down":
-			animated_sprite_2d.play("sideways")
-			animated_sprite_2d.flip_h = false
+	if velocity:
+		match _movement_dir:
+			"Left":
+				animated_sprite_2d.play("walk_right")
+				animated_sprite_2d.flip_h = true
+			"Right":
+				animated_sprite_2d.play("walk_right")
+				animated_sprite_2d.flip_h = false
+			"Up":
+				animated_sprite_2d.play("walk_up")
+			"Down":
+				animated_sprite_2d.play("walk_down")
+	else:
+		match _movement_dir:
+			"Left":
+				animated_sprite_2d.play("idle_side")
+				animated_sprite_2d.flip_h = true
+			"Right":
+				animated_sprite_2d.play("idle_side")
+				animated_sprite_2d.flip_h = false
+			"Up":
+				animated_sprite_2d.play("idle_up")
+			"Down":
+				animated_sprite_2d.play("idle_down")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Inventory") && can_move:
