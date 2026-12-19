@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="2_f3juq"]
 [ext_resource type="Texture2D" uid="uid://b03e4mh6whr1r" path="res://Assets/Textures/environment/Chimney_no_overlay_(Gnome int).png" id="3_5fa02"]
 [ext_resource type="Texture2D" uid="uid://duif2uv8a2rf" path="res://Assets/Textures/environment/Chimney_step_no_overlay_(Gnome int).png" id="4_ftn5m"]
+[ext_resource type="PackedScene" uid="uid://b71u5wo58nhpt" path="res://Scenes/Interactables/hoverable.tscn" id="5_2mtqg"]
 [ext_resource type="Texture2D" uid="uid://cyp5x0saov27q" path="res://Assets/Textures/environment/couch_no_overlay_(Gnome int).png" id="5_qsaei"]
 [ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="6_i1q3u"]
 [ext_resource type="Texture2D" uid="uid://c8xur3yaxlmed" path="res://Assets/Textures/environment/Floor+walls_no_overlay_(Gnome int).png" id="7_2mtqg"]
@@ -15,6 +16,13 @@
 [ext_resource type="AudioStream" uid="uid://kf701a1fgndd" path="res://Assets/Audio/Safe Place Updated wav version.wav" id="12_f3juq"]
 [ext_resource type="Script" uid="uid://5nixuj8akfox" path="res://Scenes/point_light_2d.gd" id="12_qsaei"]
 [ext_resource type="PackedScene" uid="uid://d4julq072jmek" path="res://Scenes/Interactables/door_pop_up.tscn" id="14_ftn5m"]
+[ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="16_i1q3u"]
+[ext_resource type="Texture2D" uid="uid://ddlhmc3rc0jet" path="res://Assets/Textures/flame_flicker/flame_flicker1.png" id="18_jiabc"]
+[ext_resource type="Texture2D" uid="uid://xovqngmsrqb8" path="res://Assets/Textures/flame_flicker/flame_flicker2.png" id="19_fvw6w"]
+[ext_resource type="Texture2D" uid="uid://d0cvun6stva67" path="res://Assets/Textures/flame_flicker/flame_flicker3.png" id="20_ybddu"]
+[ext_resource type="Texture2D" uid="uid://ds0n8xno3sjgw" path="res://Assets/Textures/flame_flicker/flame_flicker4.png" id="21_0q18w"]
+[ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="22_ybddu"]
+[ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="23_0q18w"]
 
 [sub_resource type="Gradient" id="Gradient_i1q3u"]
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
@@ -25,8 +33,45 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_2mtqg"]
+frames = 4
+frame_0/texture = ExtResource("18_jiabc")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("19_fvw6w")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("20_ybddu")
+frame_2/duration = 0.1
+frame_3/texture = ExtResource("21_0q18w")
+frame_3/duration = 0.1
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_jiabc"]
+frames = 2
+frame_0/texture = ExtResource("22_ybddu")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("23_0q18w")
+frame_1/duration = 0.1
+
+[sub_resource type="Curve" id="Curve_fvw6w"]
+_data = [Vector2(0.0021413267, 0.015706897), 0.0, 0.0, 0, 0, Vector2(0.98715204, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="InsideLevel" type="Node2D" unique_id=97132943]
 script = ExtResource("1_5fa02")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=399162757]
+offset_left = -147.0
+offset_top = -170.0
+offset_right = 1400.0
+offset_bottom = 873.0
+color = Color(0.28528273, 0.14302239, 0.015619945, 1)
+
+[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
+position = Vector2(898, 513)
+scale = Vector2(1.740261, 1.5040337)
+POP_UP_SCENE = ExtResource("14_ftn5m")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=379816740]
+position = Vector2(754, 444)
 
 [node name="Props" type="Node2D" parent="." unique_id=1668178258]
 position = Vector2(-148, 1004)
@@ -36,31 +81,59 @@ scale = Vector2(1.35, 1.35)
 position = Vector2(583, -474)
 texture = ExtResource("1_foqjc")
 
+[node name="HoverableComponent" parent="Props/BookShelf+deskOverlay(gnomeInt)" unique_id=1157065030 instance=ExtResource("5_2mtqg")]
+position = Vector2(-252.62962, -107.48146)
+scale = Vector2(10.04904, 10.194222)
+
 [node name="ChestsNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=992316991]
 z_index = 3
 position = Vector2(583, -474)
 texture = ExtResource("2_f3juq")
 
+[node name="HoverableComponent" parent="Props/ChestsNoOverlay(gnomeInt)" unique_id=1964070981 instance=ExtResource("5_2mtqg")]
+position = Vector2(-94.1111, 92.51853)
+scale = Vector2(13.098766, 7.1490364)
+
 [node name="ChimneyNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=1333704001]
 position = Vector2(583, -474)
 texture = ExtResource("3_5fa02")
+
+[node name="HoverableComponent" parent="Props/ChimneyNoOverlay(gnomeInt)" unique_id=2055127731 instance=ExtResource("5_2mtqg")]
+position = Vector2(-34.111107, -78.59256)
+scale = Vector2(1.9006218, 1.71286)
 
 [node name="ChimneyStepNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=1162533158]
 position = Vector2(583, -474)
 texture = ExtResource("4_ftn5m")
 
+[node name="HoverableComponent" parent="Props/ChimneyStepNoOverlay(gnomeInt)" unique_id=410428149 instance=ExtResource("5_2mtqg")]
+position = Vector2(-31.8889, -91.185165)
+scale = Vector2(4.4655256, 3.6711688)
+
 [node name="TableNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2068723159]
 position = Vector2(582.99994, -474)
 texture = ExtResource("9_rdyl6")
+
+[node name="HoverableComponent" parent="Props/TableNoOverlay(gnomeInt)" unique_id=476966704 instance=ExtResource("5_2mtqg")]
+position = Vector2(17.740799, -6.740711)
+scale = Vector2(5.4683204, 6.154861)
 
 [node name="CouchNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2001468337]
 position = Vector2(583, -474)
 texture = ExtResource("5_qsaei")
 
+[node name="HoverableComponent" parent="Props/CouchNoOverlay(gnomeInt)" unique_id=1226521819 instance=ExtResource("5_2mtqg")]
+position = Vector2(121.44444, -63.03701)
+scale = Vector2(8.879976, 8.907275)
+
 [node name="DoorNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=689470052]
 z_index = 3
 position = Vector2(584, -472)
 texture = ExtResource("6_i1q3u")
+
+[node name="HoverableComponent" parent="Props/DoorNoOverlay(gnomeInt)" unique_id=1774002948 instance=ExtResource("5_2mtqg")]
+position = Vector2(150.81477, 66.814835)
+scale = Vector2(10.04904, 10.194222)
 
 [node name="Floor+wallsNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=2055369579]
 position = Vector2(583, -474)
@@ -90,7 +163,7 @@ collision_layer = 8
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions" unique_id=1146534455]
 position = Vector2(419, 259)
-polygon = PackedVector2Array(57, -52, 140, -52, 252, 3, 235, 51, 236, 75, 268, 83, 304, 72, 349, 46, 407, 67, 434, 77, 433, 70, 432, -27, 340, -152, 182, -145, 38, -153, 13, -47)
+polygon = PackedVector2Array(57, -52, 140, -52, 225, 17, 216, 55, 231, 78, 268, 83, 304, 72, 349, 46, 407, 67, 434, 77, 433, 70, 432, -27, 340, -152, 182, -145, 38, -153, 13, -47)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions" unique_id=1922580922]
 polygon = PackedVector2Array(415, 217, 310, 253, 263, 278, 228, 299, 226, 368, 270, 431, 314, 492, 356, 500, 437, 519, 596, 514, 675, 479, 683, 502, 698, 522, 710, 558, 506, 569, 288, 552, 210, 491, 163, 419, 149, 272, 186, 156, 245, 77, 348, 54, 449, 87, 457, 109)
@@ -110,12 +183,49 @@ polygon = PackedVector2Array(1111, 759, 1295, 763, 1295, 582, 1354, 583, 1347, 8
 stream = ExtResource("12_f3juq")
 autoplay = true
 
-[node name="Interactable" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
-position = Vector2(898, 513)
-scale = Vector2(1.740261, 1.5040337)
-POP_UP_SCENE = ExtResource("14_ftn5m")
+[node name="WindSounds" type="AudioStreamPlayer" parent="." unique_id=1059202981]
+stream = ExtResource("16_i1q3u")
+volume_db = -20.0
+autoplay = true
 
-[node name="Spawn" type="Marker2D" parent="." unique_id=379816740]
-position = Vector2(754, 444)
+[node name="FlameFlicker" type="CPUParticles2D" parent="." unique_id=651564968]
+position = Vector2(605, 223)
+amount = 1
+texture = SubResource("AnimatedTexture_2mtqg")
+lifetime = 0.3
+gravity = Vector2(0, -480)
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+color = Color(1, 1, 1, 0.34509805)
+
+[node name="Snow1" type="CPUParticles2D" parent="." unique_id=977201104]
+z_index = 3
+position = Vector2(-29, -78)
+amount = 100
+texture = SubResource("AnimatedTexture_jiabc")
+lifetime = 4.0
+direction = Vector2(1, 1)
+gravity = Vector2(0, 100)
+initial_velocity_min = 52.5
+initial_velocity_max = 448.33
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_fvw6w")
+
+[node name="Snow3" type="CPUParticles2D" parent="." unique_id=1313754466]
+z_index = 3
+position = Vector2(1274, 10)
+amount = 100
+texture = SubResource("AnimatedTexture_jiabc")
+lifetime = 5.0
+direction = Vector2(-1, 0)
+gravity = Vector2(0, 50)
+initial_velocity_min = 27.5
+initial_velocity_max = 310.83
+orbit_velocity_min = -0.01
+orbit_velocity_max = 0.01
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_fvw6w")
 
 [connection signal="closed" from="Interactable" to="." method="_on_interactable_closed"]

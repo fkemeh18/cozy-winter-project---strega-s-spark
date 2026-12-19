@@ -5,6 +5,7 @@ signal lake_monster_is_calm
 signal moth_monster_is_calm
 signal grabber_monster_is_calm
 
+@onready var fail: AudioStreamPlayer = $GameOver/Fail
 @onready var lake_monster: Monster = $Lake/LakeMonster
 @onready var moth_monster: Monster = $MothArea/MothMonster
 @onready var grabber_monster: Monster = $GrabberArea/GrabberMonster
@@ -13,7 +14,7 @@ signal grabber_monster_is_calm
 @export var player : Player
 
 func _on_item_picked_up(item) -> void:
-	player.items.push_back(item)
+	player.update_items(item)
 
 func _on_toy_placement_toy_placed(toy : Globals.TOYS) -> void:
 	match toy:
@@ -32,8 +33,14 @@ func _on_toy_placement_toy_placed(toy : Globals.TOYS) -> void:
 
 func _on_back_to_hut_closed() -> void:
 	transition.emit()
+@onready var wind: AudioStreamPlayer = $Wind
+@onready var background_music: AudioStreamPlayer = $BackgroundMusic
 
 func _on_player_was_hit() -> void:
+	wind.stop()
+	background_music.pitch_scale = 0.8
+	background_music.volume_db = -5.0
+	fail.play()
 	lake_monster.set_physics_process(false)
 	moth_monster.set_physics_process(false)
 	grabber_monster.set_physics_process(false)

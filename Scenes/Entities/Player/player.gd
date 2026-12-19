@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 @onready var light_fx: PointLight2D = $LightFX
 @onready var camera_2d: Camera2D = $Camera2D
+@onready var walking: AudioStreamPlayer = $Walking
+@onready var collecting_gathering: AudioStreamPlayer = $CollectingGathering
 
 const SPEED = 400.0
 var items : Array[Globals.ITEMS] = []
@@ -49,6 +51,8 @@ func movement_direction():
 
 func play_movement_animation():
 	if velocity:
+		if !walking.playing:
+			walking.play()
 		match _movement_dir:
 			"Left":
 				animated_sprite_2d.play("walk_right")
@@ -67,6 +71,8 @@ func play_movement_animation():
 				animated_sprite_2d.play("walk_sideways_up")
 				animated_sprite_2d.flip_h = true
 	else:
+		walking.stop()
+		
 		match _movement_dir:
 			"Left":
 				animated_sprite_2d.play("idle_side")
@@ -92,3 +98,9 @@ func spawn_inventory():
 
 func inv_closed():
 	can_move = true
+
+func update_items(new_item):
+	items.push_back(new_item)
+	collecting_gathering.pitch_scale = randf_range(0.9, 1.1)
+	collecting_gathering.play()
+	

@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="8_n7bmi"]
 [ext_resource type="PackedScene" uid="uid://bkrvpye7ailvh" path="res://Scenes/Entities/Enemies/grabber_monster.tscn" id="10_m4lu2"]
 [ext_resource type="PackedScene" uid="uid://dr62f8pf0ytsg" path="res://Scenes/Entities/Enemies/moth_monster.tscn" id="10_mrqeh"]
+[ext_resource type="AudioStream" uid="uid://cvd834x7m52r4" path="res://Assets/Audio/Fail.wav" id="12_fjqny"]
+[ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="13_aoeve"]
 
 [node name="OutsideLevel" type="Node2D" unique_id=778815508]
 script = ExtResource("1_wcsrb")
@@ -157,6 +159,14 @@ offset_bottom = 70.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Respawn"
+
+[node name="Fail" type="AudioStreamPlayer" parent="GameOver" unique_id=427668401]
+stream = ExtResource("12_fjqny")
+
+[node name="Wind" type="AudioStreamPlayer" parent="." unique_id=1441767955]
+stream = ExtResource("13_aoeve")
+volume_db = -5.0
+autoplay = true
 
 [connection signal="closed" from="Hut/BackToHut" to="." method="_on_back_to_hut_closed"]
 [connection signal="toy_placed" from="Lake/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
