@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Recipe" format=3 uid="uid://sgddf1wbpjl2"]
+
+[ext_resource type="Script" uid="uid://b8n65g48emhsp" path="res://Crafting/toy.gd" id="1_5h42u"]
+[ext_resource type="Script" uid="uid://b6avnrkxw0f0r" path="res://Crafting/recipe.gd" id="1_qxgcp"]
+[ext_resource type="Texture2D" uid="uid://niv7bdl8uo86" path="res://Assets/Textures/Lantern.png" id="2_lxg54"]
+
+[sub_resource type="Resource" id="Resource_5h42u"]
+script = ExtResource("1_5h42u")
+texture = ExtResource("2_lxg54")
+title = "TestProduct"
+metadata/_custom_type_script = "uid://b8n65g48emhsp"
+
+[resource]
+script = ExtResource("1_qxgcp")
+item_ingredients = Dictionary[int, int]({
+1: 1,
+2: 3
+})
+final_product = SubResource("Resource_5h42u")
+metadata/_custom_type_script = "uid://b6avnrkxw0f0r"

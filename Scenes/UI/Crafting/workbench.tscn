@@ -1,0 +1,884 @@
+[gd_scene format=3 uid="uid://b4vb6gu4i8v6l"]
+
+[ext_resource type="Script" uid="uid://b7ya5igrvtlm6" path="res://Scenes/UI/Crafting/workbench.gd" id="1_wlsoq"]
+[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_akdqr"]
+[ext_resource type="Script" uid="uid://b6avnrkxw0f0r" path="res://Crafting/recipe.gd" id="2_g4qfb"]
+[ext_resource type="Script" uid="uid://c8egde6nfdys4" path="res://Scenes/UI/Crafting/ingredients.gd" id="3_b0464"]
+[ext_resource type="Resource" uid="uid://sgddf1wbpjl2" path="res://Assets/Resources/Recipes/test_recipe.tres" id="3_dejj3"]
+[ext_resource type="Script" uid="uid://b8n65g48emhsp" path="res://Crafting/toy.gd" id="4_avepm"]
+[ext_resource type="Script" uid="uid://o76rc06obt3" path="res://Scenes/UI/Crafting/ingredient.gd" id="4_b0464"]
+[ext_resource type="Texture2D" uid="uid://niv7bdl8uo86" path="res://Assets/Textures/Lantern.png" id="5_rq5un"]
+[ext_resource type="Script" uid="uid://d0d048112p0ng" path="res://Scenes/UI/Crafting/inventory/workbench_inv.gd" id="9_avepm"]
+[ext_resource type="Script" uid="uid://dj1ior38f24c4" path="res://Scenes/UI/Crafting/workbench/workbench_items.gd" id="9_rq5un"]
+[ext_resource type="Script" uid="uid://cnktwxe8bnayg" path="res://Scenes/UI/Crafting/item_element.gd" id="11_rq5un"]
+
+[sub_resource type="Resource" id="Resource_m1jju"]
+script = ExtResource("4_avepm")
+texture = ExtResource("5_rq5un")
+title = "ProductTest"
+metadata/_custom_type_script = "uid://b8n65g48emhsp"
+
+[sub_resource type="Resource" id="Resource_g66lg"]
+script = ExtResource("2_g4qfb")
+item_ingredients = Dictionary[int, int]({
+0: 6,
+1: 3
+})
+final_product = SubResource("Resource_m1jju")
+metadata/_custom_type_script = "uid://b6avnrkxw0f0r"
+
+[sub_resource type="GDScript" id="GDScript_rq5un"]
+script/source = "class_name WorkbenchItem
+extends Control
+
+@export_category(\"Nodes\")
+@export var item_btn:TextureButton
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xwuw"]
+
+[node name="Workbench" type="MarginContainer" unique_id=171093986 node_paths=PackedStringArray("product_icon", "product_title", "ingredients")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 22
+script = ExtResource("1_wlsoq")
+recipes = Array[ExtResource("2_g4qfb")]([ExtResource("3_dejj3"), SubResource("Resource_g66lg")])
+product_icon = NodePath("Padded/Recipe/Paper/ElementsPadding/Elements/Preview")
+product_title = NodePath("Padded/Recipe/Paper/ElementsPadding/Elements/Title")
+ingredients = NodePath("Padded/Recipe/Paper/ElementsPadding/Elements/Ingredients")
+
+[node name="Padded" type="Control" parent="." unique_id=516574653]
+layout_mode = 2
+
+[node name="Recipe" type="Control" parent="Padded" unique_id=661196364]
+visible = false
+anchors_preset = 0
+offset_left = 34.0
+offset_top = 74.0
+offset_right = 294.0
+offset_bottom = 410.0
+metadata/_edit_group_ = true
+
+[node name="Paper" type="Control" parent="Padded/Recipe" unique_id=331286747]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 11.0
+offset_right = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Paper" type="TextureRect" parent="Padded/Recipe/Paper" unique_id=618217507]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+
+[node name="ElementsPadding" type="MarginContainer" parent="Padded/Recipe/Paper" unique_id=299648907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+metadata/_edit_group_ = true
+
+[node name="Elements" type="VBoxContainer" parent="Padded/Recipe/Paper/ElementsPadding" unique_id=388273047]
+layout_mode = 2
+
+[node name="Preview" type="TextureRect" parent="Padded/Recipe/Paper/ElementsPadding/Elements" unique_id=860184238]
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Padded/Recipe/Paper/ElementsPadding/Elements" unique_id=1670215252]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Test Toy"
+horizontal_alignment = 1
+
+[node name="IngredientsTitle" type="Label" parent="Padded/Recipe/Paper/ElementsPadding/Elements" unique_id=118741681]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Ingredients:"
+
+[node name="Ingredients" type="HBoxContainer" parent="Padded/Recipe/Paper/ElementsPadding/Elements" unique_id=455067896 node_paths=PackedStringArray("template_ingredient")]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+script = ExtResource("3_b0464")
+template_ingredient = NodePath("TemplateIngredient")
+
+[node name="TemplateIngredient" type="HBoxContainer" parent="Padded/Recipe/Paper/ElementsPadding/Elements/Ingredients" unique_id=2118999183 node_paths=PackedStringArray("count_lbl", "texture")]
+layout_mode = 2
+script = ExtResource("4_b0464")
+count_lbl = NodePath("Label")
+texture = NodePath("TextureRect")
+
+[node name="Label" type="Label" parent="Padded/Recipe/Paper/ElementsPadding/Elements/Ingredients/TemplateIngredient" unique_id=439932086]
+layout_mode = 2
+text = "1x"
+
+[node name="TextureRect" type="TextureRect" parent="Padded/Recipe/Paper/ElementsPadding/Elements/Ingredients/TemplateIngredient" unique_id=674295524]
+layout_mode = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="WorkbenchItems" type="HBoxContainer" parent="Padded" unique_id=1628012506]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 94.0
+offset_top = -256.0
+offset_right = 380.0
+offset_bottom = -164.0
+grow_vertical = 0
+size_flags_vertical = 3
+script = ExtResource("9_rq5un")
+metadata/_edit_group_ = true
+
+[node name="Item1" type="Control" parent="Padded/WorkbenchItems" unique_id=952824242 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_rq5un")
+item_btn = NodePath("Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/WorkbenchItems/Item1" unique_id=563722929]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/WorkbenchItems/Item1" unique_id=678714862]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/WorkbenchItems/Item1/Padding" unique_id=693044397]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item2" type="Control" parent="Padded/WorkbenchItems" unique_id=1839260337 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_rq5un")
+item_btn = NodePath("Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/WorkbenchItems/Item2" unique_id=904371636]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/WorkbenchItems/Item2" unique_id=1873991429]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/WorkbenchItems/Item2/Padding" unique_id=1516568351]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item3" type="Control" parent="Padded/WorkbenchItems" unique_id=79496636 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_rq5un")
+item_btn = NodePath("Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/WorkbenchItems/Item3" unique_id=2132451512]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/WorkbenchItems/Item3" unique_id=422468030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/WorkbenchItems/Item3/Padding" unique_id=1857282587]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Inventory" type="GridContainer" parent="Padded" unique_id=1294116443 node_paths=PackedStringArray("items_nodes")]
+layout_mode = 1
+offset_right = 473.94937
+offset_bottom = 388.0
+columns = 4
+script = ExtResource("9_avepm")
+items_nodes = [NodePath("Item1"), NodePath("Item2"), NodePath("Item3"), NodePath("Item4"), NodePath("Item5"), NodePath("Item6"), NodePath("Item7"), NodePath("Item8"), NodePath("Item9"), NodePath("Item10"), NodePath("Item11"), NodePath("Item12"), NodePath("Item14"), NodePath("Item15"), NodePath("Item16")]
+
+[node name="Item1" type="Control" parent="Padded/Inventory" unique_id=1992223794 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item1" unique_id=2084246008]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item1" unique_id=1563904144]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item1/Padding" unique_id=1068349075]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item2" type="Control" parent="Padded/Inventory" unique_id=863569554 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item2" unique_id=1355445145]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item2" unique_id=911898752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item2/Padding" unique_id=136311249]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item3" type="Control" parent="Padded/Inventory" unique_id=1954983351 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item3" unique_id=1052148786]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item3" unique_id=573565763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item3/Padding" unique_id=243994421]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item4" type="Control" parent="Padded/Inventory" unique_id=1506858882 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item4" unique_id=1477914753]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item4" unique_id=687997128]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item4/Padding" unique_id=271043696]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item5" type="Control" parent="Padded/Inventory" unique_id=1098341482 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item5" unique_id=797226979]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item5" unique_id=516834153]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item5/Padding" unique_id=975166999]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item6" type="Control" parent="Padded/Inventory" unique_id=1794100598 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item6" unique_id=1865121512]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item6" unique_id=641973360]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item6/Padding" unique_id=1697638782]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item7" type="Control" parent="Padded/Inventory" unique_id=1850445847 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item7" unique_id=1120812688]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item7" unique_id=247309267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item7/Padding" unique_id=1143464929]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item8" type="Control" parent="Padded/Inventory" unique_id=719886676 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item8" unique_id=1449727264]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item8" unique_id=391062364]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item8/Padding" unique_id=257691131]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item9" type="Control" parent="Padded/Inventory" unique_id=114330354 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item9" unique_id=991783663]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item9" unique_id=1080395518]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item9/Padding" unique_id=863864908]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item10" type="Control" parent="Padded/Inventory" unique_id=1643691292 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item10" unique_id=924599742]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item10" unique_id=525587985]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item10/Padding" unique_id=2014580755]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item11" type="Control" parent="Padded/Inventory" unique_id=1413949177 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item11" unique_id=363819714]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item11" unique_id=1319692938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item11/Padding" unique_id=1645023950]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item12" type="Control" parent="Padded/Inventory" unique_id=567618378 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item12" unique_id=671879961]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item12" unique_id=274373113]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item12/Padding" unique_id=1650539555]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item13" type="Control" parent="Padded/Inventory" unique_id=1659654 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item13" unique_id=142162104]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item13" unique_id=1376917740]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item13/Padding" unique_id=946029522]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item14" type="Control" parent="Padded/Inventory" unique_id=938595716 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item14" unique_id=41660683]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item14" unique_id=707451329]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item14/Padding" unique_id=1981017809]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item15" type="Control" parent="Padded/Inventory" unique_id=985996409 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item15" unique_id=467910400]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item15" unique_id=998359180]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item15/Padding" unique_id=1288228910]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Item16" type="Control" parent="Padded/Inventory" unique_id=1967013842 node_paths=PackedStringArray("item_btn")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("11_rq5un")
+item_btn = NodePath("../../WorkbenchItems/Item1/Padding/ItemButton")
+
+[node name="Background" type="TextureRect" parent="Padded/Inventory/Item16" unique_id=905484098]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_akdqr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Padding" type="MarginContainer" parent="Padded/Inventory/Item16" unique_id=1868146554]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="ItemButton" type="TextureButton" parent="Padded/Inventory/Item16/Padding" unique_id=750009786]
+layout_mode = 2
+texture_normal = ExtResource("2_akdqr")
+texture_pressed = SubResource("AtlasTexture_8xwuw")
+ignore_texture_size = true
+stretch_mode = 5

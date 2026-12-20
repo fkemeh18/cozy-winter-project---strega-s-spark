@@ -8,18 +8,22 @@ signal picked_up
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	match item_type:
-		Globals.ITEMS.FLOWER:
-			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		Globals.ITEMS.BUTTON:
-			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		Globals.ITEMS.RIBBON:
-			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
-		Globals.ITEMS.BALL:
-			sprite_2d.texture = preload("res://Assets/Textures/icon.svg")
+	sprite_2d.texture = get_icon(item_type)
 
 func collect(player : Player):
 	player.can_move = true
 	picked_up.emit(item_type)
 	queue_free()
 	
+
+static func get_icon(it:Globals.ITEMS) -> Texture2D:
+	match it:
+		Globals.ITEMS.FLOWER:
+			return preload("res://Assets/Textures/icon.svg")
+		Globals.ITEMS.BUTTON:
+			return preload("res://Assets/Textures/icon.svg")
+		Globals.ITEMS.RIBBON:
+			return preload("res://Assets/Textures/icon.svg")
+		Globals.ITEMS.BALL:
+			return preload("res://Assets/Textures/icon.svg")
+	return null
