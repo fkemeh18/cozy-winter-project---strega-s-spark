@@ -66,6 +66,9 @@ func _physics_process(delta: float) -> void:
 				if speed > max_speed:
 					speed = max_speed
 				
+				if global_position.distance_to(anchor.global_position) > 1000:
+					current_state = States.RETURN
+					
 			States.ATTACK:
 				label.text = "attack"
 				modulate = Color.RED

@@ -45,9 +45,7 @@ func _on_player_was_hit() -> void:
 	moth_monster.set_physics_process(false)
 	grabber_monster.set_physics_process(false)
 	game_over.show()
-	player.can_move = false
-	player.modulate = Color.DARK_RED
-	player.camera_2d.zoom = Vector2(1.5,1.5)
+	player.died()
 	
 func _on_respawn_pressed() -> void:
 	transition.emit()

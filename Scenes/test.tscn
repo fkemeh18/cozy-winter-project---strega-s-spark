@@ -23,7 +23,7 @@ scale = Vector2(2, 2)
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=941089096]
 
 [node name="InventoryBg" type="Sprite2D" parent="." unique_id=228293254]
-position = Vector2(-555, 328)
+position = Vector2(-543, 342)
 scale = Vector2(2, 2)
 texture = ExtResource("3_qc4db")
 
@@ -33,6 +33,6 @@ scale = Vector2(2, 2)
 texture = ExtResource("4_ys1qc")
 
 [node name="BGTorch" parent="." unique_id=1437984937 instance=ExtResource("5_35xla")]
-position = Vector2(243, 1179)
+position = Vector2(248, 1146)
 
 [editable path="Player"]

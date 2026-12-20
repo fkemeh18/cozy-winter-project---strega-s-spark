@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cn7t14qnmovi7" path="res://Assets/Textures/enemies/Forward-Walk-Sprite-Grabber.png" id="6_ewmkk"]
 [ext_resource type="Texture2D" uid="uid://dmg0m4xhtrdnk" path="res://Assets/Textures/enemies/Back-Walk-Sprite-Grabber.png" id="7_ouiew"]
 [ext_resource type="Texture2D" uid="uid://bqyd1nkx11nth" path="res://Assets/Textures/enemies/Idle-Sprite-LakeMonster.png" id="8_7yj7w"]
+[ext_resource type="Texture2D" uid="uid://wtvdentvan4x" path="res://Assets/Textures/enemies/Passive-Sprite-LakeMonster.png" id="9_bysgk"]
 [ext_resource type="Texture2D" uid="uid://cj5g5xk1pnf8r" path="res://Assets/Textures/enemies/Attack-Sprite-Mothman.png" id="9_tntgf"]
 [ext_resource type="Texture2D" uid="uid://b3i4w1ludw1gj" path="res://Assets/Textures/circle.png" id="13_clqfu"]
 
@@ -179,6 +180,26 @@ region = Rect2(0, 0, 350, 250)
 [sub_resource type="AtlasTexture" id="AtlasTexture_3i7gh"]
 atlas = ExtResource("8_7yj7w")
 region = Rect2(350, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7s16k"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(0, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewmkk"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(350, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouiew"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(700, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yj7w"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(1050, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tntgf"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(1400, 0, 350, 250)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2gcyh"]
 atlas = ExtResource("9_tntgf")
@@ -387,6 +408,11 @@ animations = [{
 "name": &"grabber_chase_up",
 "speed": 5.0
 }, {
+"frames": [],
+"loop": 1,
+"name": &"grabber_fren",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4fw2n")
@@ -407,6 +433,26 @@ animations = [{
 }],
 "loop": 1,
 "name": &"lake_chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7s16k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewmkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouiew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yj7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tntgf")
+}],
+"loop": 1,
+"name": &"lake_fren",
 "speed": 5.0
 }, {
 "frames": [{
@@ -466,6 +512,11 @@ animations = [{
 "loop": 1,
 "name": &"moth_chase",
 "speed": 9.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"moth_fren",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3sxjo"]
@@ -498,8 +549,9 @@ debug_color = Color(0.32104588, 0.6044481, 0.4574287, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862649845]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3sxjo")
-animation = &"lake_attack"
+animation = &"lake_fren"
 autoplay = "lake_chase"
+frame_progress = 0.25077394
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=1470755592]
 wait_time = 0.8

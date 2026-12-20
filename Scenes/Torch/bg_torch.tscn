@@ -8,6 +8,7 @@
 radius = 75.0
 
 [node name="BGTorch" type="Area2D" unique_id=587577512]
+collision_layer = 8
 script = ExtResource("2_xdimp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1928103565]
@@ -16,9 +17,9 @@ texture = ExtResource("2_n8jr4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=117448881]
 unique_name_in_owner = true
+scale = Vector2(1.5797101, 1.5743244)
 shape = SubResource("CircleShape2D_145j1")
 
 [node name="PointLight2D" parent="." unique_id=1930519943 instance=ExtResource("1_145j1")]
 unique_name_in_owner = true
-energy = 3.0
-texture_scale = 5.0
+texture_scale = 2.0

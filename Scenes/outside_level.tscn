@@ -8,11 +8,27 @@
 [ext_resource type="PackedScene" uid="uid://dr3i4it5ymnio" path="res://Scenes/Entities/Enemies/lake_monster.tscn" id="6_n7bmi"]
 [ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="7_ppvx8"]
 [ext_resource type="PackedScene" uid="uid://vn53mvfimpwc" path="res://Scenes/Interactables/back_to_hut_pop_up.tscn" id="8_m4lu2"]
-[ext_resource type="Texture2D" uid="uid://by20cmivn478r" path="res://Assets/Textures/environment/chests_no_overlay_(Gnome int).png" id="8_n7bmi"]
 [ext_resource type="PackedScene" uid="uid://bkrvpye7ailvh" path="res://Scenes/Entities/Enemies/grabber_monster.tscn" id="10_m4lu2"]
 [ext_resource type="PackedScene" uid="uid://dr62f8pf0ytsg" path="res://Scenes/Entities/Enemies/moth_monster.tscn" id="10_mrqeh"]
 [ext_resource type="AudioStream" uid="uid://cvd834x7m52r4" path="res://Assets/Audio/Fail.wav" id="12_fjqny"]
 [ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="13_aoeve"]
+[ext_resource type="Texture2D" uid="uid://dkm73u3y8emjq" path="res://Assets/Textures/environment/Map_access_WIP.png" id="14_7wxsw"]
+[ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="14_n25u6"]
+[ext_resource type="PackedScene" uid="uid://b71u5wo58nhpt" path="res://Scenes/Interactables/hoverable.tscn" id="15_scot3"]
+[ext_resource type="PackedScene" uid="uid://dou3dcyy7b33d" path="res://Scenes/Torch/bg_torch.tscn" id="16_scot3"]
+[ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="17_2cqok"]
+[ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="18_hlvjb"]
+
+[sub_resource type="AnimatedTexture" id="AnimatedTexture_887d6"]
+frames = 2
+frame_0/texture = ExtResource("17_2cqok")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("18_hlvjb")
+frame_1/duration = 0.1
+
+[sub_resource type="Curve" id="Curve_5dn72"]
+_data = [Vector2(0.0021413267, 0.015706897), 0.0, 0.0, 0, 0, Vector2(0.98715204, 1), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [node name="OutsideLevel" type="Node2D" unique_id=778815508]
 script = ExtResource("1_wcsrb")
@@ -22,64 +38,64 @@ stream = ExtResource("5_n7bmi")
 autoplay = true
 
 [node name="Spawn" type="Marker2D" parent="." unique_id=747612145]
-position = Vector2(1330, 672)
+position = Vector2(330, 267)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1992854945]
-color = Color(0.09998595, 0.09998601, 0.099985994, 0.8117647)
+color = Color(0.18359044, 0.18359047, 0.18359038, 1)
 
 [node name="Hut" type="Node" parent="." unique_id=1385646206]
 
 [node name="BackToHut" parent="Hut" unique_id=21241932 instance=ExtResource("7_ppvx8")]
-position = Vector2(1348, 624)
+position = Vector2(331, 256)
 POP_UP_SCENE = ExtResource("8_m4lu2")
 
-[node name="ChestsNoOverlay(gnomeInt)" type="Sprite2D" parent="Hut" unique_id=1514703044]
-position = Vector2(1441, 513)
-texture = ExtResource("8_n7bmi")
+[node name="Sprite2D" parent="Hut/BackToHut" index="0" unique_id=884032170]
+visible = false
 
 [node name="Lake" type="Node" parent="." unique_id=102324107]
 
 [node name="ToyPlacement" parent="Lake" unique_id=185634895 instance=ExtResource("2_wcsrb")]
-position = Vector2(-783, 457)
+position = Vector2(2168, 711)
 
 [node name="LakeMonsterAnchor" type="Marker2D" parent="Lake" unique_id=461781502]
-position = Vector2(-187, -104)
+position = Vector2(2954, 435)
 
 [node name="LakeMonster" parent="Lake" unique_id=1591618769 node_paths=PackedStringArray("anchor") instance=ExtResource("6_n7bmi")]
-position = Vector2(-583, -624)
+position = Vector2(2560, 318)
+scale = Vector2(0.485, 0.485)
 anchor = NodePath("../LakeMonsterAnchor")
 
 [node name="Item1" parent="Lake" unique_id=1935494688 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(860, 207)
+position = Vector2(3050, 776)
 collision_layer = 1
 item_type = 0
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item2" parent="Lake" unique_id=70173039 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(286, -283)
+position = Vector2(1739, 363)
 collision_layer = 1
 item_type = 1
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item3" parent="Lake" unique_id=189793215 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(1158, -342)
+position = Vector2(3319, 394)
 collision_layer = 1
 item_type = 2
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item4" parent="Lake" unique_id=244865973 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(643, -609)
+position = Vector2(1925, 69)
 collision_layer = 1
 item_type = 3
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item5" parent="Lake" unique_id=981748354 instance=ExtResource("3_0i06n")]
 modulate = Color(0, 1, 0, 1)
-position = Vector2(1029, -841)
+position = Vector2(3396, 60)
 collision_layer = 1
 item_type = 2
 POP_UP_SCENE = ExtResource("4_ppvx8")
@@ -87,27 +103,29 @@ POP_UP_SCENE = ExtResource("4_ppvx8")
 [node name="MothArea" type="Node" parent="." unique_id=1208582994]
 
 [node name="ToyPlacement" parent="MothArea" unique_id=729399280 instance=ExtResource("2_wcsrb")]
-position = Vector2(-783, 457)
+position = Vector2(4243, 806)
 toy = 1
 
 [node name="MothAnchor" type="Marker2D" parent="MothArea" unique_id=88061726]
-position = Vector2(4168, -1073)
+position = Vector2(4499, 1009)
 
 [node name="MothMonster" parent="MothArea" unique_id=778893830 node_paths=PackedStringArray("anchor") instance=ExtResource("10_mrqeh")]
-position = Vector2(1880, -357)
+position = Vector2(4822, 712)
+scale = Vector2(0.8, 0.8)
 anchor = NodePath("../MothAnchor")
 
 [node name="GrabberArea" type="Node" parent="." unique_id=1383265503]
 
 [node name="ToyPlacement" parent="GrabberArea" unique_id=1348875312 instance=ExtResource("2_wcsrb")]
-position = Vector2(-783, 457)
+position = Vector2(2774, 2398)
 toy = 2
 
 [node name="GrabberAnchor" type="Marker2D" parent="GrabberArea" unique_id=1073402807]
-position = Vector2(904, 2249)
+position = Vector2(2772, 1751)
 
 [node name="GrabberMonster" parent="GrabberArea" unique_id=716383360 node_paths=PackedStringArray("anchor") instance=ExtResource("10_m4lu2")]
-position = Vector2(993, 1555)
+position = Vector2(2886, 1930)
+scale = Vector2(0.805, 0.805)
 anchor = NodePath("../GrabberAnchor")
 
 [node name="GameOver" type="CanvasLayer" parent="." unique_id=2145354820]
@@ -138,9 +156,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -40.5
-offset_top = -11.5
+offset_top = -169.465
 offset_right = 40.5
-offset_bottom = 11.5
+offset_bottom = -146.46486
 grow_horizontal = 2
 grow_vertical = 2
 text = "You died :("
@@ -153,9 +171,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -40.0
-offset_top = 39.0
+offset_top = -119.41499
 offset_right = 38.0
-offset_bottom = 70.0
+offset_bottom = -88.414734
 grow_horizontal = 2
 grow_vertical = 2
 text = "Respawn"
@@ -167,6 +185,129 @@ stream = ExtResource("12_fjqny")
 stream = ExtResource("13_aoeve")
 volume_db = -5.0
 autoplay = true
+
+[node name="Map" type="Sprite2D" parent="." unique_id=1893060763]
+position = Vector2(2676, 1509)
+texture = ExtResource("14_7wxsw")
+
+[node name="Collisions" type="StaticBody2D" parent="." unique_id=1088621992]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions" unique_id=553966283]
+polygon = PackedVector2Array(1093, 871, 1082, 883, 1219, 951, 1169, 974, 1219, 998, 1193, 1020, 1393, 1128, 1429, 1164, 1452, 1199, 1496, 1224, 1654, 1345, 1660, 1379, 1639, 1416, 1618, 1427, 1031, 1621, 518, 2059, 16, 2359, 13, 795, 8, 285, 252, 345, 431, 420, 577, 412, 734, 482, 842, 470, 849, 504, 838, 557, 843, 627, 780, 693, 797, 769)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions" unique_id=199009095]
+polygon = PackedVector2Array(50, 2606, 573, 2299, 898, 1982, 1154, 1750, 1539, 1547, 1834, 1474, 2174, 1431, 2230, 1512, 1788, 1753, 1714, 1900, 1581, 2024, 1556, 2266, 1891, 2328, 2441, 2393, 2877, 2391, 3138, 2315, 3359, 2264, 3611, 2158, 3795, 1974, 3991, 1837, 4386, 1855, 4647, 1916, 4906, 1924, 5077, 1811, 5124, 1687, 5083, 1586, 4951, 1525, 4892, 1455, 5038, 1369, 4914, 1280, 5033, 1132, 5330, 955, 6053, 932, 5990, 2981, 19, 2990)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Collisions" unique_id=1168206409]
+polygon = PackedVector2Array(181, 2249, 243, 2545, -46, 2684, -86, 2312)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Collisions" unique_id=1882987711]
+polygon = PackedVector2Array(471, -50, 462, 36, 485, 57, 543, 67, 561, 99, 550, 145, 509, 184, 473, 197, 486, 225, 530, 263, 577, 249, 648, 273, 725, 316, 830, 326, 977, 361, 1093, 414, 1148, 456, 1128, 506, 1164, 562, 1208, 643, 1170, 697, 1258, 658, 1246, 599, 1240, 541, 1254, 426, 1376, 422, 1480, 413, 1589, 333, 1639, 227, 1664, 37, 2011, -6, 2456, 6, 3126, 6, 3494, 4, 3537, 168, 3532, 425, 3340, 653, 3143, 705, 3315, 783, 3448, 706, 3602, 506, 3660, 208, 3671, -227, 3332, -445, 2440, -439, 1469, -216, 1347, 63)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Collisions" unique_id=799079940]
+polygon = PackedVector2Array(3659, 30, 3925, 28, 4392, 38, 4615, 25, 4824, 19, 5190, 46, 5351, 192, 5484, 409, 5346, 1018, 6066, 972, 5919, -1, 4578, -300, 3609, -57)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Collisions" unique_id=1788883400]
+polygon = PackedVector2Array(104, 294, 142, 217, 225, 129, 361, 89, 506, 56, 295, -52, 63, -26, -42, 31, -43, 175, -57, 272, -32, 342, 106, 329)
+
+[node name="DoorNoOverlay(gnomeInt)" type="Sprite2D" parent="." unique_id=492690996]
+z_index = 3
+position = Vector2(88, 78)
+texture = ExtResource("14_n25u6")
+
+[node name="HoverableComponent" parent="DoorNoOverlay(gnomeInt)" unique_id=1157065030 instance=ExtResource("15_scot3")]
+position = Vector2(193.61702, 109.57448)
+scale = Vector2(10.04904, 10.194222)
+
+[node name="Torches" type="Node2D" parent="." unique_id=1934695290]
+position = Vector2(-5, -4)
+
+[node name="BGTorch" parent="Torches" unique_id=587577512 instance=ExtResource("16_scot3")]
+position = Vector2(2026, 1384)
+
+[node name="BGTorch2" parent="Torches" unique_id=1879082197 instance=ExtResource("16_scot3")]
+position = Vector2(1582, 1515)
+
+[node name="BGTorch3" parent="Torches" unique_id=1146170758 instance=ExtResource("16_scot3")]
+position = Vector2(1105, 1729)
+
+[node name="BGTorch4" parent="Torches" unique_id=2092517741 instance=ExtResource("16_scot3")]
+position = Vector2(737, 2056)
+
+[node name="BGTorch5" parent="Torches" unique_id=1400809941 instance=ExtResource("16_scot3")]
+position = Vector2(256, 2372)
+
+[node name="BGTorch6" parent="Torches" unique_id=72536436 instance=ExtResource("16_scot3")]
+position = Vector2(2796, 1521)
+
+[node name="BGTorch7" parent="Torches" unique_id=977987370 instance=ExtResource("16_scot3")]
+position = Vector2(3065, 1295)
+
+[node name="BGTorch8" parent="Torches" unique_id=565172456 instance=ExtResource("16_scot3")]
+position = Vector2(2632, 950)
+
+[node name="BGTorch9" parent="Torches" unique_id=446574453 instance=ExtResource("16_scot3")]
+position = Vector2(1938, 475)
+
+[node name="BGTorch10" parent="Torches" unique_id=1972921202 instance=ExtResource("16_scot3")]
+position = Vector2(3181, 95)
+
+[node name="BGTorch11" parent="Torches" unique_id=234518312 instance=ExtResource("16_scot3")]
+position = Vector2(3822, 1011)
+
+[node name="BGTorch12" parent="Torches" unique_id=1469769364 instance=ExtResource("16_scot3")]
+position = Vector2(4128, 1775)
+
+[node name="BGTorch13" parent="Torches" unique_id=1714434878 instance=ExtResource("16_scot3")]
+position = Vector2(4835, 1568)
+
+[node name="BGTorch14" parent="Torches" unique_id=216923972 instance=ExtResource("16_scot3")]
+position = Vector2(5055, 1005)
+
+[node name="BGTorch15" parent="Torches" unique_id=838149204 instance=ExtResource("16_scot3")]
+position = Vector2(801, 345)
+
+[node name="BGTorch16" parent="Torches" unique_id=1013553798 instance=ExtResource("16_scot3")]
+position = Vector2(1120, 662)
+
+[node name="BGTorch17" parent="Torches" unique_id=1130993738 instance=ExtResource("16_scot3")]
+position = Vector2(1499, 1071)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226849443]
+
+[node name="Snow1" type="CPUParticles2D" parent="CanvasLayer" unique_id=424503785]
+z_index = 6
+position = Vector2(-29, -78)
+amount = 100
+texture = SubResource("AnimatedTexture_887d6")
+lifetime = 4.0
+preprocess = 3.0
+direction = Vector2(1, 1)
+gravity = Vector2(0, 100)
+initial_velocity_min = 52.5
+initial_velocity_max = 448.33
+orbit_velocity_min = -0.1
+orbit_velocity_max = 0.1
+scale_amount_max = 3.0
+scale_amount_curve = SubResource("Curve_5dn72")
+
+[node name="Snow3" type="CPUParticles2D" parent="CanvasLayer" unique_id=389529559]
+z_index = 6
+position = Vector2(1274, 10)
+amount = 100
+texture = SubResource("AnimatedTexture_887d6")
+lifetime = 5.0
+preprocess = 3.0
+direction = Vector2(-1, 0)
+gravity = Vector2(0, 50)
+initial_velocity_min = 27.5
+initial_velocity_max = 310.83
+orbit_velocity_min = -0.01
+orbit_velocity_max = 0.01
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_5dn72")
 
 [connection signal="closed" from="Hut/BackToHut" to="." method="_on_back_to_hut_closed"]
 [connection signal="toy_placed" from="Lake/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
@@ -181,3 +322,5 @@ autoplay = true
 [connection signal="toy_placed" from="GrabberArea/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
 [connection signal="player_was_hit" from="GrabberArea/GrabberMonster" to="." method="_on_player_was_hit"]
 [connection signal="pressed" from="GameOver/Control/Button" to="." method="_on_respawn_pressed"]
+
+[editable path="Hut/BackToHut"]

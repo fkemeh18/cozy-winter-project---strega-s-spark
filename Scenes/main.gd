@@ -13,8 +13,8 @@ func _on_inside_level_transition() -> void:
 	
 	player.light_fx.enabled = true
 	player.camera_2d.enabled = true
-	player.camera_2d.zoom = Vector2(0.6, 0.6)
-	player.scale = Vector2(3.5,3.5)
+	player.camera_2d.zoom = Vector2(0.9, 0.9)
+	player.scale = Vector2(1.5,1.5)
 	var instance = OUTSIDE.instantiate()
 	instance.name = "OutsideLevel"
 	instance.connect("transition", _on_outside_level_transition)

@@ -1,18 +1,21 @@
 extends Monster
 
 func _ready() -> void:
-	max_speed = 550.0
-	min_speed = 300.0
+	max_speed = 350.0
+	min_speed = 200.0
 	speed = min_speed
-	acceleration = 120.0
+	acceleration = 50.0
 	direction = Vector2.DOWN
 	target_pos_offset = Vector2(0, -100)
 	
 func _process(delta: float) -> void:
-	if current_state == States.WANDER || current_state == States.CHASE || current_state == States.RETURN:
-		animated_sprite_2d.play("moth_chase")
-	elif current_state == States.ATTACK:
-		animated_sprite_2d.play("moth_attack")
+	if is_calm:
+		animated_sprite_2d.play("moth_fren")
+	else:				
+		if current_state == States.WANDER || current_state == States.CHASE || current_state == States.RETURN:
+			animated_sprite_2d.play("moth_chase")
+		elif current_state == States.ATTACK:
+			animated_sprite_2d.play("moth_attack")
 
 func _physics_process(delta: float) -> void:
 	circle.rotate(0.25*delta)
@@ -39,7 +42,9 @@ func _physics_process(delta: float) -> void:
 				
 				if speed > max_speed:
 					speed = max_speed
-				
+					
+				if global_position.distance_to(anchor.global_position) > 1000:
+					current_state = States.RETURN
 			States.ATTACK:
 				label.text = "attack"
 				modulate = Color.RED

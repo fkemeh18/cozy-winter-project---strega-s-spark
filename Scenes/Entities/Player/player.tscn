@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bohxlg6tidyv0"]
 
 [ext_resource type="Script" uid="uid://cpmsi16w3rmm7" path="res://Scenes/Entities/Player/player.gd" id="1_4ffj5"]
+[ext_resource type="Texture2D" uid="uid://cbu71oaay2rc5" path="res://Assets/Textures/player/Dead-PlayerCharacter.png" id="2_0fwr3"]
 [ext_resource type="Texture2D" uid="uid://df5qxp43nqbsa" path="res://Assets/Textures/player/IdleDirectFrontSprite-PlayerCharacter-Test.png" id="2_y6hyn"]
 [ext_resource type="Texture2D" uid="uid://cgfl3pa8dln33" path="res://Assets/Textures/player/IdleSprite-PlayerCharacter-Test-Sheet.png" id="3_fcpig"]
 [ext_resource type="Texture2D" uid="uid://b850trlaidof8" path="res://Assets/Textures/player/WalkingDirectFrontSprite-PlayerCharacter-Test.png" id="3_y6hyn"]
@@ -11,6 +12,10 @@
 [ext_resource type="AudioStream" uid="uid://cius36xlcn6a2" path="res://Assets/Audio/Walking Louder.wav" id="10_0yfgq"]
 [ext_resource type="PackedScene" uid="uid://burhbfdn5g8rg" path="res://Scenes/Torch/player_torch.tscn" id="11_0fwr3"]
 [ext_resource type="AudioStream" uid="uid://dpsf65ma75ydk" path="res://Assets/Audio/Collecting_Gathering.wav" id="11_0yfgq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xmq2d"]
+atlas = ExtResource("2_0fwr3")
+region = Rect2(0, 0, 50, 40)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hkmxn"]
 atlas = ExtResource("2_y6hyn")
@@ -184,6 +189,14 @@ region = Rect2(128, 0, 32, 32)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_xmq2d")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hkmxn")
 }, {
 "duration": 1.0,
@@ -353,9 +366,8 @@ script = ExtResource("1_4ffj5")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=800162171]
 sprite_frames = SubResource("SpriteFrames_qtr04")
-animation = &"walk_right"
+animation = &"dead"
 autoplay = "idle_side"
-frame_progress = 0.022230636
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=958191290]
 position = Vector2(-0.5, -0.5)
@@ -368,6 +380,12 @@ current = true
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1947728285]
 enabled = false
 zoom = Vector2(0.55, 0.55)
+limit_left = 39
+limit_top = 50
+limit_right = 5258
+limit_bottom = 3098
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
 
 [node name="Walking" type="AudioStreamPlayer" parent="." unique_id=2016443705]
 stream = ExtResource("10_0yfgq")
