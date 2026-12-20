@@ -23,6 +23,7 @@ enum States {
 @export var is_calm : bool = false
 @export var anchor : Marker2D
 @export var freeze : bool = false
+@export var distance_to_anchor : float = 600
 
 var current_state : States = States.WANDER
 var speed : float = 0.0
@@ -69,7 +70,7 @@ func _physics_process(delta: float) -> void:
 				if speed > max_speed:
 					speed = max_speed
 				
-				if global_position.distance_to(anchor.global_position) > 600:
+				if global_position.distance_to(anchor.global_position) > distance_to_anchor:
 					current_state = States.RETURN
 					
 			States.ATTACK:

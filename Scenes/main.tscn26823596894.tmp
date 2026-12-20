@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://t3o2ylhvf2sq"]
+
+[ext_resource type="PackedScene" uid="uid://bohxlg6tidyv0" path="res://Scenes/Entities/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://dju8l3l7nnqw2" path="res://Scenes/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://dp67jvkiy73l6" path="res://Scenes/inside_level.tscn" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://b7vicx602hq5l" path="res://Assets/UI/Hot bar/Hotbar.background.PNG" id="4_21xkr"]
+[ext_resource type="Texture2D" uid="uid://dkxe5e50ijejk" path="res://Assets/UI/Hot bar/All slots.PNG" id="5_6bp64"]
+[ext_resource type="Texture2D" uid="uid://cwlu5jfoiwc1b" path="res://Assets/UI/inventory_slot_texture.tres" id="7_6bp64"]
+
+[node name="Main" type="Node2D" unique_id=222543966]
+script = ExtResource("1_jjvhh")
+
+[node name="Player" parent="." unique_id=528007202 instance=ExtResource("1_jjgbg")]
+position = Vector2(471.00003, 389)
+scale = Vector2(2.5, 2.5)
+
+[node name="Camera2D" parent="Player" index="3" unique_id=1947728285]
+zoom = Vector2(1, 1)
+limit_left = 0
+limit_top = 0
+
+[node name="PlayerTorch" parent="Player" index="6" unique_id=1930519943]
+texture_scale = 0.8
+
+[node name="InsideLevel" parent="." unique_id=97132943 instance=ExtResource("3_8gbba")]
+z_index = 1
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=438133486]
+scale = Vector2(1.6, 1.6)
+transform = Transform2D(1.6, 0, 0, 1.6, 0, 0)
+
+[node name="Bar" type="TextureRect" parent="UI" unique_id=2084363274]
+offset_left = 234.375
+offset_top = 301.25
+offset_right = 450.375
+offset_bottom = 420.25
+scale = Vector2(1.5333505, 1.614687)
+texture = ExtResource("4_21xkr")
+
+[node name="Slots" type="TextureRect" parent="UI" unique_id=1335889851]
+offset_left = 234.375
+offset_top = 301.25
+offset_right = 450.375
+offset_bottom = 420.25
+scale = Vector2(1.5333505, 1.614687)
+texture = ExtResource("5_6bp64")
+
+[node name="First" type="TextureRect" parent="UI/Slots" unique_id=223938342]
+layout_mode = 0
+offset_left = 66.031876
+offset_top = 58.834946
+offset_right = 106.031876
+offset_bottom = 98.834946
+scale = Vector2(0.6035512, 0.53792566)
+texture = ExtResource("7_6bp64")
+
+[node name="Second" type="TextureRect" parent="UI/Slots" unique_id=376250400]
+layout_mode = 0
+offset_left = 95.379364
+offset_top = 58.834915
+offset_right = 135.37936
+offset_bottom = 98.834915
+scale = Vector2(0.6035512, 0.5379258)
+texture = ExtResource("7_6bp64")
+
+[node name="Third" type="TextureRect" parent="UI/Slots" unique_id=1732245611]
+layout_mode = 0
+offset_left = 123.50404
+offset_top = 59.221985
+offset_right = 163.50404
+offset_bottom = 99.221985
+scale = Vector2(0.6035512, 0.5379258)
+texture = ExtResource("7_6bp64")
+
+[node name="Dark" type="Sprite2D" parent="." unique_id=601436925]
+modulate = Color(0, 0, 0, 0)
+z_index = 500
+position = Vector2(22.999998, -3)
+scale = Vector2(137.51147, 75.63158)
+texture = ExtResource("7_6bp64")
+
+[connection signal="give_player_toy" from="InsideLevel" to="." method="give_player_toy"]
+[connection signal="transition" from="InsideLevel" to="." method="_on_inside_level_transition"]
+
+[editable path="Player"]

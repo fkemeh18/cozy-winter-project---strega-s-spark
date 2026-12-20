@@ -8,8 +8,8 @@ extends CharacterBody2D
 @onready var collecting_gathering: AudioStreamPlayer = $CollectingGathering
 
 const SPEED = 200.0
-var items : Array[Globals.ITEMS] = []
-var toys : Array[Globals.TOYS] = [ Globals.TOYS.SOFT_TOY, Globals.TOYS.LIGHT_TOY]
+var items : Array[Globals.ITEMS] = [Globals.ITEMS.ALGAE, Globals.ITEMS.GEM, Globals.ITEMS.SAP, Globals.ITEMS.WOOD, Globals.ITEMS.VINE,  Globals.ITEMS.COTTON]
+var toys : Array[Globals.TOYS] = [ ]
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
 var _movement_dir : String

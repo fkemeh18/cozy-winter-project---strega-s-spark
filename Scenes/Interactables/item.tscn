@@ -6,7 +6,7 @@
 
 [node name="Item" unique_id=185634895 instance=ExtResource("1_16xx8")]
 script = ExtResource("2_utd45")
-POP_UP_SCENE = null
+item_type = 0
 
 [node name="Sprite2D" parent="." index="0" unique_id=884032170]
 scale = Vector2(1, 1)

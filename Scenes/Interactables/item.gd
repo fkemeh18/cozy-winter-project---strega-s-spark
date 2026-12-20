@@ -5,8 +5,16 @@ signal picked_up
 @export var item_type : Globals.ITEMS = Globals.ITEMS.ALGAE
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
-# Called when the node enters the scene tree for the first time.
+## Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var tween = create_tween().set_loops()
+	tween.tween_property(sprite_2d, "offset", Vector2(0, 20), 1)
+	tween.tween_property(sprite_2d, "offset", Vector2(0, -20), 1)
+	
+	var tween2 = create_tween().set_loops()
+	tween2.tween_property(sprite_2d, "scale", Vector2(1.1, 1.1), 0.7)
+	tween2.tween_property(sprite_2d, "scale", Vector2(0.85, 0.85), 0.7)
+	
 	match item_type:
 		Globals.ITEMS.ALGAE:
 			sprite_2d.texture = preload("res://Assets/Textures/crafting items/Algae-Item.png")

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cg1k1owx14glo"]
+
+[ext_resource type="Texture2D" uid="uid://1i0rhlffdsr1" path="res://Assets/Textures/crafting items/Algae-Item.png" id="1_ist7v"]
+[ext_resource type="Script" uid="uid://ctn6sbciir3yo" path="res://Scenes/UI/UI Components/movable_item_icon.gd" id="1_xm875"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xm875"]
+size = Vector2(61, 64)
+
+[node name="MovableItemIcon" type="Node2D" unique_id=2044366580]
+script = ExtResource("1_xm875")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=140130895]
+scale = Vector2(1.033431, 1.0051771)
+texture = ExtResource("1_ist7v")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=4607360]
+scale = Vector2(0.71311384, 0.67814785)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=105085094]
+scale = Vector2(0.68636984, 0.68143773)
+shape = SubResource("RectangleShape2D_xm875")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

@@ -1,0 +1,271 @@
+[gd_scene format=3 uid="uid://dm0odyfri1wku"]
+
+[ext_resource type="Texture2D" uid="uid://bocbi48i01lq0" path="res://Assets/Textures/crafting/Background.PNG" id="1_8aepn"]
+[ext_resource type="Script" uid="uid://f6572bgrh3k8" path="res://Scenes/UI/UI Components/crafting.gd" id="1_8ox2s"]
+[ext_resource type="Texture2D" uid="uid://dcjt6wybgih4d" path="res://Assets/UI/Inventory/Slot-cropped.selected.png" id="1_wc4wo"]
+[ext_resource type="Texture2D" uid="uid://3nwpdb2i2mkv" path="res://Assets/Textures/Inventory bg.PNG" id="2_8ox2s"]
+[ext_resource type="Texture2D" uid="uid://cwlu5jfoiwc1b" path="res://Assets/UI/inventory_slot_texture.tres" id="3_pn2fi"]
+[ext_resource type="Texture2D" uid="uid://dk6okgsdk5ub" path="res://Assets/Textures/crafting/Craft.deselected.PNG" id="6_14g4h"]
+[ext_resource type="Texture2D" uid="uid://bogqa80m2qhgh" path="res://Assets/Textures/crafting/Reset.selected.PNG" id="7_5x2r0"]
+[ext_resource type="Texture2D" uid="uid://r2285br1tfw0" path="res://Assets/Textures/crafting/Lamp.recipe.PNG" id="9_4u81a"]
+[ext_resource type="AudioStream" uid="uid://5q7ib131kbyt" path="res://Assets/Audio/Chimes.wav" id="11_4ynrv"]
+[ext_resource type="Texture2D" uid="uid://deyfojy3toxnb" path="res://Assets/Textures/crafting/Succesful.craft.background.PNG" id="12_61xek"]
+[ext_resource type="AudioStream" uid="uid://bl7q55sorrbcu" path="res://Assets/Audio/Achieve Craft.wav" id="12_uyo3h"]
+[ext_resource type="AudioStream" uid="uid://bm3oqhudcgdbr" path="res://Assets/Audio/Nope.wav" id="13_7jgu0"]
+[ext_resource type="Texture2D" uid="uid://d0nay1yr38e10" path="res://Assets/Textures/side_arrow.png" id="17_pn2fi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wc4wo"]
+size = Vector2(26.653275, 27.149055)
+
+[node name="Crafting" type="Node2D" unique_id=1308126701]
+script = ExtResource("1_8ox2s")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=836760142]
+layer = 100
+
+[node name="Background" type="Sprite2D" parent="CanvasLayer" unique_id=451335639]
+position = Vector2(637.00006, 357)
+scale = Vector2(1.215, 1.215)
+texture = ExtResource("1_8aepn")
+
+[node name="BackPack" type="Node2D" parent="CanvasLayer/Background" unique_id=328119957]
+position = Vector2(-592.5926, -331.6872)
+scale = Vector2(1.1713393, 1.1512126)
+
+[node name="InventoryBg" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=807353304]
+position = Vector2(270, 217)
+texture = ExtResource("2_8ox2s")
+
+[node name="InventorySlotTexture" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=517156512]
+position = Vector2(218, 184)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture2" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=830116668]
+position = Vector2(251, 184)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture3" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=197460604]
+position = Vector2(286, 184)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture4" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=1752174144]
+position = Vector2(320, 184)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture5" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=989079961]
+position = Vector2(218, 217.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture6" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=2000371822]
+position = Vector2(251, 217.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture7" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=449781405]
+position = Vector2(286, 217.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture8" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=712895023]
+position = Vector2(320, 217.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture9" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=676757859]
+position = Vector2(218, 253.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture10" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=64674197]
+position = Vector2(251, 253.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture11" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=1289699969]
+position = Vector2(286, 253.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture12" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=621000097]
+position = Vector2(320, 253.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture13" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=1054647930]
+position = Vector2(218, 285.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture14" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=1430028469]
+position = Vector2(251, 285.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture15" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=726627244]
+position = Vector2(286, 285.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="InventorySlotTexture16" type="Sprite2D" parent="CanvasLayer/Background/BackPack" unique_id=230300113]
+position = Vector2(320, 285.5)
+texture = ExtResource("3_pn2fi")
+
+[node name="CraftSlot1" type="Area2D" parent="CanvasLayer" unique_id=698461751]
+position = Vector2(247, 471.00003)
+scale = Vector2(2.551282, 2.6151896)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/CraftSlot1" unique_id=1960268852]
+shape = SubResource("RectangleShape2D_wc4wo")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/CraftSlot1" unique_id=3779170]
+texture = ExtResource("1_wc4wo")
+
+[node name="CraftSlot2" type="Area2D" parent="CanvasLayer" unique_id=1108290183]
+position = Vector2(348, 471)
+scale = Vector2(2.551282, 2.6151896)
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanvasLayer/CraftSlot2" unique_id=1440946898]
+shape = SubResource("RectangleShape2D_wc4wo")
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/CraftSlot2" unique_id=1070081123]
+texture = ExtResource("1_wc4wo")
+
+[node name="Recipe" type="Sprite2D" parent="CanvasLayer" unique_id=109216537]
+position = Vector2(700, 495)
+texture = ExtResource("9_4u81a")
+
+[node name="Success" type="Sprite2D" parent="CanvasLayer" unique_id=985660310]
+visible = false
+position = Vector2(655, 260)
+texture = ExtResource("12_61xek")
+
+[node name="Grab" type="Button" parent="CanvasLayer/Success" unique_id=311169886]
+offset_left = 24.0
+offset_top = 104.0
+offset_right = 88.0
+offset_bottom = 135.0
+text = "Grab!"
+
+[node name="Anchors" type="Node2D" parent="CanvasLayer" unique_id=763679247]
+position = Vector2(-95.99999, -44.000008)
+scale = Vector2(1.4785613, 1.3820755)
+
+[node name="Marker2D0" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=945353729]
+position = Vector2(219, 185)
+
+[node name="Marker2D1" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=476106277]
+position = Vector2(250, 186)
+
+[node name="Marker2D2" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=962773]
+position = Vector2(286, 185)
+
+[node name="Marker2D3" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1679257607]
+position = Vector2(325.99258, 183.78157)
+
+[node name="Marker2D4" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1644035253]
+position = Vector2(216, 217)
+
+[node name="Marker2D5" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=8049754]
+position = Vector2(249, 219)
+
+[node name="Marker2D6" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1087530800]
+position = Vector2(286, 218)
+
+[node name="Marker2D7" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1096259328]
+position = Vector2(321, 215)
+
+[node name="Marker2D8" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=755423625]
+position = Vector2(217, 253)
+
+[node name="Marker2D9" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=607793291]
+position = Vector2(250, 255)
+
+[node name="Marker2D10" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=386790020]
+position = Vector2(286, 252)
+
+[node name="Marker2D11" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1044414288]
+position = Vector2(322, 254)
+
+[node name="Marker2D12" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=339698430]
+position = Vector2(218, 286)
+
+[node name="Marker2D13" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=456874745]
+position = Vector2(250, 285)
+
+[node name="Marker2D14" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1135858171]
+position = Vector2(285, 285)
+
+[node name="Marker2D15" type="Marker2D" parent="CanvasLayer/Anchors" unique_id=1405936782]
+position = Vector2(322, 286)
+
+[node name="Buttons" type="Node2D" parent="CanvasLayer" unique_id=808485900]
+
+[node name="Craft_deselected" type="Sprite2D" parent="CanvasLayer/Buttons" unique_id=1310297358]
+position = Vector2(247, 568.5)
+texture = ExtResource("6_14g4h")
+
+[node name="Craft" type="Button" parent="CanvasLayer/Buttons/Craft_deselected" unique_id=1375142904]
+offset_left = -48.0
+offset_top = -33.0
+offset_right = -40.0
+offset_bottom = -25.0
+scale = Vector2(10.973423, 6.272753)
+flat = true
+
+[node name="Reset_selected" type="Sprite2D" parent="CanvasLayer/Buttons" unique_id=561162647]
+position = Vector2(362, 488.5)
+texture = ExtResource("7_5x2r0")
+
+[node name="Reset" type="Button" parent="CanvasLayer/Buttons/Reset_selected" unique_id=1417370396]
+offset_left = -47.0
+offset_top = 48.0
+offset_right = -39.0
+offset_bottom = 56.0
+scale = Vector2(10.748231, 6.5889735)
+flat = true
+
+[node name="SideArrow" type="Sprite2D" parent="CanvasLayer/Buttons" unique_id=353333288]
+position = Vector2(825, 595)
+texture = ExtResource("17_pn2fi")
+
+[node name="NextRecipe" type="Button" parent="CanvasLayer/Buttons/SideArrow" unique_id=1673351566]
+offset_left = -47.0
+offset_top = -33.0
+offset_right = -39.0
+offset_bottom = -25.0
+scale = Vector2(10.8900385, 7.757201)
+flat = true
+
+[node name="SideArrow2" type="Sprite2D" parent="CanvasLayer/Buttons" unique_id=1395000662]
+position = Vector2(592, 592)
+rotation = -3.1415925
+texture = ExtResource("17_pn2fi")
+
+[node name="PreviousRecipe" type="Button" parent="CanvasLayer/Buttons/SideArrow2" unique_id=722157414]
+offset_left = -50.000008
+offset_top = -31.999987
+offset_right = -42.000008
+offset_bottom = -23.999987
+scale = Vector2(12.466605, 7.6926384)
+flat = true
+
+[node name="MovableItems" type="Node2D" parent="CanvasLayer" unique_id=952925351]
+
+[node name="Close" type="Button" parent="CanvasLayer" unique_id=1465782683]
+offset_left = 1084.0
+offset_top = 35.0
+offset_right = 1134.0
+offset_bottom = 66.0
+scale = Vector2(2.4787076, 2.2801797)
+text = "Close
+"
+
+[node name="Chimes" type="AudioStreamPlayer" parent="." unique_id=636334615]
+stream = ExtResource("11_4ynrv")
+
+[node name="AchieveCraft" type="AudioStreamPlayer" parent="." unique_id=1698499608]
+stream = ExtResource("12_uyo3h")
+
+[node name="Nope" type="AudioStreamPlayer" parent="." unique_id=859960423]
+stream = ExtResource("13_7jgu0")
+
+[connection signal="pressed" from="CanvasLayer/Success/Grab" to="." method="_on_grab_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/Craft_deselected/Craft" to="." method="_on_craft_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/Reset_selected/Reset" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/SideArrow/NextRecipe" to="." method="_on_next_recipe_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/SideArrow2/PreviousRecipe" to="." method="_on_previous_recipe_pressed"]
+[connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

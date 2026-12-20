@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="22_ybddu"]
 [ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="23_0q18w"]
 [ext_resource type="AudioStream" uid="uid://otahg07y6c3g" path="res://Assets/Audio/Fire Crackling.wav" id="23_ybddu"]
+[ext_resource type="Script" uid="uid://d1mruhg27un3o" path="res://Scenes/Interactables/open_craft.gd" id="24_0q18w"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_2mtqg"]
 frames = 4
@@ -49,12 +50,9 @@ point_count = 2
 [node name="InsideLevel" type="Node2D" unique_id=97132943]
 script = ExtResource("1_5fa02")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=399162757]
-offset_left = -147.0
-offset_top = -170.0
-offset_right = 1400.0
-offset_bottom = 873.0
-color = Color(0.28528273, 0.14302239, 0.015619945, 1)
+[node name="ColorRect" type="Sprite2D" parent="." unique_id=1486172456]
+scale = Vector2(164.56314, 135.74875)
+texture = ExtResource("6_i1q3u")
 
 [node name="OpenDoor" parent="." unique_id=185634895 instance=ExtResource("12_5fa02")]
 position = Vector2(898, 513)
@@ -227,6 +225,26 @@ volume_db = 7.0
 autoplay = true
 max_distance = 259.0
 
+[node name="Craft" parent="." unique_id=137466971 instance=ExtResource("12_5fa02")]
+position = Vector2(576.99994, 230.99998)
+scale = Vector2(0.820787, 0.64191633)
+script = ExtResource("24_0q18w")
+
+[node name="Sprite2D" parent="Craft" index="0" unique_id=884032170]
+visible = false
+
+[node name="CollisionShape2D" parent="Craft" index="1" unique_id=488714053]
+scale = Vector2(1.2802135, 2.0626683)
+
+[node name="Label" parent="Craft" index="2" unique_id=1658812351]
+text = "[E] Craft toys"
+
+[node name="CollisionShape2D" parent="Craft/Proximity" parent_id_path=PackedInt32Array(137466971, 563039088) index="0" unique_id=873485928]
+scale = Vector2(21.646236, 20.02976)
+
 [connection signal="closed" from="OpenDoor" to="." method="_on_interactable_closed"]
+[connection signal="closed" from="Craft" to="." method="_on_interactable_closed"]
+[connection signal="give_player_toy" from="Craft" to="." method="_on_craft_give_player_toy"]
 
 [editable path="OpenDoor"]
+[editable path="Craft"]

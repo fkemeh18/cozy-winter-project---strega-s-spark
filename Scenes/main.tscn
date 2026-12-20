@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dp67jvkiy73l6" path="res://Scenes/inside_level.tscn" id="3_8gbba"]
 [ext_resource type="Texture2D" uid="uid://b7vicx602hq5l" path="res://Assets/UI/Hot bar/Hotbar.background.PNG" id="4_21xkr"]
 [ext_resource type="Texture2D" uid="uid://dkxe5e50ijejk" path="res://Assets/UI/Hot bar/All slots.PNG" id="5_6bp64"]
-[ext_resource type="PackedScene" uid="uid://pnrgqvxnsmt5" path="res://Scenes/inventory_slot.tscn" id="6_344ge"]
 [ext_resource type="Texture2D" uid="uid://cwlu5jfoiwc1b" path="res://Assets/UI/inventory_slot_texture.tres" id="7_6bp64"]
 
 [node name="Main" type="Node2D" unique_id=222543966]
@@ -30,7 +29,7 @@ z_index = 1
 scale = Vector2(1.6, 1.6)
 transform = Transform2D(1.6, 0, 0, 1.6, 0, 0)
 
-[node name="TextureRect" type="TextureRect" parent="UI" unique_id=2084363274]
+[node name="Bar" type="TextureRect" parent="UI" unique_id=2084363274]
 offset_left = 234.375
 offset_top = 301.25
 offset_right = 450.375
@@ -38,7 +37,7 @@ offset_bottom = 420.25
 scale = Vector2(1.5333505, 1.614687)
 texture = ExtResource("4_21xkr")
 
-[node name="TextureRect2" type="TextureRect" parent="UI" unique_id=1335889851]
+[node name="Slots" type="TextureRect" parent="UI" unique_id=1335889851]
 offset_left = 234.375
 offset_top = 301.25
 offset_right = 450.375
@@ -46,37 +45,41 @@ offset_bottom = 420.25
 scale = Vector2(1.5333505, 1.614687)
 texture = ExtResource("5_6bp64")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=1265919384]
-offset_left = 335.0
-offset_top = 304.375
-offset_right = 418.0
-offset_bottom = 419.375
-scale = Vector2(1.5333505, 1.6146868)
-theme_override_constants/margin_top = 58
-theme_override_constants/margin_bottom = 37
+[node name="First" type="TextureRect" parent="UI/Slots" unique_id=223938342]
+layout_mode = 0
+offset_left = 66.031876
+offset_top = 58.834946
+offset_right = 106.031876
+offset_bottom = 98.834946
+scale = Vector2(0.6035512, 0.53792566)
+texture = ExtResource("7_6bp64")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/MarginContainer" unique_id=2113139003]
-layout_mode = 2
-alignment = 1
+[node name="Second" type="TextureRect" parent="UI/Slots" unique_id=376250400]
+layout_mode = 0
+offset_left = 95.379364
+offset_top = 58.834915
+offset_right = 135.37936
+offset_bottom = 98.834915
+scale = Vector2(0.6035512, 0.5379258)
+texture = ExtResource("7_6bp64")
 
-[node name="InventorySlot" parent="UI/MarginContainer/HBoxContainer" unique_id=752279572 instance=ExtResource("6_344ge")]
-custom_minimum_size = Vector2(25, 20)
-layout_mode = 2
-
-[node name="InventorySlot3" parent="UI/MarginContainer/HBoxContainer" unique_id=736600960 instance=ExtResource("6_344ge")]
-custom_minimum_size = Vector2(25, 20)
-layout_mode = 2
-
-[node name="InventorySlot2" parent="UI/MarginContainer/HBoxContainer" unique_id=1560912280 instance=ExtResource("6_344ge")]
-custom_minimum_size = Vector2(25, 20)
-layout_mode = 2
+[node name="Third" type="TextureRect" parent="UI/Slots" unique_id=1732245611]
+layout_mode = 0
+offset_left = 123.50404
+offset_top = 59.221985
+offset_right = 163.50404
+offset_bottom = 99.221985
+scale = Vector2(0.6035512, 0.5379258)
+texture = ExtResource("7_6bp64")
 
 [node name="Dark" type="Sprite2D" parent="." unique_id=601436925]
 modulate = Color(0, 0, 0, 0)
 z_index = 500
+position = Vector2(22.999998, -3)
 scale = Vector2(137.51147, 75.63158)
 texture = ExtResource("7_6bp64")
 
+[connection signal="give_player_toy" from="InsideLevel" to="." method="give_player_toy"]
 [connection signal="transition" from="InsideLevel" to="." method="_on_inside_level_transition"]
 
 [editable path="Player"]

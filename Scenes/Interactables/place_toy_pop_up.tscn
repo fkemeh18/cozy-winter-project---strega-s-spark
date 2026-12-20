@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://br3db3fij08gb"]
 
 [ext_resource type="Script" uid="uid://n1wj3n8kbvbn" path="res://Scenes/Interactables/place_toy_pop_up.gd" id="1_u7i2a"]
-[ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_37r1r"]
+[ext_resource type="Texture2D" uid="uid://b2u6bjjq6s228" path="res://Assets/Textures/place_toy.PNG" id="2_37r1r"]
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_dfj6v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_37r1r"]
@@ -33,13 +33,15 @@ scale = Vector2(1.5302947, 1.5678182)
 texture = ExtResource("2_37r1r")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
-offset_left = 498.0
-offset_top = 268.0
-offset_right = 626.0
-offset_bottom = 396.0
+offset_left = 444.0
+offset_top = 338.99997
+offset_right = 572.0
+offset_bottom = 466.99997
+scale = Vector2(0.6482768, 0.5889692)
 texture = ExtResource("2_dfj6v")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
+visible = false
 z_index = 1
 custom_minimum_size = Vector2(50, 200)
 offset_left = 629.0
@@ -53,16 +55,16 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
-offset_left = 652.0
-offset_top = 361.00003
-offset_right = 1100.0
-offset_bottom = 532.0
-scale = Vector2(0.2636684, 0.25159085)
+offset_left = 556.0
+offset_top = 343.0
+offset_right = 1004.0
+offset_bottom = 514.0
+scale = Vector2(0.40385154, 0.41534874)
 theme_override_font_sizes/font_size = 119
-text = "Yes
+text = "
 
 "
-icon = ExtResource("2_dfj6v")
+flat = true
 expand_icon = true
 
 [connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

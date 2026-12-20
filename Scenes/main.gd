@@ -47,6 +47,7 @@ func _on_outside_level_transition() -> void:
 	var instance = INSIDE.instantiate()
 	instance.name = "InsideLevel"
 	instance.connect("transition", _on_inside_level_transition)
+	instance.connect("give_player_toy", give_player_toy)
 	add_child(instance)
 	Globals.is_outside = false
 	player.global_position = instance.spawn.global_position
@@ -70,3 +71,28 @@ func check_ending():
 		tween.tween_property(dark, "modulate", Color.BLACK, 4)
 		await tween.finished
 		get_tree().change_scene_to_packed(END_SCENE)
+		
+@onready var first: TextureRect = $UI/Slots/First
+@onready var second: TextureRect = $UI/Slots/Second
+@onready var third: TextureRect = $UI/Slots/Third
+
+func give_player_toy(toy):
+	player.toys.push_back(toy)
+	var idx = player.toys.size() - 1
+	var texture
+	
+	match toy:
+		Globals.TOYS.WATER_TOY:
+			texture = preload("res://Assets/Textures/crafting items/Water-Toy-Sprite.png")
+		Globals.TOYS.SOFT_TOY:
+			texture = preload("res://Assets/Textures/crafting items/Soft-Toy-Sprite.png")
+		Globals.TOYS.LIGHT_TOY:
+			texture = preload("res://Assets/Textures/crafting items/Light-Toy-Sprite.png")
+			
+	match idx:
+		0:
+			first.texture = texture
+		1:
+			second.texture = texture
+		2:
+			third.texture = texture

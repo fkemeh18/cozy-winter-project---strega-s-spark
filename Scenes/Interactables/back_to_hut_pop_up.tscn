@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://vn53mvfimpwc"]
 
 [ext_resource type="Script" uid="uid://cp0xm2a8qcdqm" path="res://Scenes/Interactables/back_to_hut_pop_up.gd" id="1_4d0po"]
-[ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_j1xx4"]
+[ext_resource type="Texture2D" uid="uid://h58ap8xk5wtr" path="res://Assets/Textures/return home.PNG" id="2_4d0po"]
 [ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="2_w5mus"]
-[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="3_j1xx4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qplxx"]
 font_size = 20
@@ -32,38 +31,36 @@ offset_top = 132.0
 offset_right = 747.0
 offset_bottom = 402.0
 scale = Vector2(1.5302947, 1.5678182)
-texture = ExtResource("2_j1xx4")
+texture = ExtResource("2_4d0po")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
-offset_left = 487.0
-offset_top = 243.00002
-offset_right = 1447.0
-offset_bottom = 783.0
-scale = Vector2(0.14400528, 0.27062592)
+offset_left = 458.0
+offset_top = 335.0
+offset_right = 1418.0
+offset_bottom = 875.0
+scale = Vector2(0.090025805, 0.1471624)
 texture = ExtResource("2_w5mus")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
+visible = false
 z_index = 1
 custom_minimum_size = Vector2(50, 200)
 offset_left = 636.0
 offset_top = 191.0
 offset_right = 782.0
 offset_bottom = 391.0
-text = "Go back home?"
 label_settings = SubResource("LabelSettings_qplxx")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
-offset_left = 634.0
-offset_top = 361.0
-offset_right = 1086.0
-offset_bottom = 532.0
-scale = Vector2(0.31917927, 0.29494056)
+offset_left = 560.0
+offset_top = 338.0
+offset_right = 1011.99994
+offset_bottom = 509.0
+scale = Vector2(0.3963151, 0.5358537)
 theme_override_font_sizes/font_size = 119
-text = "Yes"
-icon = ExtResource("3_j1xx4")
 flat = true
 
 [connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

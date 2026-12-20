@@ -61,7 +61,6 @@ offset_bottom = 546.0
 scale = Vector2(0.27143738, 0.2493575)
 theme_override_font_sizes/font_size = 119
 text = "Collect"
-icon = ExtResource("2_a7ybq")
 flat = true
 
 [node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
@@ -73,7 +72,6 @@ scale = Vector2(0.27143738, 0.2493575)
 theme_override_font_sizes/font_size = 119
 text = "Close
 "
-icon = ExtResource("2_a7ybq")
 flat = true
 
 [connection signal="pressed" from="CanvasLayer/CollectButton" to="." method="_on_collect_button_pressed"]

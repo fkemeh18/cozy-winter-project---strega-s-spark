@@ -13,6 +13,9 @@ script = ExtResource("2_dxntg")
 toy = 0
 POP_UP_SCENE = ExtResource("3_ytyhr")
 
+[node name="Sprite2D" parent="." index="0" unique_id=884032170]
+visible = false
+
 [node name="Label" parent="." index="2" unique_id=1658812351]
 text = "[E] Place toy"
 
@@ -26,6 +29,7 @@ shape = SubResource("CircleShape2D_ersoq")
 debug_color = Color(0.7983733, 0.41072237, 0.26338726, 0.18039216)
 
 [node name="Arrow" type="Sprite2D" parent="." index="5" unique_id=1325313440]
+visible = false
 modulate = Color(3.5920932, 1.0863401, 1.0863401, 1)
 position = Vector2(0, -118)
 scale = Vector2(2.94, 2.94)
