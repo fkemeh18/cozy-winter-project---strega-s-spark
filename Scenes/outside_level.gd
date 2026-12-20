@@ -23,7 +23,7 @@ func _on_toy_placement_toy_placed(toy : Globals.TOYS) -> void:
 			lake_monster.become_calm()
 			lake_monster_is_calm.emit()
 						
-		Globals.TOYS.MOTH_TOY:
+		Globals.TOYS.SOFT_TOY:
 			moth_monster.become_calm()
 			moth_monster_is_calm.emit()
 			

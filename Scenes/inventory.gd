@@ -16,10 +16,18 @@ func add_item(item_name) -> void:
 	var texture = preload("res://Assets/Textures/icon.svg")
 	
 	match item_name:
-		Globals.ITEMS.FLOWER:
-			texture = preload("res://Assets/Textures/icon.svg") # TODO change to flower, etc
-		Globals.ITEMS.RIBBON:
-			texture = preload("res://Assets/Textures/icon.svg")
+		Globals.ITEMS.ALGAE:
+			texture = preload("res://Assets/Textures/crafting items/Algae-Item.png")
+		Globals.ITEMS.COTTON:
+			texture = preload("res://Assets/Textures/crafting items/Cotton-Item.png")
+		Globals.ITEMS.GEM:
+			texture = preload("res://Assets/Textures/crafting items/Gem-Item.png")
+		Globals.ITEMS.SAP:
+			texture = preload("res://Assets/Textures/crafting items/Sap-Item.png")
+		Globals.ITEMS.VINE:
+			texture = preload("res://Assets/Textures/crafting items/Vine-Item.png")
+		Globals.ITEMS.WOOD:
+			texture = preload("res://Assets/Textures/crafting items/Wood-Item.png")
 	
 	inv_item_inst.texture = texture
 	items.add_child(inv_item_inst)

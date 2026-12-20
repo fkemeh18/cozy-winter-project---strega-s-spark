@@ -22,4 +22,5 @@ shape = SubResource("CircleShape2D_145j1")
 
 [node name="PointLight2D" parent="." unique_id=1930519943 instance=ExtResource("1_145j1")]
 unique_name_in_owner = true
+color = Color(0.9764706, 0.6509804, 0.42745098, 1)
 texture_scale = 2.0
