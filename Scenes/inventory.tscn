@@ -103,13 +103,13 @@ layout_mode = 2
 texture = ExtResource("4_0n8tc")
 
 [node name="Items" type="GridContainer" parent="CanvasLayer" unique_id=246370720]
-offset_left = 520.0
-offset_top = 264.0
-offset_right = 805.0
-offset_bottom = 551.0
+offset_left = 525.0
+offset_top = 273.0
+offset_right = 810.0
+offset_bottom = 560.0
 scale = Vector2(0.7546128, 0.76346636)
-theme_override_constants/h_separation = 50
-theme_override_constants/v_separation = 49
+theme_override_constants/h_separation = 45
+theme_override_constants/v_separation = 40
 columns = 4
 
 [node name="CloseButton" type="Button" parent="CanvasLayer" unique_id=1816167609]
