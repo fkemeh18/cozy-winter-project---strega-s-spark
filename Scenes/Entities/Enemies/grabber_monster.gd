@@ -24,6 +24,7 @@ func _process(delta: float) -> void:
 				movement_dir = "Up"
 		
 		if is_calm:
+			speed = 50
 			animated_sprite_2d.play("grabber_fren")
 		else:				
 			if current_state == States.WANDER || current_state == States.CHASE || current_state == States.RETURN:

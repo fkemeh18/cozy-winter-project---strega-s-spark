@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://ds0n8xno3sjgw" path="res://Assets/Textures/flame_flicker/flame_flicker4.png" id="21_0q18w"]
 [ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="22_ybddu"]
 [ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="23_0q18w"]
+[ext_resource type="AudioStream" uid="uid://otahg07y6c3g" path="res://Assets/Audio/Fire Crackling.wav" id="23_ybddu"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_2mtqg"]
 frames = 4
@@ -218,6 +219,13 @@ orbit_velocity_min = -0.01
 orbit_velocity_max = 0.01
 scale_amount_max = 2.0
 scale_amount_curve = SubResource("Curve_fvw6w")
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=2111217146]
+position = Vector2(605, 210)
+stream = ExtResource("23_ybddu")
+volume_db = 7.0
+autoplay = true
+max_distance = 259.0
 
 [connection signal="closed" from="OpenDoor" to="." method="_on_interactable_closed"]
 

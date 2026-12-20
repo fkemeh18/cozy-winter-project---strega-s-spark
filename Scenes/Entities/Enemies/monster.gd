@@ -17,6 +17,9 @@ enum States {
 @onready var hearts: CPUParticles2D = $Hearts
 @onready var attack_area: Area2D = $AttackArea
 @onready var circle: Sprite2D = $Circle
+@onready var happy_sound: AudioStreamPlayer2D = $HappySound
+@onready var angry_sound: AudioStreamPlayer2D = $AngrySound
+@onready var sound_timer: Timer = $SoundTimer
 @export var is_calm : bool = false
 @export var anchor : Marker2D
 @export var freeze : bool = false
@@ -66,7 +69,7 @@ func _physics_process(delta: float) -> void:
 				if speed > max_speed:
 					speed = max_speed
 				
-				if global_position.distance_to(anchor.global_position) > 1000:
+				if global_position.distance_to(anchor.global_position) > 600:
 					current_state = States.RETURN
 					
 			States.ATTACK:
@@ -93,7 +96,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		
 		#modulate = Color.YELLOW
-				
+		speed = 50	
 		label.text = "wander"
 		if wander_timer.is_stopped():
 			wander_timer.start()
@@ -135,3 +138,10 @@ func _on_death_zone_body_entered(body: Node2D) -> void:
 	if !is_calm:
 		player_was_hit.emit()
 		queue_free()
+
+func _on_sound_timer_timeout() -> void:
+	sound_timer.wait_time = randf_range(4.5, 7)
+	if is_calm:
+		happy_sound.play()
+	else:
+		angry_sound.play()

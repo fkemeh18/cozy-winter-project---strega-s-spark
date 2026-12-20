@@ -3,6 +3,9 @@
 [ext_resource type="PackedScene" uid="uid://dg7pbtijptt3c" path="res://Scenes/Interactables/interactable.tscn" id="1_avl58"]
 [ext_resource type="Script" uid="uid://cyanaj30bid4t" path="res://Scenes/Interactables/toy_placement.gd" id="2_dxntg"]
 [ext_resource type="PackedScene" uid="uid://br3db3fij08gb" path="res://Scenes/Interactables/place_toy_pop_up.tscn" id="3_ytyhr"]
+[ext_resource type="Texture2D" uid="uid://dmc7xhx7hcc36" path="res://Assets/Textures/arrow.png" id="4_ow1cs"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ersoq"]
 
 [node name="ToyPlacement" unique_id=185634895 instance=ExtResource("1_avl58")]
 position = Vector2(0, -1)
@@ -12,3 +15,21 @@ POP_UP_SCENE = ExtResource("3_ytyhr")
 
 [node name="Label" parent="." index="2" unique_id=1658812351]
 text = "[E] Place toy"
+
+[node name="ArrowProximity" type="Area2D" parent="." index="4" unique_id=2108647094]
+scale = Vector2(4.6471434, 5.7368283)
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowProximity" index="0" unique_id=261734474]
+scale = Vector2(12.898411, 10.298957)
+shape = SubResource("CircleShape2D_ersoq")
+debug_color = Color(0.7983733, 0.41072237, 0.26338726, 0.18039216)
+
+[node name="Arrow" type="Sprite2D" parent="." index="5" unique_id=1325313440]
+modulate = Color(3.5920932, 1.0863401, 1.0863401, 1)
+position = Vector2(0, -118)
+scale = Vector2(2.94, 2.94)
+texture = ExtResource("4_ow1cs")
+
+[connection signal="body_entered" from="ArrowProximity" to="." method="_on_arrow_proximity_body_entered"]
+[connection signal="body_exited" from="ArrowProximity" to="." method="_on_arrow_proximity_body_exited"]

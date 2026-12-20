@@ -11,6 +11,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_calm:
 		animated_sprite_2d.play("moth_fren")
+		speed = 50
 	else:				
 		if current_state == States.WANDER || current_state == States.CHASE || current_state == States.RETURN:
 			animated_sprite_2d.play("moth_chase")

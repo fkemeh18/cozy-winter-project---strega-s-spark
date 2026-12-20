@@ -43,6 +43,9 @@ stream = ExtResource("2_mmxgn")
 position = Vector2(46, -84)
 scale = Vector2(11.142104, 11.061291)
 
+[node name="HappySound" parent="." index="12" unique_id=1219768152]
+volume_db = 20.0
+
 [connection signal="player_hit" from="Tentacles/Tentacle" to="." method="_on_tentacle_player_hit"]
 [connection signal="player_hit" from="Tentacles/Tentacle2" to="." method="_on_tentacle_player_hit"]
 [connection signal="player_hit" from="Tentacles/Tentacle3" to="." method="_on_tentacle_player_hit"]

@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" uid="uid://cj5g5xk1pnf8r" path="res://Assets/Textures/enemies/Attack-Sprite-Mothman.png" id="9_tntgf"]
 [ext_resource type="Texture2D" uid="uid://do1t521f88hb3" path="res://Assets/Textures/enemies/Passive-Sprite-Mothman.png" id="12_ewmkk"]
 [ext_resource type="Texture2D" uid="uid://b3i4w1ludw1gj" path="res://Assets/Textures/circle.png" id="13_clqfu"]
+[ext_resource type="AudioStream" uid="uid://cavgk1k4kd7gn" path="res://Assets/Audio/Happy Critter 1.wav" id="17_7yj7w"]
+[ext_resource type="AudioStream" uid="uid://bhrulh66as5fy" path="res://Assets/Audio/Monster 1.wav" id="18_tntgf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fme60"]
 
@@ -696,6 +698,17 @@ rotation = 2.7227137
 scale = Vector2(9.274701, 9.008722)
 texture = ExtResource("13_clqfu")
 
+[node name="HappySound" type="AudioStreamPlayer2D" parent="." unique_id=1219768152]
+stream = ExtResource("17_7yj7w")
+max_distance = 500.0
+
+[node name="AngrySound" type="AudioStreamPlayer2D" parent="." unique_id=1894713837]
+stream = ExtResource("18_tntgf")
+
+[node name="SoundTimer" type="Timer" parent="." unique_id=1771385155]
+wait_time = 5.0
+autostart = true
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
@@ -703,3 +716,4 @@ texture = ExtResource("13_clqfu")
 [connection signal="body_exited" from="AlertArea" to="." method="_on_alert_area_body_exited"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
+[connection signal="timeout" from="SoundTimer" to="." method="_on_sound_timer_timeout"]
