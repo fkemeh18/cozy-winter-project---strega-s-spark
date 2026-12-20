@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b50bq248dtkjj"]
+
+[ext_resource type="Texture2D" uid="uid://dipmmhjpmnpky" path="res://Assets/Textures/enemies/enemy instructions/Background.updated.PNG" id="1_dqjf8"]
+
+[node name="MonsterPage" type="TextureRect" unique_id=588025850]
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 438.0
+offset_bottom = 250.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_dqjf8")
+
+[node name="Label" type="Label" parent="." unique_id=1893641789]
+visible = false
+layout_mode = 0
+offset_left = 148.33334
+offset_top = 145.33334
+offset_right = 188.33334
+offset_bottom = 168.33334

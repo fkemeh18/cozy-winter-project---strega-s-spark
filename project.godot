@@ -18,7 +18,6 @@ config/icon="res://Assets/Textures/icon.svg"
 [autoload]
 
 Globals="*uid://msqd11146byr"
-InventoryOperations="*uid://cup27imkqk0em"
 
 [display]
 

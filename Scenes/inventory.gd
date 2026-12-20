@@ -5,7 +5,7 @@ signal inv_closed
 
 @onready var slots_container: GridContainer = $CanvasLayer/GridContainer 
 @onready var items: GridContainer = $CanvasLayer/Items
-@onready var player_items : Array[Globals.ITEMS] = [Globals.ITEMS.ALGAE, Globals.ITEMS.WOOD]
+@onready var player_items : Array[Globals.ITEMS] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -35,6 +35,7 @@ func add_item(item_name) -> void:
 			texture = preload("res://Assets/Textures/crafting items/Wood-Item.png")
 	
 	InventoryOperations.add_inventory_item(texture)
+	get_inventory_slots()
 	inv_item_inst.texture = texture
 	items.add_child(inv_item_inst)
 

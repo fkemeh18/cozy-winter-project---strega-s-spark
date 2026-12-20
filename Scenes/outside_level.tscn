@@ -11,8 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://bkrvpye7ailvh" path="res://Scenes/Entities/Enemies/grabber_monster.tscn" id="10_m4lu2"]
 [ext_resource type="PackedScene" uid="uid://dr62f8pf0ytsg" path="res://Scenes/Entities/Enemies/moth_monster.tscn" id="10_mrqeh"]
 [ext_resource type="AudioStream" uid="uid://cvd834x7m52r4" path="res://Assets/Audio/Fail.wav" id="12_fjqny"]
+[ext_resource type="Texture2D" uid="uid://dkk0bpx8enp3c" path="res://Assets/Textures/environment/Walkable Map.png" id="13_2cqok"]
 [ext_resource type="AudioStream" uid="uid://b2dnssugi2v0i" path="res://Assets/Audio/Wind Sounds.wav" id="13_aoeve"]
-[ext_resource type="Texture2D" uid="uid://dkm73u3y8emjq" path="res://Assets/Textures/environment/Map_access_WIP.png" id="14_7wxsw"]
 [ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="14_n25u6"]
 [ext_resource type="PackedScene" uid="uid://b71u5wo58nhpt" path="res://Scenes/Interactables/hoverable.tscn" id="15_scot3"]
 [ext_resource type="PackedScene" uid="uid://dou3dcyy7b33d" path="res://Scenes/Torch/bg_torch.tscn" id="16_scot3"]
@@ -188,7 +188,7 @@ autoplay = true
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1893060763]
 position = Vector2(2676, 1509)
-texture = ExtResource("14_7wxsw")
+texture = ExtResource("13_2cqok")
 
 [node name="Collisions" type="StaticBody2D" parent="." unique_id=1088621992]
 collision_layer = 8

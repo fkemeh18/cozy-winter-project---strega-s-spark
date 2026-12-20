@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://defo3dvq3qrbk"]
+
+[ext_resource type="Texture2D" uid="uid://b7vicx602hq5l" path="res://Assets/UI/Hot bar/Hotbar.background.PNG" id="1_l140v"]
+[ext_resource type="Texture2D" uid="uid://dkxe5e50ijejk" path="res://Assets/UI/Hot bar/All slots.PNG" id="2_2pmu2"]
+[ext_resource type="PackedScene" uid="uid://pnrgqvxnsmt5" path="res://Scenes/inventory_slot.tscn" id="3_2pmu2"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=478624225]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -119.0
+offset_right = 108.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1833832664]
+layout_mode = 2
+texture = ExtResource("1_l140v")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=946638695]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_2pmu2")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=381833873]
+layout_mode = 2
+theme_override_constants/margin_top = 58
+theme_override_constants/margin_bottom = 37
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=180282561]
+layout_mode = 2
+alignment = 1
+
+[node name="InventorySlot" parent="MarginContainer/HBoxContainer" unique_id=752279572 instance=ExtResource("3_2pmu2")]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="InventorySlot3" parent="MarginContainer/HBoxContainer" unique_id=1951775515 instance=ExtResource("3_2pmu2")]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2
+
+[node name="InventorySlot2" parent="MarginContainer/HBoxContainer" unique_id=1429416871 instance=ExtResource("3_2pmu2")]
+custom_minimum_size = Vector2(25, 20)
+layout_mode = 2

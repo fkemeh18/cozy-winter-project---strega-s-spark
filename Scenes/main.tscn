@@ -26,18 +26,24 @@ z_index = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=438133486]
 
-[node name="TextureRect" type="TextureRect" parent="UI" unique_id=1866766409]
-offset_left = 520.0
-offset_top = 586.0
-offset_right = 736.0
-offset_bottom = 705.0
+[node name="PanelContainer" type="PanelContainer" parent="UI" unique_id=1854538576]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -119.0
+offset_right = 108.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="UI/PanelContainer" unique_id=1866766409]
+layout_mode = 2
 texture = ExtResource("4_kry3j")
 
-[node name="TextureRect2" type="TextureRect" parent="UI" unique_id=1660127868]
-offset_left = 520.0
-offset_top = 586.0
-offset_right = 736.0
-offset_bottom = 705.0
+[node name="TextureRect2" type="TextureRect" parent="UI/PanelContainer" unique_id=1660127868]
+layout_mode = 2
 texture = ExtResource("5_21xkr")
 
 [connection signal="transition" from="InsideLevel" to="." method="_on_inside_level_transition"]
