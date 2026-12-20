@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_pqtwj"]
 [ext_resource type="Script" uid="uid://d2phiucujvo55" path="res://Scenes/Entities/Enemies/moth_monster.gd" id="2_iop65"]
+[ext_resource type="AudioStream" uid="uid://dnywtft3r4ggb" path="res://Assets/Audio/Happy Critter 2.wav" id="3_i5bix"]
 
 [node name="MothMonster" unique_id=1591618769 instance=ExtResource("1_pqtwj")]
 script = ExtResource("2_iop65")
@@ -10,27 +11,40 @@ script = ExtResource("2_iop65")
 disabled = true
 
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
-scale = Vector2(0.72, 0.72)
-animation = &"moth_attack"
-frame = 13
-frame_progress = 1.0
+position = Vector2(12, 139)
+animation = &"moth_chase"
 
 [node name="AttackTimer" parent="." index="3" unique_id=1161890877]
 wait_time = 2.0
 
-[node name="CollisionShape2D" parent="AlertArea" parent_id_path=PackedInt32Array(598042587) index="0" unique_id=559350450]
-scale = Vector2(57.288048, 39.818527)
+[node name="AlertArea" parent="." index="4" unique_id=598042587]
+position = Vector2(-6, -268)
+scale = Vector2(1.3071256, 1.6093875)
 
-[node name="CollisionShape2D" parent="AttackArea" parent_id_path=PackedInt32Array(210056096) index="0" unique_id=9195373]
+[node name="CollisionShape2D" parent="AlertArea" index="0" unique_id=559350450]
+position = Vector2(-5.5999303, 2.067122)
+scale = Vector2(40.475258, 33.569675)
+
+[node name="AttackArea" parent="." index="5" unique_id=210056096]
+position = Vector2(-3.0000002, -257)
+scale = Vector2(29.280174, 42.95617)
+
+[node name="CollisionShape2D" parent="AttackArea" index="0" unique_id=9195373]
 position = Vector2(0.13897529, 3.4555693)
 scale = Vector2(0.3836893, 0.9001798)
 
 [node name="DeathZone" parent="." index="6" unique_id=947558832]
+visible = false
+position = Vector2(0, -3.0000005)
 scale = Vector2(5.8871284, 8.034401)
 
 [node name="CollisionShape2D" parent="DeathZone" index="0" unique_id=1437249495]
 disabled = true
 
 [node name="Circle" parent="." index="10" unique_id=1772896247]
-position = Vector2(29.545746, -19.532639)
-scale = Vector2(7.5503116, 7.72847)
+position = Vector2(21.000004, -287)
+scale = Vector2(6.554342, 6.156462)
+
+[node name="HappySound" parent="." index="11" unique_id=1219768152]
+stream = ExtResource("3_i5bix")
+volume_db = 20.0

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d4julq072jmek"]
 
 [ext_resource type="Script" uid="uid://b27ra17nybbiu" path="res://Scenes/Interactables/generic_pop_up.gd" id="1_6opov"]
+[ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_3bx2w"]
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_gvpsg"]
 [ext_resource type="Texture2D" uid="uid://cjv48gvb8ybfq" path="res://Assets/Textures/environment/door_no_overlay_(Gnome int).png" id="3_3bx2w"]
 
@@ -25,20 +26,20 @@ script = ExtResource("1_6opov")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=256225265]
 layer = 100
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1857894235]
-offset_left = 471.99994
-offset_top = 209.99997
-offset_right = 511.99994
-offset_bottom = 249.99997
-scale = Vector2(8.265992, 5.534798)
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
+[node name="Frame" type="TextureRect" parent="CanvasLayer" unique_id=1661984158]
+offset_left = 267.0
+offset_top = 132.0
+offset_right = 747.0
+offset_bottom = 402.0
+scale = Vector2(1.5302947, 1.5678182)
+texture = ExtResource("2_3bx2w")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
-offset_left = -121.0
-offset_top = -90.0
-offset_right = 839.0
-offset_bottom = 450.0
-scale = Vector2(1.007622, 0.9920687)
+offset_left = 495.99997
+offset_top = 258.99997
+offset_right = 1456.0
+offset_bottom = 799.0
+scale = Vector2(0.13487501, 0.25229976)
 texture = ExtResource("3_3bx2w")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
@@ -64,5 +65,6 @@ theme_override_font_sizes/font_size = 119
 text = "Open
 "
 icon = ExtResource("2_gvpsg")
+flat = true
 
 [connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

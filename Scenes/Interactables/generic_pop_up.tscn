@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://duedesue3gdgr"]
 
 [ext_resource type="Script" uid="uid://b27ra17nybbiu" path="res://Scenes/Interactables/generic_pop_up.gd" id="1_fkgyd"]
+[ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_34a67"]
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_a48kn"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_qplxx"]
@@ -23,39 +24,40 @@ script = ExtResource("1_fkgyd")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=256225265]
 
+[node name="Frame" type="TextureRect" parent="CanvasLayer" unique_id=215509020]
+offset_left = 267.0
+offset_top = 131.08557
+offset_right = 747.0
+offset_bottom = 401.08557
+scale = Vector2(1.5302947, 1.5678182)
+texture = ExtResource("2_34a67")
+
 [node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
-offset_left = 480.0
-offset_top = 365.99997
-offset_right = 928.0
-offset_bottom = 537.0
+offset_left = 490.00003
+offset_top = 368.0
+offset_right = 938.0
+offset_bottom = 539.0
 scale = Vector2(0.31917927, 0.29494056)
 theme_override_font_sizes/font_size = 119
 text = "Close
 "
 icon = ExtResource("2_a48kn")
-
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1857894235]
-offset_left = 471.99994
-offset_top = 209.99997
-offset_right = 511.99994
-offset_bottom = 249.99997
-scale = Vector2(8.265992, 5.534798)
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
+flat = true
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
-offset_left = 488.99997
-offset_top = 229.0
-offset_right = 617.0
-offset_bottom = 357.0
+offset_left = 491.0
+offset_top = 233.0
+offset_right = 619.0
+offset_bottom = 361.0
 texture = ExtResource("2_a48kn")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
 z_index = 1
 custom_minimum_size = Vector2(50, 200)
-offset_left = 635.0
-offset_top = 200.0
-offset_right = 781.0
-offset_bottom = 400.0
+offset_left = 636.0
+offset_top = 223.0
+offset_right = 782.0
+offset_bottom = 423.0
 text = "this is a generic interactable, wooooo. Generic interactable"
 label_settings = SubResource("LabelSettings_qplxx")
 horizontal_alignment = 1

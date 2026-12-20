@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://br3db3fij08gb"]
 
-[ext_resource type="Script" uid="uid://b27ra17nybbiu" path="res://Scenes/Interactables/generic_pop_up.gd" id="1_u7i2a"]
+[ext_resource type="Script" uid="uid://n1wj3n8kbvbn" path="res://Scenes/Interactables/place_toy_pop_up.gd" id="1_u7i2a"]
+[ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_37r1r"]
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_dfj6v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_37r1r"]
@@ -23,28 +24,28 @@ script = ExtResource("1_u7i2a")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1382965810]
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1857894235]
-offset_left = 471.99994
-offset_top = 209.99997
-offset_right = 511.99994
-offset_bottom = 249.99997
-scale = Vector2(8.265992, 5.534798)
-color = Color(0.15686275, 0.15686275, 0.15686275, 0.69411767)
+[node name="Frame" type="TextureRect" parent="CanvasLayer" unique_id=1970844365]
+offset_left = 267.0
+offset_top = 132.0
+offset_right = 747.0
+offset_bottom = 402.0
+scale = Vector2(1.5302947, 1.5678182)
+texture = ExtResource("2_37r1r")
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=228414275]
-offset_left = 488.99997
-offset_top = 229.0
-offset_right = 617.0
-offset_bottom = 357.0
+offset_left = 498.0
+offset_top = 268.0
+offset_right = 626.0
+offset_bottom = 396.0
 texture = ExtResource("2_dfj6v")
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1485771398]
 z_index = 1
 custom_minimum_size = Vector2(50, 200)
-offset_left = 636.0
-offset_top = 192.0
-offset_right = 782.0
-offset_bottom = 392.0
+offset_left = 629.0
+offset_top = 186.0
+offset_right = 775.0
+offset_bottom = 386.0
 text = "Place toy?"
 label_settings = SubResource("LabelSettings_37r1r")
 horizontal_alignment = 1
@@ -52,15 +53,16 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Close" type="Button" parent="CanvasLayer" unique_id=842483477]
-offset_left = 637.0
-offset_top = 363.0
-offset_right = 1085.0
-offset_bottom = 534.0
-scale = Vector2(0.31917927, 0.29494056)
+offset_left = 652.0
+offset_top = 361.00003
+offset_right = 1100.0
+offset_bottom = 532.0
+scale = Vector2(0.2636684, 0.25159085)
 theme_override_font_sizes/font_size = 119
 text = "Yes
 
 "
 icon = ExtResource("2_dfj6v")
+expand_icon = true
 
 [connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

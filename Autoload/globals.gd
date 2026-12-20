@@ -6,14 +6,16 @@ var player_global_pos : Vector2
 var is_outside = false
 
 enum ITEMS {
-	FLOWER,
-	BUTTON,
-	RIBBON,
-	BALL
+	ALGAE,
+	COTTON,
+	GEM,
+	SAP,
+	VINE,
+	WOOD
 }
 
 enum TOYS {
 	WATER_TOY,
-	MOTH_TOY,
+	SOFT_TOY,
 	LIGHT_TOY
 }

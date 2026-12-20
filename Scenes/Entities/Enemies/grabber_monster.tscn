@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://d3fj5cx84k84w" path="res://Scenes/Entities/Enemies/monster.tscn" id="1_fw50a"]
 [ext_resource type="Script" uid="uid://dcmgjdmr2xxfs" path="res://Scenes/Entities/Enemies/grabber_monster.gd" id="2_vavsb"]
+[ext_resource type="AudioStream" uid="uid://dnywtft3r4ggb" path="res://Assets/Audio/Happy Critter 2.wav" id="3_pliri"]
+[ext_resource type="AudioStream" uid="uid://dg4k6uclaif7g" path="res://Assets/Audio/Monster 2.wav" id="4_7ofnj"]
 
 [node name="GrabberMonster" unique_id=1591618769 instance=ExtResource("1_fw50a")]
 script = ExtResource("2_vavsb")
@@ -21,3 +23,10 @@ scale = Vector2(0.42780116, 1.6890237)
 [node name="Circle" parent="." index="10" unique_id=1772896247]
 position = Vector2(16, -19.000004)
 scale = Vector2(10.453908, 10.141638)
+
+[node name="HappySound" parent="." index="11" unique_id=1219768152]
+stream = ExtResource("3_pliri")
+volume_db = 20.0
+
+[node name="AngrySound" parent="." index="12" unique_id=1894713837]
+stream = ExtResource("4_7ofnj")

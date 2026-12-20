@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bohxlg6tidyv0" path="res://Scenes/Entities/Player/player.tscn" id="2_8od7v"]
 [ext_resource type="Texture2D" uid="uid://3nwpdb2i2mkv" path="res://Assets/Textures/Inventory bg.PNG" id="3_qc4db"]
 [ext_resource type="Texture2D" uid="uid://c73u8i0w1p8hv" path="res://Assets/Textures/Hotbar.background.PNG" id="4_ys1qc"]
+[ext_resource type="PackedScene" uid="uid://dou3dcyy7b33d" path="res://Scenes/Torch/bg_torch.tscn" id="5_35xla"]
 
 [node name="Test" type="Node2D" unique_id=1912368608]
 
@@ -19,15 +20,10 @@ texture = ExtResource("1_lc1oi")
 position = Vector2(640, 360)
 scale = Vector2(2, 2)
 
-[node name="LightFX" parent="Player" index="3" unique_id=1477739502]
-scale = Vector2(3.305, 3.305)
-energy = 0.3
-range_z_max = 3823
-
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=941089096]
 
 [node name="InventoryBg" type="Sprite2D" parent="." unique_id=228293254]
-position = Vector2(-555, 328)
+position = Vector2(-543, 342)
 scale = Vector2(2, 2)
 texture = ExtResource("3_qc4db")
 
@@ -35,5 +31,8 @@ texture = ExtResource("3_qc4db")
 position = Vector2(-530, 790)
 scale = Vector2(2, 2)
 texture = ExtResource("4_ys1qc")
+
+[node name="BGTorch" parent="." unique_id=1437984937 instance=ExtResource("5_35xla")]
+position = Vector2(248, 1146)
 
 [editable path="Player"]

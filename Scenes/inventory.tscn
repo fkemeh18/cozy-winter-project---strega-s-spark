@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://6j4x1wenr4i2"]
 
 [ext_resource type="Script" uid="uid://bhtn2stu4ygvv" path="res://Scenes/inventory.gd" id="1_wdn4f"]
-[ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_k5gp2"]
+[ext_resource type="PackedScene" uid="uid://irowmosmdo2a" path="res://Scenes/inventory_bag.tscn" id="2_0n8tc"]
+[ext_resource type="Texture2D" uid="uid://bcrrd8wswalwe" path="res://Assets/UI/Inventory/All slots.PNG" id="3_k1vlg"]
+[ext_resource type="PackedScene" uid="uid://pnrgqvxnsmt5" path="res://Scenes/inventory_slot.tscn" id="4_k1vlg"]
 
 [node name="Inventory" type="Control" unique_id=1401261879]
 top_level = true
@@ -16,46 +18,104 @@ script = ExtResource("1_wdn4f")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1192596328]
 
-[node name="Background" type="GridContainer" parent="CanvasLayer" unique_id=1857859812]
-modulate = Color(0, 0, 0, 1)
-offset_left = 431.00003
-offset_top = 129.0
-offset_right = 691.0
-offset_bottom = 389.0
-scale = Vector2(1.2407408, 1.2364532)
-columns = 2
+[node name="InventoryBag" parent="CanvasLayer" unique_id=118310883 instance=ExtResource("2_0n8tc")]
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Background" unique_id=106043685]
-layout_mode = 2
-texture = ExtResource("2_k5gp2")
+[node name="Slots" type="TextureRect" parent="CanvasLayer" unique_id=1140454228]
+visible = false
+offset_left = 174.99998
+offset_top = 88.99999
+offset_right = 1455.0
+offset_bottom = 809.0
+scale = Vector2(0.725, 0.725)
+texture = ExtResource("3_k1vlg")
 
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/Background" unique_id=1856133726]
-layout_mode = 2
-texture = ExtResource("2_k5gp2")
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer" unique_id=1139201209]
+unique_name_in_owner = true
+offset_left = 515.0
+offset_top = 265.0
+offset_right = 683.0
+offset_bottom = 429.0
+scale = Vector2(1.4888978, 1.4808929)
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 4
 
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/Background" unique_id=460082405]
+[node name="InventorySlot" parent="CanvasLayer/GridContainer" unique_id=1683474348 instance=ExtResource("4_k1vlg")]
 layout_mode = 2
-texture = ExtResource("2_k5gp2")
 
-[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/Background" unique_id=1271535504]
+[node name="InventorySlot4" parent="CanvasLayer/GridContainer" unique_id=752279572 instance=ExtResource("4_k1vlg")]
 layout_mode = 2
-texture = ExtResource("2_k5gp2")
+
+[node name="InventorySlot3" parent="CanvasLayer/GridContainer" unique_id=2136894211 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot2" parent="CanvasLayer/GridContainer" unique_id=150016141 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot5" parent="CanvasLayer/GridContainer" unique_id=26865385 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot6" parent="CanvasLayer/GridContainer" unique_id=1532360737 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot7" parent="CanvasLayer/GridContainer" unique_id=740235609 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot8" parent="CanvasLayer/GridContainer" unique_id=1675179354 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot9" parent="CanvasLayer/GridContainer" unique_id=1286263711 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot10" parent="CanvasLayer/GridContainer" unique_id=876869061 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot11" parent="CanvasLayer/GridContainer" unique_id=147855177 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot12" parent="CanvasLayer/GridContainer" unique_id=1351965811 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot13" parent="CanvasLayer/GridContainer" unique_id=271350534 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot14" parent="CanvasLayer/GridContainer" unique_id=1936604994 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot15" parent="CanvasLayer/GridContainer" unique_id=483921229 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
+
+[node name="InventorySlot16" parent="CanvasLayer/GridContainer" unique_id=437797821 instance=ExtResource("4_k1vlg")]
+layout_mode = 2
 
 [node name="Items" type="GridContainer" parent="CanvasLayer" unique_id=246370720]
-offset_left = 449.0
-offset_top = 144.0
-offset_right = 734.0
-offset_bottom = 431.0
-theme_override_constants/h_separation = 32
-theme_override_constants/v_separation = 32
-columns = 2
+offset_left = 525.0
+offset_top = 273.0
+offset_right = 810.0
+offset_bottom = 560.0
+scale = Vector2(0.7546128, 0.76346636)
+theme_override_constants/h_separation = 45
+theme_override_constants/v_separation = 40
+columns = 4
 
 [node name="CloseButton" type="Button" parent="CanvasLayer" unique_id=1816167609]
-offset_left = 699.0
-offset_top = 469.0
-offset_right = 749.0
-offset_bottom = 500.0
+offset_left = 875.0
+offset_top = 525.0
+offset_right = 925.0
+offset_bottom = 556.0
+scale = Vector2(1.7573951, 1.8431383)
 text = "Close
 "
 
+[node name="DiscardButton" type="Button" parent="CanvasLayer" unique_id=1362708412]
+visible = false
+offset_left = 875.00006
+offset_top = 461.0
+offset_right = 925.00006
+offset_bottom = 492.0
+scale = Vector2(1.7573951, 1.8431383)
+text = "Discard
+"
+
 [connection signal="pressed" from="CanvasLayer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/DiscardButton" to="." method="_on_close_button_pressed"]

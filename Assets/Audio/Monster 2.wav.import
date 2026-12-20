@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dg4k6uclaif7g"
+path="res://.godot/imported/Monster 2.wav-e8277899a3fcb37909510cfcc0bfd4da.sample"
+
+[deps]
+
+source_file="res://Assets/Audio/Monster 2.wav"
+dest_files=["res://.godot/imported/Monster 2.wav-e8277899a3fcb37909510cfcc0bfd4da.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

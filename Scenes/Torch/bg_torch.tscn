@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dou3dcyy7b33d"]
+
+[ext_resource type="PackedScene" uid="uid://clkobpbk0ghn4" path="res://Scenes/Torch/point_light_2d.tscn" id="1_145j1"]
+[ext_resource type="Texture2D" uid="uid://niv7bdl8uo86" path="res://Assets/Textures/Lantern.png" id="2_n8jr4"]
+[ext_resource type="Script" uid="uid://b7duehclsek4x" path="res://Scenes/Torch/bg_torch.gd" id="2_xdimp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_145j1"]
+radius = 75.0
+
+[node name="BGTorch" type="Area2D" unique_id=587577512]
+collision_layer = 8
+script = ExtResource("2_xdimp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1928103565]
+scale = Vector2(4, 4)
+texture = ExtResource("2_n8jr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=117448881]
+unique_name_in_owner = true
+scale = Vector2(1.5797101, 1.5743244)
+shape = SubResource("CircleShape2D_145j1")
+
+[node name="PointLight2D" parent="." unique_id=1930519943 instance=ExtResource("1_145j1")]
+unique_name_in_owner = true
+color = Color(0.9764706, 0.6509804, 0.42745098, 1)
+texture_scale = 3.0

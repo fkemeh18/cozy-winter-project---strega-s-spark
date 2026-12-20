@@ -10,9 +10,14 @@
 [ext_resource type="Texture2D" uid="uid://o13lr8arekxv" path="res://Assets/Textures/enemies/Front-Walk-Sprite-Grabber.png" id="5_7s16k"]
 [ext_resource type="Texture2D" uid="uid://cn7t14qnmovi7" path="res://Assets/Textures/enemies/Forward-Walk-Sprite-Grabber.png" id="6_ewmkk"]
 [ext_resource type="Texture2D" uid="uid://dmg0m4xhtrdnk" path="res://Assets/Textures/enemies/Back-Walk-Sprite-Grabber.png" id="7_ouiew"]
+[ext_resource type="Texture2D" uid="uid://dmsyou707bv0k" path="res://Assets/Textures/enemies/Passive-Sprite-Grabber.png" id="8_7s16k"]
 [ext_resource type="Texture2D" uid="uid://bqyd1nkx11nth" path="res://Assets/Textures/enemies/Idle-Sprite-LakeMonster.png" id="8_7yj7w"]
+[ext_resource type="Texture2D" uid="uid://wtvdentvan4x" path="res://Assets/Textures/enemies/Passive-Sprite-LakeMonster.png" id="9_bysgk"]
 [ext_resource type="Texture2D" uid="uid://cj5g5xk1pnf8r" path="res://Assets/Textures/enemies/Attack-Sprite-Mothman.png" id="9_tntgf"]
+[ext_resource type="Texture2D" uid="uid://do1t521f88hb3" path="res://Assets/Textures/enemies/Passive-Sprite-Mothman.png" id="12_ewmkk"]
 [ext_resource type="Texture2D" uid="uid://b3i4w1ludw1gj" path="res://Assets/Textures/circle.png" id="13_clqfu"]
+[ext_resource type="AudioStream" uid="uid://cavgk1k4kd7gn" path="res://Assets/Audio/Happy Critter 1.wav" id="17_7yj7w"]
+[ext_resource type="AudioStream" uid="uid://bhrulh66as5fy" path="res://Assets/Audio/Monster 1.wav" id="18_tntgf"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fme60"]
 
@@ -164,6 +169,30 @@ region = Rect2(600, 0, 200, 200)
 atlas = ExtResource("7_ouiew")
 region = Rect2(800, 0, 200, 200)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_x4j32"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(0, 0, 260, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36txa"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(260, 0, 260, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pbgg0"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(520, 0, 260, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j2jre"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(780, 0, 260, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n167b"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(1040, 0, 260, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ooa4j"]
+atlas = ExtResource("8_7s16k")
+region = Rect2(1300, 0, 260, 200)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_4fw2n"]
 atlas = ExtResource("8_7yj7w")
 region = Rect2(0, 0, 350, 250)
@@ -179,6 +208,26 @@ region = Rect2(0, 0, 350, 250)
 [sub_resource type="AtlasTexture" id="AtlasTexture_3i7gh"]
 atlas = ExtResource("8_7yj7w")
 region = Rect2(350, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7s16k"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(0, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewmkk"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(350, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouiew"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(700, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yj7w"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(1050, 0, 350, 250)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tntgf"]
+atlas = ExtResource("9_bysgk")
+region = Rect2(1400, 0, 350, 250)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2gcyh"]
 atlas = ExtResource("9_tntgf")
@@ -243,6 +292,22 @@ region = Rect2(0, 0, 350, 800)
 [sub_resource type="AtlasTexture" id="AtlasTexture_q2i4m"]
 atlas = ExtResource("9_tntgf")
 region = Rect2(4550, 0, 350, 800)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql7n8"]
+atlas = ExtResource("12_ewmkk")
+region = Rect2(0, 0, 350, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sa0np"]
+atlas = ExtResource("12_ewmkk")
+region = Rect2(350, 0, 350, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_exvgy"]
+atlas = ExtResource("12_ewmkk")
+region = Rect2(700, 0, 350, 320)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol5sk"]
+atlas = ExtResource("12_ewmkk")
+region = Rect2(1050, 0, 350, 320)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3sxjo"]
 animations = [{
@@ -389,6 +454,29 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_x4j32")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36txa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pbgg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j2jre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n167b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ooa4j")
+}],
+"loop": 1,
+"name": &"grabber_fren",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_4fw2n")
 }, {
 "duration": 1.0,
@@ -407,6 +495,26 @@ animations = [{
 }],
 "loop": 1,
 "name": &"lake_chase",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7s16k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewmkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouiew")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yj7w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tntgf")
+}],
+"loop": 1,
+"name": &"lake_fren",
 "speed": 5.0
 }, {
 "frames": [{
@@ -466,6 +574,23 @@ animations = [{
 "loop": 1,
 "name": &"moth_chase",
 "speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ql7n8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sa0np")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_exvgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol5sk")
+}],
+"loop": 1,
+"name": &"moth_fren",
+"speed": 6.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3sxjo"]
@@ -498,7 +623,7 @@ debug_color = Color(0.32104588, 0.6044481, 0.4574287, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862649845]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3sxjo")
-animation = &"lake_attack"
+animation = &"lake_chase"
 autoplay = "lake_chase"
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=1470755592]
@@ -534,6 +659,7 @@ shape = SubResource("CircleShape2D_rrqdw")
 debug_color = Color(0.9882353, 0, 0, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=663111487]
+visible = false
 offset_left = -26.000002
 offset_top = -149.0
 offset_right = 25.999998
@@ -572,6 +698,17 @@ rotation = 2.7227137
 scale = Vector2(9.274701, 9.008722)
 texture = ExtResource("13_clqfu")
 
+[node name="HappySound" type="AudioStreamPlayer2D" parent="." unique_id=1219768152]
+stream = ExtResource("17_7yj7w")
+max_distance = 500.0
+
+[node name="AngrySound" type="AudioStreamPlayer2D" parent="." unique_id=1894713837]
+stream = ExtResource("18_tntgf")
+
+[node name="SoundTimer" type="Timer" parent="." unique_id=1771385155]
+wait_time = 5.0
+autostart = true
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="timeout" from="WanderTimer" to="." method="_on_wander_timer_timeout"]
 [connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]
@@ -579,3 +716,4 @@ texture = ExtResource("13_clqfu")
 [connection signal="body_exited" from="AlertArea" to="." method="_on_alert_area_body_exited"]
 [connection signal="body_entered" from="AttackArea" to="." method="_on_attack_area_body_entered"]
 [connection signal="body_entered" from="DeathZone" to="." method="_on_death_zone_body_entered"]
+[connection signal="timeout" from="SoundTimer" to="." method="_on_sound_timer_timeout"]

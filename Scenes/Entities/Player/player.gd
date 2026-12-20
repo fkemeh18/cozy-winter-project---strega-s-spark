@@ -7,12 +7,14 @@ extends CharacterBody2D
 @onready var walking: AudioStreamPlayer = $Walking
 @onready var collecting_gathering: AudioStreamPlayer = $CollectingGathering
 
-const SPEED = 400.0
+const SPEED = 200.0
 var items : Array[Globals.ITEMS] = []
-var toys : Array[Globals.TOYS] = [Globals.TOYS.WATER_TOY]
+var toys : Array[Globals.TOYS] = [ Globals.TOYS.SOFT_TOY, Globals.TOYS.LIGHT_TOY]
 var INVENTORY = preload("res://Scenes/inventory.tscn")
 var can_move : bool = true
 var _movement_dir : String
+var walk_inside = preload("res://Assets/Audio/Home Walking.wav")
+var walk_outside = preload("res://Assets/Audio/Outside Walking.wav")
 
 func _ready():
 	camera_2d.enabled = false
@@ -52,6 +54,13 @@ func movement_direction():
 func play_movement_animation():
 	if velocity:
 		if !walking.playing:
+			if Globals.is_outside:
+				walking.stream = walk_outside
+				walking.volume_db = 5
+			else:
+				walking.stream = walk_inside
+				walking.volume_db = 0
+				
 			walking.play()
 		match _movement_dir:
 			"Left":
@@ -104,3 +113,8 @@ func update_items(new_item):
 	collecting_gathering.pitch_scale = randf_range(0.9, 1.1)
 	collecting_gathering.play()
 	
+func died():
+	can_move = false
+	var tween = create_tween()
+	tween.tween_property(camera_2d, "zoom", Vector2(1.5,1.5), 2)
+	animated_sprite_2d.play("dead")
