@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://pnrgqvxnsmt5"]
+
+[ext_resource type="Theme" uid="uid://cqwtl7vf7x1yk" path="res://Assets/UI/inventory_slot.tres" id="1_0v82l"]
+[ext_resource type="Script" uid="uid://qaifut8oehm3" path="res://Scenes/inventory_slot.gd" id="2_0cu6i"]
+
+[node name="InventorySlot" type="PanelContainer" unique_id=752279572]
+custom_minimum_size = Vector2(30, 29)
+offset_right = 30.0
+offset_bottom = 29.0
+offset_transform_enabled = true
+theme = ExtResource("1_0v82l")
+script = ExtResource("2_0cu6i")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1274979411]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1945742117]
+layout_mode = 2
+mouse_filter = 2

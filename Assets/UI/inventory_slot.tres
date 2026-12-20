@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://cqwtl7vf7x1yk"]
+
+[ext_resource type="Texture2D" uid="uid://cyd17mjg1woey" path="res://Assets/UI/Inventory/IMG_6282.PNG" id="1_m1bfa"]
+[ext_resource type="Texture2D" uid="uid://7ft4q5n2y8tx" path="res://Assets/UI/Inventory/IMG_6283.PNG" id="2_m1bfa"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bombv"]
+texture = ExtResource("1_m1bfa")
+region_rect = Rect2(177, 87, 29, 29)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k1vlg"]
+texture = ExtResource("2_m1bfa")
+region_rect = Rect2(177, 86.885254, 29, 29.098862)
+
+[resource]
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_bombv")
+PanelContainerAlt/base_type = &"PanelContainer"
+PanelContainerAlt/styles/panel = SubResource("StyleBoxTexture_k1vlg")
