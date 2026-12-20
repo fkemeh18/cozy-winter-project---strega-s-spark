@@ -20,6 +20,7 @@ visible = false
 text = "[E] Place toy"
 
 [node name="ArrowProximity" type="Area2D" parent="." index="4" unique_id=2108647094]
+visible = false
 scale = Vector2(4.6471434, 5.7368283)
 collision_layer = 8
 

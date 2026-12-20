@@ -19,7 +19,6 @@ func _ready() -> void:
 			texture_rect.texture = preload("res://Assets/Textures/crafting items/Soft-Toy-Sprite.png")
 		Globals.TOYS.LIGHT_TOY:
 			texture_rect.texture = preload("res://Assets/Textures/crafting items/Light-Toy-Sprite.png")
-	close.icon = texture_rect.texture
 			
 func _on_close_pressed() -> void:
 	closed.emit()

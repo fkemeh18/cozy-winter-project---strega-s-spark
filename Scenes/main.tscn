@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b7vicx602hq5l" path="res://Assets/UI/Hot bar/Hotbar.background.PNG" id="4_21xkr"]
 [ext_resource type="Texture2D" uid="uid://dkxe5e50ijejk" path="res://Assets/UI/Hot bar/All slots.PNG" id="5_6bp64"]
 [ext_resource type="Texture2D" uid="uid://cwlu5jfoiwc1b" path="res://Assets/UI/inventory_slot_texture.tres" id="7_6bp64"]
+[ext_resource type="Texture2D" uid="uid://h8obw7c6siql" path="res://Assets/Textures/Inventory.png" id="7_344ge"]
 
 [node name="Main" type="Node2D" unique_id=222543966]
 script = ExtResource("1_jjvhh")
@@ -71,6 +72,14 @@ offset_right = 163.50404
 offset_bottom = 99.221985
 scale = Vector2(0.6035512, 0.5379258)
 texture = ExtResource("7_6bp64")
+
+[node name="Tab" type="TextureRect" parent="UI" unique_id=1895301506]
+offset_left = 14.999996
+offset_top = 385.62497
+offset_right = 332.0
+offset_bottom = 655.625
+scale = Vector2(0.23010707, 0.21703437)
+texture = ExtResource("7_344ge")
 
 [node name="Dark" type="Sprite2D" parent="." unique_id=601436925]
 modulate = Color(0, 0, 0, 0)

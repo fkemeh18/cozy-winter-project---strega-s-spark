@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://dou3dcyy7b33d" path="res://Scenes/Torch/bg_torch.tscn" id="16_scot3"]
 [ext_resource type="Texture2D" uid="uid://b1gkkagh2amof" path="res://Assets/Textures/snow/snow1.png" id="17_2cqok"]
 [ext_resource type="Texture2D" uid="uid://dx0jo07tbyn7b" path="res://Assets/Textures/snow/snow2.png" id="18_hlvjb"]
+[ext_resource type="Texture2D" uid="uid://clrop628f4t8l" path="res://Assets/Textures/big boy part 2.png" id="20_887d6"]
 
 [sub_resource type="AnimatedTexture" id="AnimatedTexture_887d6"]
 frames = 2
@@ -65,6 +66,7 @@ position = Vector2(2591, 230)
 position = Vector2(2560, 318)
 scale = Vector2(0.485, 0.485)
 anchor = NodePath("../LakeMonsterAnchor")
+distance_to_anchor = 300.0
 
 [node name="Item1" parent="Lake" unique_id=1935494688 instance=ExtResource("3_0i06n")]
 position = Vector2(2793, 656)
@@ -104,10 +106,10 @@ toy = 2
 position = Vector2(4489, 736)
 
 [node name="MothMonster" parent="MothArea" unique_id=778893830 node_paths=PackedStringArray("anchor") instance=ExtResource("10_mrqeh")]
-position = Vector2(4202, 753)
-scale = Vector2(0.8, 0.8)
+position = Vector2(4571, 722.00006)
+scale = Vector2(0.7146781, 0.61061203)
 anchor = NodePath("../MothAnchor")
-distance_to_anchor = 400.0
+distance_to_anchor = 0.0
 
 [node name="Item5" parent="MothArea" unique_id=1462230112 instance=ExtResource("3_0i06n")]
 position = Vector2(4697, 1023)
@@ -142,16 +144,18 @@ POP_UP_SCENE = ExtResource("4_ppvx8")
 [node name="GrabberArea" type="Node" parent="." unique_id=1383265503]
 
 [node name="ToyPlacement" parent="GrabberArea" unique_id=1348875312 instance=ExtResource("2_wcsrb")]
-position = Vector2(2325, 1773)
+position = Vector2(3708, 1756)
 toy = 1
 
 [node name="GrabberAnchor" type="Marker2D" parent="GrabberArea" unique_id=1073402807]
 position = Vector2(2699, 1912)
+scale = Vector2(0.9263794, 0.87461257)
 
 [node name="GrabberMonster" parent="GrabberArea" unique_id=716383360 node_paths=PackedStringArray("anchor") instance=ExtResource("10_m4lu2")]
 position = Vector2(2886, 1930)
-scale = Vector2(0.805, 0.805)
+scale = Vector2(0.6561169, 0.6408696)
 anchor = NodePath("../GrabberAnchor")
+distance_to_anchor = 300.0
 
 [node name="Item8" parent="GrabberArea" unique_id=1890139803 instance=ExtResource("3_0i06n")]
 position = Vector2(3609, 2095)
@@ -225,6 +229,7 @@ grow_vertical = 2
 text = "You died :("
 
 [node name="Button" type="Button" parent="GameOver/Control" unique_id=2012230208]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -248,7 +253,7 @@ volume_db = -5.0
 autoplay = true
 
 [node name="Map" type="Sprite2D" parent="." unique_id=1893060763]
-position = Vector2(2669, 1501)
+position = Vector2(2665, 1499)
 texture = ExtResource("13_2cqok")
 
 [node name="Snow" type="Sprite2D" parent="." unique_id=1179748887]
@@ -301,25 +306,25 @@ collision_layer = 8
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Collisions" unique_id=553966283]
-polygon = PackedVector2Array(1094, 839, 1082, 883, 1219, 951, 1169, 974, 1219, 998, 1193, 1020, 1393, 1128, 1429, 1164, 1452, 1199, 1496, 1224, 1654, 1345, 1660, 1379, 1639, 1416, 1618, 1427, 1280, 1540, 1399, 1642, 1031, 1621, 518, 2059, 16, 2359, 13, 795, 8, 285, 252, 345, 441, 384, 557, 371, 731, 446, 842, 470, 849, 504, 838, 557, 843, 627, 812, 679, 860, 746)
+polygon = PackedVector2Array(1066, 849, 1082, 883, 1219, 951, 1169, 974, 1219, 998, 1193, 1020, 1393, 1128, 1429, 1164, 1452, 1199, 1496, 1224, 1654, 1345, 1660, 1379, 1639, 1416, 1618, 1427, 1280, 1540, 1399, 1642, 1031, 1621, 518, 2059, 16, 2359, 13, 795, 8, 285, 252, 345, 441, 384, 557, 371, 731, 446, 842, 470, 849, 504, 838, 557, 843, 627, 812, 679, 860, 746)
 
 [node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Collisions" unique_id=199009095]
-polygon = PackedVector2Array(50, 2606, 573, 2299, 898, 1982, 1154, 1750, 1539, 1547, 1834, 1474, 2174, 1431, 2387, 1444, 2602, 1471, 2986, 1443, 3364, 1345, 3774, 1295, 4078, 1325, 4487, 1401, 4762, 1393, 4706, 1445, 4695, 1497, 4785, 1543, 4780, 1623, 4741, 1660, 4671, 1623, 4623, 1597, 4241, 1562, 3890, 1512, 3497, 1560, 2971, 1640, 2193, 1581, 1825, 1769, 1906, 1837, 2035, 1931, 2043, 1974, 1932, 2092, 2140, 2143, 2190, 2033, 2228, 2029, 2246, 2054, 2242, 2099, 2242, 2157, 2370, 2148, 2400, 2102, 2436, 2152, 2528, 1978, 2546, 2011, 2548, 2144, 2598, 2129, 2672, 2015, 2680, 2109, 2894, 2111, 3242, 1961, 3421, 1993, 3445, 2068, 3340, 2093, 3384, 2129, 3497, 2146, 3566, 2175, 2441, 2393, 2877, 2391, 3138, 2315, 3359, 2264, 3611, 2158, 3868, 2019, 4073, 1899, 4386, 1855, 4599, 1817, 4732, 1768, 4820, 1719, 4936, 1655, 4965, 1585, 4951, 1525, 4892, 1455, 5038, 1369, 4914, 1280, 5033, 1132, 5330, 955, 6053, 932, 5990, 2981, 19, 2990)
+polygon = PackedVector2Array(50, 2606, 573, 2299, 898, 1982, 1154, 1750, 1539, 1547, 1834, 1474, 2174, 1431, 2387, 1444, 2602, 1471, 2986, 1443, 3366, 1319, 3773, 1287, 4079, 1318, 4477, 1375, 4686, 1385, 4727, 1384, 4744, 1412, 4706, 1445, 4695, 1497, 4789, 1537, 4777, 1610, 4736, 1636, 4671, 1623, 4623, 1597, 4241, 1562, 3890, 1512, 3505, 1588, 2970, 1644, 2162, 1592, 1885, 1734, 1858, 1778, 1906, 1837, 2035, 1931, 2043, 1974, 1932, 2092, 2140, 2143, 2190, 2033, 2228, 2029, 2246, 2054, 2242, 2099, 2242, 2157, 2370, 2148, 2400, 2102, 2436, 2152, 2481, 2082, 2522, 2095, 2548, 2144, 2598, 2129, 2624, 2097, 2673, 2087, 2713, 2107, 2894, 2111, 3242, 1961, 3421, 1993, 3445, 2068, 3340, 2093, 3384, 2129, 3497, 2146, 3566, 2175, 2441, 2393, 2877, 2391, 3138, 2315, 3359, 2264, 3611, 2158, 3868, 2019, 4073, 1899, 4388, 1840, 4598, 1809, 4732, 1768, 4820, 1719, 4936, 1655, 4965, 1585, 4951, 1525, 4892, 1455, 5038, 1369, 4914, 1280, 5033, 1132, 5330, 955, 6053, 932, 5990, 2981, 19, 2990)
 
 [node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Collisions" unique_id=1168206409]
 polygon = PackedVector2Array(181, 2249, 243, 2545, -46, 2684, -86, 2312)
 
 [node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Collisions" unique_id=1882987711]
-polygon = PackedVector2Array(471, -50, 462, 36, 485, 57, 543, 67, 561, 99, 550, 145, 509, 184, 473, 197, 486, 225, 530, 263, 577, 249, 648, 273, 725, 316, 830, 326, 977, 361, 1093, 414, 1148, 456, 1128, 506, 1164, 562, 1208, 643, 1170, 697, 1258, 658, 1246, 599, 1240, 541, 1254, 426, 1376, 422, 1480, 413, 1589, 333, 1639, 227, 1708, 37, 2011, -6, 2456, 6, 3008, 55, 3392, 85, 3455, 145, 3349, 271, 3532, 425, 3732, 419, 4062, 330, 4499, 137, 4670, 18, 3780, 26, 3671, -227, 3332, -445, 2440, -439, 1469, -216, 1347, 63)
+polygon = PackedVector2Array(471, -50, 452, -49, 450, 1, 433, 27, 422, 67, 433, 117, 461, 154, 473, 197, 486, 225, 530, 263, 577, 249, 648, 273, 725, 316, 830, 326, 977, 361, 1093, 414, 1148, 456, 1128, 506, 1164, 562, 1208, 643, 1170, 697, 1258, 658, 1246, 599, 1240, 541, 1254, 426, 1376, 422, 1480, 413, 1589, 333, 1639, 227, 1708, 37, 2011, -6, 2456, 6, 3008, 55, 3392, 85, 3455, 145, 3349, 271, 3532, 425, 3732, 419, 4062, 330, 4499, 137, 4670, 18, 3780, 26, 3671, -227, 3332, -445, 2440, -439, 1469, -216, 1347, 63)
 
 [node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Collisions" unique_id=799079940]
-polygon = PackedVector2Array(3499, -49, 3408, 175, 3499, 274, 3703, 394, 3921, 335, 4301, 265, 4296, 296, 4245, 401, 4074, 486, 3935, 528, 3887, 798, 4083, 1005, 3975, 898, 3944, 990, 3988, 1025, 3777, 569, 3763, 534, 3768, 661, 3744, 738, 3610, 814, 3402, 897, 3108, 926, 3071, 1034, 3141, 1133, 3298, 1171, 3295, 1241, 3884, 1208, 4025, 1237, 4194, 1239, 4140, 1176, 4199, 1131, 4389, 1022, 4099, 873, 4075, 761, 4142, 588, 4279, 473, 4495, 322, 4841, 502, 4890, 640, 4840, 707, 4604, 837, 4788, 954, 4847, 1068, 4654, 1145, 4499, 1158, 4444, 1299, 4893, 1312, 5275, 923, 5298, 1026, 6066, 972, 5919, -1, 4578, -300, 3609, -57)
+polygon = PackedVector2Array(3499, -49, 3408, 175, 3499, 274, 3701, 390, 3921, 335, 4301, 265, 4296, 296, 4245, 401, 4074, 486, 3935, 528, 3887, 798, 4083, 1005, 3975, 898, 3944, 990, 3884, 796, 3954, 519, 3928, 516, 3877, 504, 3810, 516, 3763, 534, 3797, 660, 3756, 746, 3623, 825, 3416, 921, 3128, 944, 3071, 1034, 3141, 1133, 3298, 1171, 3304, 1200, 3864, 1168, 4025, 1197, 4179, 1219, 4140, 1176, 4199, 1131, 4389, 1022, 4099, 873, 4075, 761, 4142, 588, 4279, 473, 4495, 322, 4841, 502, 4890, 640, 4840, 707, 4604, 837, 4788, 954, 4847, 1068, 4654, 1145, 4499, 1158, 4522, 1260, 4901, 1293, 5275, 923, 5298, 1026, 6066, 972, 5919, -1, 4578, -300, 3609, -57)
 
 [node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Collisions" unique_id=1788883400]
 polygon = PackedVector2Array(104, 294, 142, 217, 225, 129, 361, 89, 506, 56, 295, -52, 63, -26, -42, 31, -43, 175, -57, 272, -32, 342, 106, 329)
 
 [node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Collisions" unique_id=306812305]
-polygon = PackedVector2Array(1324, 775, 1405, 612, 1590, 644, 1845, 667, 2127, 675, 2335, 750, 2423, 793, 2449, 871, 2467.658, 883.5132, 2783, 1095, 2996, 1222, 2996, 1295, 2741, 1313, 2449, 1301, 2039, 1242, 1942, 1267, 1700, 1188, 1669, 1075, 1585, 967, 1511, 905, 1452, 792)
+polygon = PackedVector2Array(1324, 775, 1405, 612, 1590, 644, 1845, 667, 2127, 675, 2335, 750, 2423, 793, 2449, 871, 2467.658, 883.5132, 2783, 1095, 2996, 1222, 2996, 1295, 2741, 1313, 2449, 1301, 2039, 1242, 1942, 1267, 1831, 1298, 1767, 1290, 1702, 1256, 1700, 1188, 1669, 1075, 1585, 967, 1511, 905, 1452, 792)
 
 [node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Collisions" unique_id=81578620]
 polygon = PackedVector2Array(1638, 401, 1760, 451, 2046, 463, 2272, 467, 2464, 517, 2703, 597, 3019, 564, 3148, 529, 3282, 419, 3311, 233, 3394, 67, 2553, -117, 1800, -126, 1443, -57, 1571, 187, 1686, 239, 1692, 322, 1674, 348)
@@ -386,6 +391,12 @@ position = Vector2(2054, 1992)
 [node name="BGTorch13" parent="Torches" unique_id=1714434878 instance=ExtResource("16_scot3")]
 position = Vector2(4835, 1568)
 
+[node name="BGTorch23" parent="Torches" unique_id=1655007981 instance=ExtResource("16_scot3")]
+position = Vector2(4624, 1334)
+
+[node name="BGTorch24" parent="Torches" unique_id=1485863709 instance=ExtResource("16_scot3")]
+position = Vector2(4590, 887)
+
 [node name="BGTorch19" parent="Torches" unique_id=1092158421 instance=ExtResource("16_scot3")]
 position = Vector2(4171, 1314)
 
@@ -419,7 +430,8 @@ initial_velocity_min = 52.5
 initial_velocity_max = 448.33
 orbit_velocity_min = -0.1
 orbit_velocity_max = 0.1
-scale_amount_max = 3.0
+scale_amount_min = 0.3
+scale_amount_max = 0.35
 scale_amount_curve = SubResource("Curve_5dn72")
 
 [node name="Snow3" type="CPUParticles2D" parent="CanvasLayer" unique_id=389529559]
@@ -435,8 +447,13 @@ initial_velocity_min = 27.5
 initial_velocity_max = 310.83
 orbit_velocity_min = -0.01
 orbit_velocity_max = 0.01
-scale_amount_max = 2.0
+scale_amount_min = 0.3
+scale_amount_max = 0.35
 scale_amount_curve = SubResource("Curve_5dn72")
+
+[node name="BigBoyPart2" type="Sprite2D" parent="." unique_id=1358553780]
+position = Vector2(4053, 1437)
+texture = ExtResource("20_887d6")
 
 [connection signal="closed" from="Hut/BackToHut" to="." method="_on_back_to_hut_closed"]
 [connection signal="toy_placed" from="Lake/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
@@ -448,8 +465,19 @@ scale_amount_curve = SubResource("Curve_5dn72")
 [connection signal="picked_up" from="Lake/Item5" to="." method="_on_item_picked_up"]
 [connection signal="toy_placed" from="MothArea/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
 [connection signal="player_was_hit" from="MothArea/MothMonster" to="." method="_on_player_was_hit"]
+[connection signal="picked_up" from="MothArea/Item5" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="MothArea/Item6" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="MothArea/Item7" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="MothArea/Item8" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="MothArea/Item9" to="." method="_on_item_picked_up"]
 [connection signal="toy_placed" from="GrabberArea/ToyPlacement" to="." method="_on_toy_placement_toy_placed"]
 [connection signal="player_was_hit" from="GrabberArea/GrabberMonster" to="." method="_on_player_was_hit"]
+[connection signal="picked_up" from="GrabberArea/Item8" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="GrabberArea/Item9" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="GrabberArea/Item10" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="GrabberArea/Item11" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="GrabberArea/Item12" to="." method="_on_item_picked_up"]
+[connection signal="picked_up" from="GrabberArea/Item13" to="." method="_on_item_picked_up"]
 [connection signal="pressed" from="GameOver/Control/Button" to="." method="_on_respawn_pressed"]
 
 [editable path="Hut/BackToHut"]

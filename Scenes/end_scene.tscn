@@ -48,6 +48,9 @@ frame_1/duration = 0.1
 _data = [Vector2(0.0021413267, 0.015706897), 0.0, 0.0, 0, 0, Vector2(0.98715204, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
+[sub_resource type="LabelSettings" id="LabelSettings_i5bix"]
+font_size = 54
+
 [node name="EndScene" type="Node2D" unique_id=97132943]
 script = ExtResource("1_nlv6g")
 
@@ -250,7 +253,8 @@ offset_left = 266.00003
 offset_top = 146.0
 offset_right = 466.00003
 offset_bottom = 169.0
-scale = Vector2(2.769483, 2.9725902)
-text = "THANK YOU FOR PLAYING"
+scale = Vector2(0.755868, 0.80132616)
+text = "THANK YOU FOR PLAYING!!!"
+label_settings = SubResource("LabelSettings_i5bix")
 
 [editable path="Player"]

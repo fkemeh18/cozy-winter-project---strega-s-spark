@@ -11,8 +11,11 @@ script = ExtResource("2_vavsb")
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
 animation = &"grabber_chase_down"
 
+[node name="AlertArea" parent="." index="4" unique_id=598042587]
+scale = Vector2(0.74989814, 0.91503966)
+
 [node name="AttackArea" parent="." index="5" unique_id=210056096]
-scale = Vector2(24.305681, 26.00297)
+scale = Vector2(16.288568, 21.466963)
 
 [node name="DeathZone" parent="." index="6" unique_id=947558832]
 scale = Vector2(17.682362, 8.64685)
@@ -22,7 +25,7 @@ scale = Vector2(0.42780116, 1.6890237)
 
 [node name="Circle" parent="." index="10" unique_id=1772896247]
 position = Vector2(16, -19.000004)
-scale = Vector2(10.453908, 10.141638)
+scale = Vector2(7.050149, 6.90648)
 
 [node name="HappySound" parent="." index="11" unique_id=1219768152]
 stream = ExtResource("3_pliri")

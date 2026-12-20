@@ -35,6 +35,8 @@ func _on_toy_placement_toy_placed(toy : Globals.TOYS) -> void:
 
 func _on_back_to_hut_closed() -> void:
 	transition.emit()
+	
+@onready var button: Button = $GameOver/Control/Button
 
 func _on_player_was_hit() -> void:
 	wind.stop()
@@ -44,8 +46,10 @@ func _on_player_was_hit() -> void:
 	lake_monster.set_physics_process(false)
 	moth_monster.set_physics_process(false)
 	grabber_monster.set_physics_process(false)
-	game_over.show()
 	player.died()
+	game_over.show()
+	await get_tree().create_timer(2).timeout
+	button.show()
 	
 func _on_respawn_pressed() -> void:
 	transition.emit()

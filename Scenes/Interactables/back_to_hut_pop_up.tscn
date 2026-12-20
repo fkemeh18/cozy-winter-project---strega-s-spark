@@ -11,6 +11,14 @@ outline_color = Color(0.21960784, 0.24705882, 0.52156866, 1)
 shadow_size = 14
 shadow_color = Color(0, 0, 0, 0.5568628)
 
+[sub_resource type="InputEventKey" id="InputEventKey_dfj6v"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_a48kn"]
+events = [SubResource("InputEventKey_dfj6v")]
+
 [node name="BackToHutPopUp" type="Control" unique_id=1845811744]
 top_level = true
 layout_mode = 3
@@ -61,6 +69,7 @@ offset_right = 1011.99994
 offset_bottom = 509.0
 scale = Vector2(0.3963151, 0.5358537)
 theme_override_font_sizes/font_size = 119
+shortcut = SubResource("Shortcut_a48kn")
 flat = true
 
 [connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]

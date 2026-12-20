@@ -4,6 +4,14 @@
 [ext_resource type="Texture2D" uid="uid://ddibf7pejr25c" path="res://Assets/UI/Settings/Background.PNG" id="2_34a67"]
 [ext_resource type="Texture2D" uid="uid://icpqxf4g33rt" path="res://Assets/Textures/icon.svg" id="2_a48kn"]
 
+[sub_resource type="InputEventKey" id="InputEventKey_dfj6v"]
+device = -1
+keycode = 69
+unicode = 101
+
+[sub_resource type="Shortcut" id="Shortcut_268wo"]
+events = [SubResource("InputEventKey_dfj6v")]
+
 [sub_resource type="LabelSettings" id="LabelSettings_qplxx"]
 font_size = 18
 outline_size = 9
@@ -39,6 +47,7 @@ offset_right = 938.0
 offset_bottom = 539.0
 scale = Vector2(0.31917927, 0.29494056)
 theme_override_font_sizes/font_size = 119
+shortcut = SubResource("Shortcut_268wo")
 text = "Close
 "
 icon = ExtResource("2_a48kn")

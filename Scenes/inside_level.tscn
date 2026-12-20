@@ -199,7 +199,8 @@ initial_velocity_min = 52.5
 initial_velocity_max = 448.33
 orbit_velocity_min = -0.1
 orbit_velocity_max = 0.1
-scale_amount_max = 3.0
+scale_amount_min = 0.3
+scale_amount_max = 0.35
 scale_amount_curve = SubResource("Curve_fvw6w")
 
 [node name="Snow3" type="CPUParticles2D" parent="." unique_id=1313754466]
@@ -215,7 +216,8 @@ initial_velocity_min = 27.5
 initial_velocity_max = 310.83
 orbit_velocity_min = -0.01
 orbit_velocity_max = 0.01
-scale_amount_max = 2.0
+scale_amount_min = 0.3
+scale_amount_max = 0.35
 scale_amount_curve = SubResource("Curve_fvw6w")
 
 [node name="FireSound" type="AudioStreamPlayer2D" parent="." unique_id=2111217146]

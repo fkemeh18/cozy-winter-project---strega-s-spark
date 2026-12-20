@@ -28,11 +28,15 @@ func _ready() -> void:
 
 func _on_next_recipe_pressed() -> void:
 	recipe_idx += 1
+	if recipe_idx == 3:
+		recipe_idx = 0
 	recipe_idx = clamp(recipe_idx, 0, 2)
 	recipe.texture = recipe_images[recipe_idx]
 
 func _on_previous_recipe_pressed() -> void:
 	recipe_idx -= 1
+	if recipe_idx == -1:
+		recipe_idx = 2
 	recipe_idx = clamp(recipe_idx, 0, 2)
 	recipe.texture = recipe_images[recipe_idx]
 

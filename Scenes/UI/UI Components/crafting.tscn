@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bogqa80m2qhgh" path="res://Assets/Textures/crafting/Reset.selected.PNG" id="7_5x2r0"]
 [ext_resource type="Texture2D" uid="uid://r2285br1tfw0" path="res://Assets/Textures/crafting/Lamp.recipe.PNG" id="9_4u81a"]
 [ext_resource type="AudioStream" uid="uid://5q7ib131kbyt" path="res://Assets/Audio/Chimes.wav" id="11_4ynrv"]
+[ext_resource type="Texture2D" uid="uid://de26dx7rlvb80" path="res://Assets/Textures/Exit.deselected.PNG" id="11_ou8li"]
 [ext_resource type="Texture2D" uid="uid://deyfojy3toxnb" path="res://Assets/Textures/crafting/Succesful.craft.background.PNG" id="12_61xek"]
 [ext_resource type="AudioStream" uid="uid://bl7q55sorrbcu" path="res://Assets/Audio/Achieve Craft.wav" id="12_uyo3h"]
 [ext_resource type="AudioStream" uid="uid://bm3oqhudcgdbr" path="res://Assets/Audio/Nope.wav" id="13_7jgu0"]
@@ -243,16 +244,22 @@ offset_bottom = -23.999987
 scale = Vector2(12.466605, 7.6926384)
 flat = true
 
-[node name="MovableItems" type="Node2D" parent="CanvasLayer" unique_id=952925351]
+[node name="Exit_deselected" type="Sprite2D" parent="CanvasLayer/Buttons" unique_id=1181604578]
+position = Vector2(1149, 145)
+scale = Vector2(1.2283524, 1.1628375)
+texture = ExtResource("11_ou8li")
 
-[node name="Close" type="Button" parent="CanvasLayer" unique_id=1465782683]
-offset_left = 1084.0
-offset_top = 35.0
-offset_right = 1134.0
-offset_bottom = 66.0
+[node name="Close" type="Button" parent="CanvasLayer/Buttons/Exit_deselected" unique_id=1465782683]
+offset_left = -72.0
+offset_top = -92.99997
+offset_right = -22.0
+offset_bottom = -61.99997
 scale = Vector2(2.4787076, 2.2801797)
-text = "Close
+text = "
 "
+flat = true
+
+[node name="MovableItems" type="Node2D" parent="CanvasLayer" unique_id=952925351]
 
 [node name="Chimes" type="AudioStreamPlayer" parent="." unique_id=636334615]
 stream = ExtResource("11_4ynrv")
@@ -268,4 +275,4 @@ stream = ExtResource("13_7jgu0")
 [connection signal="pressed" from="CanvasLayer/Buttons/Reset_selected/Reset" to="." method="_on_reset_pressed"]
 [connection signal="pressed" from="CanvasLayer/Buttons/SideArrow/NextRecipe" to="." method="_on_next_recipe_pressed"]
 [connection signal="pressed" from="CanvasLayer/Buttons/SideArrow2/PreviousRecipe" to="." method="_on_previous_recipe_pressed"]
-[connection signal="pressed" from="CanvasLayer/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/Buttons/Exit_deselected/Close" to="." method="_on_close_pressed"]
