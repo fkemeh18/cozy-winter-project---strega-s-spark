@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Cozy Winter Project - Strega's Spark"
-run/main_scene="uid://t3o2ylhvf2sq"
+run/main_scene="uid://dj6j0p6xqg4r5"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://Assets/Textures/icon.svg"
 
 [autoload]
 
 Globals="*uid://msqd11146byr"
+InventoryOperations="*uid://cup27imkqk0em"
 
 [display]
 

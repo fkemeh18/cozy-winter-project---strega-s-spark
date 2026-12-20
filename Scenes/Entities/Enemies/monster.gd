@@ -15,10 +15,11 @@ enum States {
 @onready var attack_timer: Timer = $AttackTimer
 @onready var label: Label = $Label
 @onready var hearts: CPUParticles2D = $Hearts
-@export var anchor : Marker2D
-@export var attack_controller : AttackController
 @onready var attack_area: Area2D = $AttackArea
 @onready var circle: Sprite2D = $Circle
+@export var is_calm : bool = false
+@export var anchor : Marker2D
+@export var freeze : bool = false
 
 var current_state : States = States.WANDER
 var speed : float = 0.0
@@ -26,7 +27,6 @@ var direction : Vector2 = Vector2.DOWN
 var acceleration : float = 60.0
 var max_speed : float = 450.0
 var min_speed : float = 250.0
-var is_calm : bool = false
 var target_pos_offset : Vector2 
 
 func _ready() -> void:
@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 		match current_state:
 			
 			States.WANDER:
-				modulate = Color.YELLOW
+				#modulate = Color.YELLOW
 				
 				label.text = "wander"
 				if wander_timer.is_stopped():
@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 					
 			States.CHASE:
 				label.text = "chase"
-				modulate = Color.ORANGE
+				#modulate = Color.ORANGE
 				
 				speed += acceleration * delta
 				direction = global_position.direction_to(Globals.player_global_pos + target_pos_offset)
@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 					
 			States.ATTACK:
 				label.text = "attack"
-				modulate = Color.RED
+				#modulate = Color.RED
 				speed = min_speed / 5
 				if attack_timer.is_stopped():
 					attack_timer.start()
@@ -83,7 +83,7 @@ func _physics_process(delta: float) -> void:
 				
 			States.RETURN:
 				label.text = "return"
-				modulate = Color.GRAY
+				#modulate = Color.GRAY
 				
 				speed = min_speed / 2
 				direction = global_position.direction_to(anchor.global_position)
@@ -92,15 +92,16 @@ func _physics_process(delta: float) -> void:
 
 	else:
 		
-		modulate = Color.YELLOW
+		#modulate = Color.YELLOW
 				
 		label.text = "wander"
 		if wander_timer.is_stopped():
 			wander_timer.start()
 			direction = [Vector2.LEFT, Vector2.RIGHT, Vector2(0.5,0.5), Vector2(-0.5,-0.5)].pick_random()			
 			speed = min_speed / 2
-		
-	position += direction * speed * delta
+	
+	if !freeze:
+		position += direction * speed * delta
 	
 func attack():
 	await get_tree().create_timer(1).timeout

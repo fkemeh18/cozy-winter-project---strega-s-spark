@@ -12,6 +12,8 @@ signal grabber_monster_is_calm
 @onready var spawn: Marker2D = $Spawn
 @onready var game_over: CanvasLayer = $GameOver
 @export var player : Player
+@onready var wind: AudioStreamPlayer = $Wind
+@onready var background_music: AudioStreamPlayer = $BackgroundMusic
 
 func _on_item_picked_up(item) -> void:
 	player.update_items(item)
@@ -23,18 +25,16 @@ func _on_toy_placement_toy_placed(toy : Globals.TOYS) -> void:
 			lake_monster.become_calm()
 			lake_monster_is_calm.emit()
 						
-		Globals.TOYS.SOFT_TOY:
+		Globals.TOYS.LIGHT_TOY:
 			moth_monster.become_calm()
 			moth_monster_is_calm.emit()
 			
-		Globals.TOYS.LIGHT_TOY:
+		Globals.TOYS.SOFT_TOY:
 			grabber_monster.become_calm()
 			grabber_monster_is_calm.emit()
 
 func _on_back_to_hut_closed() -> void:
 	transition.emit()
-@onready var wind: AudioStreamPlayer = $Wind
-@onready var background_music: AudioStreamPlayer = $BackgroundMusic
 
 func _on_player_was_hit() -> void:
 	wind.stop()

@@ -66,35 +66,30 @@ scale = Vector2(0.485, 0.485)
 anchor = NodePath("../LakeMonsterAnchor")
 
 [node name="Item1" parent="Lake" unique_id=1935494688 instance=ExtResource("3_0i06n")]
-modulate = Color(0, 1, 0, 1)
 position = Vector2(3050, 776)
 collision_layer = 1
 item_type = 0
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item2" parent="Lake" unique_id=70173039 instance=ExtResource("3_0i06n")]
-modulate = Color(0, 1, 0, 1)
 position = Vector2(1739, 363)
 collision_layer = 1
 item_type = 1
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item3" parent="Lake" unique_id=189793215 instance=ExtResource("3_0i06n")]
-modulate = Color(0, 1, 0, 1)
 position = Vector2(3319, 394)
 collision_layer = 1
 item_type = 2
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item4" parent="Lake" unique_id=244865973 instance=ExtResource("3_0i06n")]
-modulate = Color(0, 1, 0, 1)
 position = Vector2(1925, 69)
 collision_layer = 1
 item_type = 3
 POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="Item5" parent="Lake" unique_id=981748354 instance=ExtResource("3_0i06n")]
-modulate = Color(0, 1, 0, 1)
 position = Vector2(3396, 60)
 collision_layer = 1
 item_type = 2
@@ -104,13 +99,13 @@ POP_UP_SCENE = ExtResource("4_ppvx8")
 
 [node name="ToyPlacement" parent="MothArea" unique_id=729399280 instance=ExtResource("2_wcsrb")]
 position = Vector2(4243, 806)
-toy = 1
+toy = 2
 
 [node name="MothAnchor" type="Marker2D" parent="MothArea" unique_id=88061726]
-position = Vector2(4499, 1009)
+position = Vector2(4099, 821)
 
 [node name="MothMonster" parent="MothArea" unique_id=778893830 node_paths=PackedStringArray("anchor") instance=ExtResource("10_mrqeh")]
-position = Vector2(4822, 712)
+position = Vector2(4202, 753)
 scale = Vector2(0.8, 0.8)
 anchor = NodePath("../MothAnchor")
 
@@ -118,7 +113,7 @@ anchor = NodePath("../MothAnchor")
 
 [node name="ToyPlacement" parent="GrabberArea" unique_id=1348875312 instance=ExtResource("2_wcsrb")]
 position = Vector2(2774, 2398)
-toy = 2
+toy = 1
 
 [node name="GrabberAnchor" type="Marker2D" parent="GrabberArea" unique_id=1073402807]
 position = Vector2(2772, 1751)
@@ -214,11 +209,12 @@ polygon = PackedVector2Array(104, 294, 142, 217, 225, 129, 361, 89, 506, 56, 295
 
 [node name="DoorNoOverlay(gnomeInt)" type="Sprite2D" parent="." unique_id=492690996]
 z_index = 3
-position = Vector2(88, 78)
+position = Vector2(267, 198.99998)
+scale = Vector2(0.7507416, 0.71132064)
 texture = ExtResource("14_n25u6")
 
 [node name="HoverableComponent" parent="DoorNoOverlay(gnomeInt)" unique_id=1157065030 instance=ExtResource("15_scot3")]
-position = Vector2(193.61702, 109.57448)
+position = Vector2(23.976288, 19.681732)
 scale = Vector2(10.04904, 10.194222)
 
 [node name="Torches" type="Node2D" parent="." unique_id=1934695290]

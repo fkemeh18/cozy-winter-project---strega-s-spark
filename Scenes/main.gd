@@ -1,8 +1,10 @@
 extends Node2D
 
 @onready var player: Player = $Player
+@onready var dark: Sprite2D = $Dark
 var OUTSIDE : PackedScene = preload("res://Scenes/outside_level.tscn")
 var INSIDE : PackedScene = preload("res://Scenes/inside_level.tscn")
+var END_SCENE : PackedScene = preload("res://Scenes/end_scene.tscn")
 var lake_monster_is_calm : bool = false
 var moth_monster_is_calm : bool = false
 var grabber_monster_is_calm : bool = false
@@ -39,7 +41,7 @@ func _on_outside_level_transition() -> void:
 	var curr_level = get_node("OutsideLevel")
 	remove_child(curr_level)
 	player.scale = Vector2(2.5,2.5)
-	
+	player.camera_2d.zoom = Vector2(0.9, 0.9)
 	player.camera_2d.enabled = false
 	player.light_fx.enabled = false
 	var instance = INSIDE.instantiate()
@@ -51,9 +53,20 @@ func _on_outside_level_transition() -> void:
 
 func set_lake_monster_is_calm():
 	lake_monster_is_calm = true
+	check_ending()
 	
 func set_moth_monster_is_calm():
 	moth_monster_is_calm = true
+	check_ending()
 	
 func set_grabber_monster_is_calm():
 	grabber_monster_is_calm = true
+	check_ending()
+
+func check_ending():
+	if lake_monster_is_calm == true && moth_monster_is_calm == true && grabber_monster_is_calm == true:
+		var tween = create_tween().set_parallel()
+		tween.tween_property(player.camera_2d, "zoom", Vector2(2,2), 4)
+		tween.tween_property(dark, "modulate", Color.BLACK, 4)
+		await tween.finished
+		get_tree().change_scene_to_packed(END_SCENE)

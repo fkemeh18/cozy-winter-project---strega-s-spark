@@ -5,7 +5,7 @@ signal inv_closed
 
 @onready var slots_container: GridContainer = $CanvasLayer/GridContainer 
 @onready var items: GridContainer = $CanvasLayer/Items
-@onready var player_items : Array[Globals.ITEMS] = []
+@onready var player_items : Array[Globals.ITEMS]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

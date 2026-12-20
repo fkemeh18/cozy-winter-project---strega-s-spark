@@ -12,7 +12,6 @@ disabled = true
 [node name="AnimatedSprite2D" parent="." index="1" unique_id=1862649845]
 position = Vector2(12, 139)
 animation = &"moth_chase"
-frame_progress = 0.0
 
 [node name="AttackTimer" parent="." index="3" unique_id=1161890877]
 wait_time = 2.0

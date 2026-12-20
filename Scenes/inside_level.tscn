@@ -121,7 +121,8 @@ scale = Vector2(8.879976, 8.907275)
 
 [node name="DoorNoOverlay(gnomeInt)" type="Sprite2D" parent="Props" unique_id=689470052]
 z_index = 3
-position = Vector2(584, -472)
+position = Vector2(773.3333, -359.25928)
+scale = Vector2(1.124094, 0.96070296)
 texture = ExtResource("6_i1q3u")
 
 [node name="HoverableComponent" parent="Props/DoorNoOverlay(gnomeInt)" unique_id=1774002948 instance=ExtResource("5_2mtqg")]

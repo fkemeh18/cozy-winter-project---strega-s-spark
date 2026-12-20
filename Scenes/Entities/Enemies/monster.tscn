@@ -621,9 +621,8 @@ debug_color = Color(0.32104588, 0.6044481, 0.4574287, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1862649845]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_3sxjo")
-animation = &"moth_fren"
+animation = &"lake_chase"
 autoplay = "lake_chase"
-frame_progress = 0.5116041
 
 [node name="WanderTimer" type="Timer" parent="." unique_id=1470755592]
 wait_time = 0.8
@@ -658,6 +657,7 @@ shape = SubResource("CircleShape2D_rrqdw")
 debug_color = Color(0.9882353, 0, 0, 0.41960785)
 
 [node name="Label" type="Label" parent="." unique_id=663111487]
+visible = false
 offset_left = -26.000002
 offset_top = -149.0
 offset_right = 25.999998
