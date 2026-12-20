@@ -1,0 +1,7 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b2k4wp5wx6f8n"]
+
+[ext_resource type="Texture2D" uid="uid://3nwpdb2i2mkv" path="res://Assets/Textures/Inventory bg.PNG" id="1_2xwms"]
+
+[resource]
+texture = ExtResource("1_2xwms")
+region_rect = Rect2(170.36362, 90.90909, 141.09091, 122.90909)
