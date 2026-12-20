@@ -10,10 +10,10 @@ offset_bottom = 250.0
 scale = Vector2(3, 3)
 texture = ExtResource("1_dqjf8")
 
-[node name="Label" type="Label" parent="." unique_id=1893641789]
-visible = false
-layout_mode = 0
-offset_left = 148.33334
-offset_top = 145.33334
-offset_right = 188.33334
-offset_bottom = 168.33334
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1962848340]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
