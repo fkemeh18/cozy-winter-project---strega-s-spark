@@ -9,10 +9,6 @@ var lake_monster_is_calm : bool = false
 var moth_monster_is_calm : bool = false
 var grabber_monster_is_calm : bool = false
 
-func _ready():
-	QuestBook.player = player
-	QuestBook.book = player.QUESTBOOK
-
 func _on_inside_level_transition() -> void:
 	var curr_level = get_node("InsideLevel")
 	remove_child(curr_level)

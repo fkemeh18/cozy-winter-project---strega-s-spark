@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b1ngsqa4o2vdi"]
+
+[ext_resource type="Texture2D" uid="uid://g6wdl36tnbgt" path="res://Assets/Textures/enemies/enemy instructions/Book.background_.png" id="1_lh170"]
+[ext_resource type="Script" uid="uid://cfi8wsnb4xxvi" path="res://Assets/UI/Monster book/monster_book.gd" id="1_tgo6i"]
+[ext_resource type="PackedScene" uid="uid://b50bq248dtkjj" path="res://Assets/UI/Monster book/monster_page.tscn" id="2_ur8fb"]
+
+[node name="MonsterBook" type="Control" unique_id=602299869]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tgo6i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2082524747]
+
+[node name="MonsterPage" parent="CanvasLayer" unique_id=588025850 instance=ExtResource("2_ur8fb")]
+unique_name_in_owner = true
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=1390830771]
+unique_name_in_owner = true
+visible = false
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 438.0
+offset_bottom = 250.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_lh170")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer" unique_id=996953522]
+unique_name_in_owner = true
+visible = false
+offset_left = -42.0
+offset_top = -20.0
+offset_right = 438.0
+offset_bottom = 250.0
+scale = Vector2(3, 3)
+texture = ExtResource("1_lh170")
