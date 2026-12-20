@@ -1,5 +1,7 @@
+class_name InventorySlot
 extends PanelContainer
 
+@export var item_texture: TextureRect
 var is_selected = false
 
 func _unhandled_input(event):
